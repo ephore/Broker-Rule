@@ -61,13 +61,14 @@ payload:
   # ── iFAST 精确匹配（1 条）
   - 'DOMAIN,secure.fundsupermart.com'
 
-  # ── Wise（6 条）
+  # ── Wise（7 条）
   - 'DOMAIN-SUFFIX,transferwise.com'
   - 'DOMAIN-SUFFIX,transferwise.tech'
   - 'DOMAIN-SUFFIX,wise.com'
   - 'DOMAIN-SUFFIX,wise.jobs'
   - 'DOMAIN-SUFFIX,wi.se'
   - 'DOMAIN-SUFFIX,dev-wi.se'
+  - 'DOMAIN,transferwise-33aa4.firebaseio.com'
 
   # ── 统计 / 追踪（精确匹配）（1 条）
   - 'DOMAIN,muf.app-ads-services.com'
