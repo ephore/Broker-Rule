@@ -117,8 +117,8 @@ payload:
   - 'DOMAIN-SUFFIX,saasexch.cc'
   - 'DOMAIN-SUFFIX,saasexch.com'
 
-  # ── BiyaPay 跨境支付 / 多资产钱包（7 条）
-  #    网页端 45 chunk + APK 3.3.010（Flutter，libapp.so）合并提取
+  # ── BiyaPay 跨境支付 / 多资产钱包（10 条）
+  #    网页端 45 chunk + APK 3.3.010（Flutter，libapp.so）+ iOS 3.3.010（Dart AOT 加密 97.3%）合并提取
   #    服务端全在阿里云香港 47.x 段
   - 'DOMAIN-SUFFIX,biyapay.com'
   - 'DOMAIN-SUFFIX,biya.in'
@@ -127,6 +127,9 @@ payload:
   - 'DOMAIN-SUFFIX,biyainfo.com'
   - 'DOMAIN-SUFFIX,hxdsmy.com'
   - 'DOMAIN-SUFFIX,xjdcfq.cn'
+  - 'DOMAIN-SUFFIX,biyagl.com'
+  - 'DOMAIN-SUFFIX,biyapay.io'
+  - 'DOMAIN-SUFFIX,biyapays.com'
 
   # ── Gate App 自用 CDN / 数据流 / 社交（4 条）
   - 'DOMAIN-SUFFIX,staticimgs.com'
