@@ -16,7 +16,7 @@
 # ══════════════════════════════════════════════════════════════
 payload:
 
-  # ── 券商 / 开发工具（57 条，原有）────────────────────
+  # ── 券商 / 开发工具（58 条，原有）────────────────────
   - 'DOMAIN-SUFFIX,interactivebrokers.com'
   - 'DOMAIN-SUFFIX,interactivebrokers.ie'
   - 'DOMAIN-SUFFIX,interactivebrokers.ca'
@@ -63,6 +63,7 @@ payload:
   - 'DOMAIN-SUFFIX,schwab.tech'
   - 'DOMAIN-SUFFIX,firstrade.com'
   - 'DOMAIN-SUFFIX,firstrade.net'
+  - 'DOMAIN-SUFFIX,firstrade.info'
   - 'DOMAIN,firstrade-android.firebaseio.com'
   - 'DOMAIN-SUFFIX,benzinga.com'
   - 'DOMAIN-SUFFIX,seekingalpha.com'
