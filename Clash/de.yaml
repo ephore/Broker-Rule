@@ -13,7 +13,7 @@
 # ══════════════════════════════════════════════════════════════
 payload:
 
-  # ── N26 / Number26（18 条）
+  # ── N26 / Number26（21 条）
   - 'DOMAIN-SUFFIX,n26.com'
   - 'DOMAIN-SUFFIX,n26.it'
   - 'DOMAIN-SUFFIX,n26.es'
@@ -32,6 +32,9 @@ payload:
   - 'DOMAIN-SUFFIX,dev-n26.com'
   - 'DOMAIN-SUFFIX,staging-n26.com'
   - 'DOMAIN-SUFFIX,kontenwechsel.de'
+  - 'DOMAIN-SUFFIX,kontenwechsel.at'
+  - 'DOMAIN-SUFFIX,cambiodecuenta.es'
+  - 'DOMAIN-SUFFIX,n26.go.link'
 
   # ── Kraken（13 条）
   - 'DOMAIN-SUFFIX,kraken.com'
