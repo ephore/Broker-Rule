@@ -80,3 +80,22 @@ payload:
   - 'DOMAIN-SUFFIX,ethenapay-api.co'
   - 'DOMAIN-SUFFIX,ethenapay.co'
   - 'DOMAIN-SUFFIX,ethena.fi'
+  # ── 长桥证券 Longbridge（官网 / API / 行情 / 交易 / 开放平台）（14 条）
+  #    网页端 longbridge.com 6 个页面 190 资源 + 150 个 JS chunk 静态提取
+  #    自有域族 lbkrs / lbctrl / pbkrs / wbrks 四根域同挂阿里云 vip3/vip4.alidns.com
+  #    （SOA 序列号 2026081810 三域一致），longbridgehk / longbridge.cn 的 SOA
+  #    直接是 traefik-hk-public / traefik-sh-public.lbkrs.com
+  - 'DOMAIN-SUFFIX,longbridge.com'
+  - 'DOMAIN-SUFFIX,longbridge.hk'
+  - 'DOMAIN-SUFFIX,longbridge.sg'
+  - 'DOMAIN-SUFFIX,longbridge.xyz'
+  - 'DOMAIN-SUFFIX,longbridgeapp.com'
+  - 'DOMAIN-SUFFIX,longbridgehk.com'
+  - 'DOMAIN-SUFFIX,longbridge.cn'
+  - 'DOMAIN-SUFFIX,longportapp.com'
+  - 'DOMAIN-SUFFIX,longportapp.cn'
+  - 'DOMAIN-SUFFIX,lbkrs.com'
+  - 'DOMAIN-SUFFIX,lbctrl.com'
+  - 'DOMAIN-SUFFIX,pbkrs.com'
+  - 'DOMAIN-SUFFIX,whalesit.xyz'
+  - 'DOMAIN-SUFFIX,longbridge-staging.com'
