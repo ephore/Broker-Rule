@@ -56,6 +56,9 @@ DOMAIN-SUFFIX,bitget.io
 DOMAIN-SUFFIX,bitget.org
 DOMAIN-SUFFIX,bitgetimg.com
 DOMAIN-SUFFIX,bitgettr.com
+DOMAIN-SUFFIX,bitget.info
+DOMAIN-SUFFIX,bitgetx.hk
+DOMAIN-SUFFIX,wbrks.com
 DOMAIN-SUFFIX,abcdstable.com
 DOMAIN-SUFFIX,krbitget.com
 DOMAIN-SUFFIX,gate.ac
@@ -91,6 +94,8 @@ DOMAIN-SUFFIX,bitkeep.fun
 DOMAIN-SUFFIX,bitkeep.life
 DOMAIN-SUFFIX,bitkeep.org
 DOMAIN-SUFFIX,bitkeep.zone
+DOMAIN,bitkeep-29c02.firebaseio.com
+DOMAIN,bitkeep-29c02.appspot.com
 DOMAIN-SUFFIX,madlads.com
 DOMAIN-SUFFIX,gposts.net
 DOMAIN-SUFFIX,freshmarkethome.com
