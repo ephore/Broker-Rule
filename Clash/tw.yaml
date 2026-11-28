@@ -137,6 +137,30 @@ payload:
   - 'DOMAIN-SUFFIX,bitstreamonline.net'
   - 'DOMAIN-SUFFIX,w3-api.com'
   - 'DOMAIN-SUFFIX,panpno.com'
+  # ── Gate iOS App 自有域族与备用集群（12 条）
+  #    SOA 与 gate.io / gate.com 完全一致（awsdns-hostmaster.amazon.com. 1 7200 900 1209600 86400）
+  #    studiotv / bxjddjt / ldd678 为海外 API+WS 镜像集群，共用子域模式
+  #    app-spot-ws.* / app-fx-ws.* / api-normal-v3.* / social-normal-v3.*
+  #    （staticimgs / w3-api / panpno / gposts / app.smartappnet 已于 APK 轮收录）
+  - 'DOMAIN-SUFFIX,gate.fun'
+  - 'DOMAIN-SUFFIX,gate.hk'
+  - 'DOMAIN-SUFFIX,gate.tv'
+  - 'DOMAIN-SUFFIX,gate.uk'
+  - 'DOMAIN-SUFFIX,gateex.cc'
+  - 'DOMAIN-SUFFIX,gatenft.io'
+  - 'DOMAIN-SUFFIX,gatenotfound.com'
+  - 'DOMAIN-SUFFIX,gatedex.com'
+  - 'DOMAIN-SUFFIX,gt-link.tech'
+  - 'DOMAIN-SUFFIX,studiotv.net'
+  - 'DOMAIN-SUFFIX,bxjddjt.com'
+  - 'DOMAIN-SUFFIX,ldd678.com'
+  # Gate Web3 / AI 产品线（1 条）
+  - 'DOMAIN-SUFFIX,gate.ai'
+  # Gate Web3 备用域（1 条）
+  - 'DOMAIN-SUFFIX,gateweb3.io'
+  # Gate 专属 Firebase 实例（2 条）
+  - 'DOMAIN,gateio-92b72.firebaseio.com'
+  - 'DOMAIN,gateio-92b72.appspot.com'
 
   # ── Matrixport 集团（BIT 交易所后端 / App / Matrixdock / Cactus Custody）（12 条）
   - 'DOMAIN-SUFFIX,bitappshare.com'
