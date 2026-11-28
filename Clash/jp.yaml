@@ -16,7 +16,7 @@
 # ══════════════════════════════════════════════════════════════
 payload:
 
-  # ── 券商 / 开发工具（58 条，原有）────────────────────
+  # ── 券商 / 开发工具（55 条，原有）────────────────────
   - 'DOMAIN-SUFFIX,interactivebrokers.com'
   - 'DOMAIN-SUFFIX,interactivebrokers.ie'
   - 'DOMAIN-SUFFIX,interactivebrokers.ca'
@@ -70,9 +70,6 @@ payload:
   - 'DOMAIN-SUFFIX,tipranks.com'
   - 'DOMAIN-SUFFIX,trefis.com'
   - 'DOMAIN-SUFFIX,expo.dev'
-  - 'DOMAIN-SUFFIX,posthog.com'
-  - 'DOMAIN-SUFFIX,hcaptcha.com'
-  - 'DOMAIN-SUFFIX,apptentive.com'
   - 'DOMAIN,k41967p8-ios.mobile-messenger.intercom.com'
   - 'DOMAIN,nexus-websocket-a.intercom.io'
 
