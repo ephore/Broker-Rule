@@ -30,7 +30,7 @@ payload:
   - 'DOMAIN-SUFFIX,linkpay.io'
   - 'DOMAIN-SUFFIX,2c2p.com'
 
-  # ── iFAST 环球／FSMOne（23 条）
+  # ── iFAST 环球／FSMOne／EzRemit（26 条）
   - 'DOMAIN-SUFFIX,ifastgp.com'
   - 'DOMAIN-SUFFIX,fundsupermart.com'
   - 'DOMAIN-SUFFIX,fundsupermart.com.hk'
@@ -53,6 +53,9 @@ payload:
   - 'DOMAIN-SUFFIX,ifastfinancial.co.in'
   - 'DOMAIN-SUFFIX,ifastgp.com.hk'
   - 'DOMAIN-SUFFIX,ifastps.com.cn'
+  - 'DOMAIN-SUFFIX,ezremit.com'
+  - 'DOMAIN-SUFFIX,fsm.global'
+  - 'DOMAIN-SUFFIX,fsmglobal.hk'
   - 'DOMAIN-SUFFIX,zimperium.com'
 
   # ── Wise / Venmo（1 条）
