@@ -12,7 +12,8 @@
 # ══════════════════════════════════════════════════════════════
 payload:
 
-  # ── 交易所 / 钱包 App（Binance / OKX / Bitget / Gate / BitKeep）（103 条）
+  # ── 交易所 / 钱包 App（Binance / OKX / Bitget / Gate / BitKeep / Backpack / BIT）
+  #    + Solana 生态平台（madlads / goposts / saasexch）（103 条）
   - 'DOMAIN-SUFFIX,backpack.exchange'
   - 'DOMAIN-SUFFIX,backpack.app'
   - 'DOMAIN-SUFFIX,xnftdata.com'
