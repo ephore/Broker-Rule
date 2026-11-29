@@ -200,3 +200,18 @@ payload:
   - 'DOMAIN-SUFFIX,youyu.cn'
   - 'DOMAIN-SUFFIX,youyu.hk'
   - 'DOMAIN-SUFFIX,yff.com'
+  # ── 致富集團 / 致富證券（Chief Group，SFC 中央编号 AAB537）（3 条）
+  #    com.ChiefApp.new 0.9.23 IPA（135 MB，SwiftUICHIEF 重写版）。主二进制 __TEXT 60.5 MB 已加密，但包内直接带
+  #    generate_market_db.py（行情库生成脚本）与 Deeplink_ReadMe.md，生产行情接口写得明明白白：
+  #    chiefgroup.com.hk：主站 www / 备用行情 quote.chiefgroup.com.hk（A 13.33.183.x CloudFront HK 边缘），A 113.28.95.37 / 210.177.22.226（香港本地 ISP），
+  #      NS ns10-ns15.dnsmadeeasy.com，SOA dns.dnsmadeeasy.com，SPF ip4:202.82.146.50/51、175.45.6.10、125.x（香港机房段）
+  #    chiefgroup.com：301 → www.chiefgroup.com.hk（同一站点），与 .com.hk 同 NS（dnsmadeeasy）、同 SPF IP 段、同 MX Outlook 前缀 → 同一运营方
+  #    cm-chiefgroup.com：主行情 API quote.cm-chiefgroup.com/quote-api/v5（A 13.33.183.x via SDK 域名 zga.globalconnetct.com → cloudfront），
+  #      实测返回业务 JSON {code:10002,msg:系统异常}，即现役生产接口；NS ns37/ns38.domaincontrol.com（GoDaddy 注册）
+  #    已剔除：stx365.com（成都商天下科技，AWS Route53 + 企业邮箱阿里，App 仅用 quote.test./ipo-h5.test. 测试域，非致富资产）
+  #      chief.hk（HKIRC 停放 203.119.2.45，未起站）、h5/ipo-h5 生产 H5 未在包内出现、trade.stx365.com 无解析
+  #      火山引擎 RangersAppLog/RangersAPM（open.apmplus.cn-beijing.volces.com）、极验 GTCaptcha4、Adjust consent.adjust.*
+  #      chief-trade-2025.firebasestorage.app、腾讯 IM (ImSDK_Plus)、FingerprintPro、larksuite、figma、xcode.app
+  - 'DOMAIN-SUFFIX,chiefgroup.com.hk'
+  - 'DOMAIN-SUFFIX,chiefgroup.com'
+  - 'DOMAIN-SUFFIX,cm-chiefgroup.com'
