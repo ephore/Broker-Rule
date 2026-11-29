@@ -7,8 +7,8 @@
 | `adblock.list` | 52 | `REJECT` | Clash/adblock.yaml |
 | `direct.list` | 53 | `DIRECT` | Clash/direct.yaml |
 | `jp.list` | 110 | `🇯🇵 日本专线` | Clash/jp.yaml（含 Cloudflare 15 个 IPv4 + 7 个 IPv6 段） |
-| `hk.list` | 66 | `🇭🇰 香港专线` | Clash/hk.yaml |
-| `tw.list` | 188 | `🇨🇳 台湾专线` | Clash/tw.yaml |
+| `hk.list` | 67 | `🇭🇰 香港专线` | Clash/hk.yaml |
+| `tw.list` | 187 | `🇨🇳 台湾专线` | Clash/tw.yaml |
 | `us.list` | 318 | `🇺🇸 美国专线` | Clash/us.yaml |
 | `de.list` | 53 | `🇩🇪 德国专线` | Clash/de.yaml |
 | `sea.list` | 75 | `🌏 东南亚专线` | Clash/sea.yaml（Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz） |
