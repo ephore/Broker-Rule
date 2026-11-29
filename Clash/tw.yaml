@@ -162,7 +162,7 @@ payload:
   - 'DOMAIN,gateio-92b72.firebaseio.com'
   - 'DOMAIN,gateio-92b72.appspot.com'
 
-  # ── Matrixport 集团（BIT 交易所后端 / App / Matrixdock / Cactus Custody）（12 条）
+  # ── Matrixport 集团（BIT 交易所后端 / App / Matrixdock / Cactus Custody）（15 条）
   - 'DOMAIN-SUFFIX,bitappshare.com'
   - 'DOMAIN-SUFFIX,bitexch.app'
   - 'DOMAIN-SUFFIX,bitexch.dev'
@@ -175,6 +175,9 @@ payload:
   - 'DOMAIN-SUFFIX,mptcamp.com'
   - 'DOMAIN-SUFFIX,mpxbroker.com'
   - 'DOMAIN-SUFFIX,mycactus.com'
+  - 'DOMAIN-SUFFIX,longbridgewhale.com'
+  - 'DOMAIN-SUFFIX,longportwhale.com'
+  - 'DOMAIN-SUFFIX,bsmkweb.cc'
 
   # ── CDN（1 条）
   - 'DOMAIN,assets.eascdn.net'
