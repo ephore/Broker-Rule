@@ -13,7 +13,7 @@
 payload:
 
   # ── 交易所 / 钱包 App（Binance / OKX / Bitget / Gate / BitKeep / Backpack / BIT）
-  #    + Solana 生态平台（madlads / goposts / saasexch）（103 条）
+  #    + Binance NFT / SaaS 后端（nftstatic / saasexch.io / saasexch.info）（106 条）
   - 'DOMAIN-SUFFIX,backpack.exchange'
   - 'DOMAIN-SUFFIX,backpack.app'
   - 'DOMAIN-SUFFIX,xnftdata.com'
@@ -44,6 +44,9 @@ payload:
   - 'DOMAIN-SUFFIX,servicesbinance.com'
   - 'DOMAIN-SUFFIX,binanceqa.com'
   - 'DOMAIN-SUFFIX,bscdnweb.com'
+  - 'DOMAIN-SUFFIX,nftstatic.com'
+  - 'DOMAIN-SUFFIX,saasexch.io'
+  - 'DOMAIN-SUFFIX,saasexch.info'
   - 'DOMAIN-SUFFIX,binance.us'
   - 'DOMAIN-SUFFIX,trustwallet.com'
   - 'DOMAIN-SUFFIX,bscscan.com'
@@ -137,7 +140,7 @@ payload:
   - 'DOMAIN-SUFFIX,bitstreamonline.net'
   - 'DOMAIN-SUFFIX,w3-api.com'
   - 'DOMAIN-SUFFIX,panpno.com'
-  # ── Gate iOS App 自有域族与备用集群（12 条）
+  # ── Gate iOS App 自有域族与备用集群（16 条）
   #    SOA 与 gate.io / gate.com 完全一致（awsdns-hostmaster.amazon.com. 1 7200 900 1209600 86400）
   #    studiotv / bxjddjt / ldd678 为海外 API+WS 镜像集群，共用子域模式
   #    app-spot-ws.* / app-fx-ws.* / api-normal-v3.* / social-normal-v3.*
