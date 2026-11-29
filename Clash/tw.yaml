@@ -14,6 +14,7 @@ payload:
 
   # ── 交易所 / 钱包 App（Binance / OKX / Bitget / Gate / BitKeep / Backpack / BIT）
   #    + Binance NFT / SaaS 后端（nftstatic / saasexch.io / saasexch.info）（106 条）
+  #    + dquery.sintral.me：链上查询后端（CloudFront d1iuaxjkb8z8iz），后缀属第三方，仅收精确子域（107 条）
   - 'DOMAIN-SUFFIX,backpack.exchange'
   - 'DOMAIN-SUFFIX,backpack.app'
   - 'DOMAIN-SUFFIX,xnftdata.com'
@@ -45,6 +46,7 @@ payload:
   - 'DOMAIN-SUFFIX,binanceqa.com'
   - 'DOMAIN-SUFFIX,bscdnweb.com'
   - 'DOMAIN-SUFFIX,nftstatic.com'
+  - 'DOMAIN,dquery.sintral.me'
   - 'DOMAIN-SUFFIX,saasexch.io'
   - 'DOMAIN-SUFFIX,saasexch.info'
   - 'DOMAIN-SUFFIX,binance.us'
