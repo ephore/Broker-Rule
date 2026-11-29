@@ -102,7 +102,7 @@ payload:
   - 'DOMAIN-SUFFIX,whalesit.xyz'
   - 'DOMAIN-SUFFIX,longbridge-staging.com'
 
-  # ── dtcpay（新加坡持牌支付机构：多币种钱包 / 卡 / 收单）（2 条）
+  # ── dtcpay（新加坡持牌支付机构：多币种钱包 / 卡 / 收单）（3 条）
   #    com.dtc.wallet.mobileapp 2.0.67 Flutter IPA（192.5 MB）明文 flutter_assets 提取
   #    运营主体 Digital Treasures Center Pte Ltd，MAS 牌照 PS20200531
   #    dtcpay.com A 18.141.127.77 / 3.1.31.229（AWS ap-southeast-1）
@@ -110,5 +110,8 @@ payload:
   #    personal / applink / business / app / wallet.* 均 CNAME 至 Akamai edgekey
   #    auth.dtcpay.com → digitaltreasurescenter.us.auth0.com（Auth0 自定义域）
   #    已剔除 dtcpaypay.com / wallet.dtcpaypayment.com（条款 HTML 的 mailto 误链，均 NX）
+  #    运行日志补：static.dtcpayment.net（CloudFront 静态资源，13.226.69.x）；
+  #    dtcpayment.net A 52.221.149.120 / 18.140.173.155，SOA 与上两域逐字节相同
   - 'DOMAIN-SUFFIX,dtcpay.com'
   - 'DOMAIN-SUFFIX,dtcpayment.com'
+  - 'DOMAIN-SUFFIX,dtcpayment.net'
