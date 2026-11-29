@@ -115,3 +115,9 @@ payload:
   - 'DOMAIN-SUFFIX,lemfi.cloud'
   - 'DOMAIN-SUFFIX,lemfi.com'
   - 'DOMAIN-SUFFIX,lemonade.finance'
+  # ── Braze 欧洲集群（Cloudflare + eu-central-1 k8s）（1 条）
+  #    LemFi 26.48.0 运行日志实测：sdk.fra-02.braze.eu（→ *.cdn.cloudflare.net）
+  #      dust.fra-02.braze.eu（→ dust.k8s.cluster-002.p-euc-1.braze.eu，54.93.124.228 法兰克福）
+  #      sdk.fra-01.braze.eu 亦解析（172.64.152.249）；braze.eu 为 Braze 欧洲总域
+  #    用 SUFFIX 覆盖全部欧洲集群（fra-01/fra-02/…），不逐条列子域
+  - 'DOMAIN-SUFFIX,braze.eu'
