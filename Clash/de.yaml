@@ -57,8 +57,9 @@ payload:
   # ── Coinbase（1 条）
   - 'DOMAIN-SUFFIX,coinbase.com'
 
-  # ── Neverless（1 条）
+  # ── Neverless（2 条）
   - 'DOMAIN-SUFFIX,neverless.com'
+  - 'DOMAIN-SUFFIX,neverless.wtf'
 
   # ── 风控 / 反欺诈（8 条）
   - 'DOMAIN-SUFFIX,riskified.com'
