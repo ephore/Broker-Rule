@@ -102,3 +102,16 @@ payload:
   #    support.ur.app → mantle-81315.zendesk.com（Zendesk），partner → Vercel
   #    已剔除 Marqeta 卡组件 / Zendesk / ReadID / 极验 geetest 与 firebase 桶
   - 'DOMAIN-SUFFIX,ur.app'
+  # ── LemFi / RightCard Payment Services Ltd（英国伦敦，FCA EMI 牌照 900424）（3 条）
+  #    com.limefinance.Lemonade.ios 26.48.0 (602) 原生 Swift IPA（184 MB），36 个 Mach-O 全 FairPlay 加密
+  #    域名取自 Info.plist 配置项（非静态字符串）：APP/BFF/CARD/CREDIT/ESIM/OPEN_BANKING/CHATBOT/ASSISTANT
+  #      全部 https://api.lemfi.cloud/*；SOCKET_BASE_URL wss://api.lemfi.cloud/socket
+  #    lemfi.cloud SOA ns-1351.awsdns-40.org；asset.lemfi.com → d1c5a9xrl5sbk8.cloudfront.net
+  #    credit.lemfi.com → prod-dub-lb-….eu-west-1.elb.amazonaws.com（AWS 爱尔兰）
+  #    lemonade.finance 为旧品牌主域，Info.plist 仍有 11 处 LEGACY_* 端点 + AUTH_BASE_URL（auth. 仍是主认证）
+  #      该域 SOA 为 GoDaddy ns39.domaincontrol.com（与 lemfi 三域的 Route53 不同），但确属 LemFi 自有
+  #    已剔除 Onfido/Entrust/Idensic/Incognia/Prove/Kinegram/Braze/AppsFlyer/Branch/NewRelic/Sentry/Zendesk
+  #      / Firebase lemonade-finance 及 Onfido 模型 CDN d19xpeczeo7tzg.cloudfront.net；lemfi.me 无解析未收
+  - 'DOMAIN-SUFFIX,lemfi.cloud'
+  - 'DOMAIN-SUFFIX,lemfi.com'
+  - 'DOMAIN-SUFFIX,lemonade.finance'
