@@ -185,3 +185,18 @@ payload:
   - 'DOMAIN-SUFFIX,efinshares.com'
   - 'DOMAIN-SUFFIX,fswchains.com'
   - 'DOMAIN-SUFFIX,fosunwealth.hk'
+  # ── 云锋金融集团（有鱼 / YF Financial，00376.HK）（3 条）
+  #    com.RuiFuTech.Financial v6.x IPA（89.4 MB，nib 原生 App，主二进制未加密可直接读）
+  #    youyu.cn：全部业务域在这里 —— www（applinks 关联域）/m（H5 主站）/cms+sh-cms（内容与协议 PDF）/resources（Qiniu）/applinks-sit/-qa/-sit
+  #      主域 A 47.243.231.44（阿里云 HK），m/cms 118.143.140.10x（HKBN 香港），NS vip3/vip4.alidns.com，SOA hostmaster.hichina.com
+  #    youyu.hk：faq.youyu.hk 帮助中心 A 47.243.231.44；youyu.hk 同 NS/同 Google 验证串/TXT 同 yff.com 同 SPF 段，与 youyu.cn 同一运营主体
+  #    yff.com：集团官网（标题「上市金融科技公司 | 云锋金融」，页脚 00376.HK）A 47.243.231.44；
+  #      youyu.cn 的 MX mx3.yff.com、SPF ip4:210.176.224.240/28 mx:mail.yff.com 均指向它 —— 域名同一运营方
+  #    已剔除：yff.hk（dyna-ns 停放，A 54.215.31.113 美国）、yff.com.cn（NXDOMAIN）、ruifu.com（51.195.113.88 无关）
+  #      ruifutech.com（47.122.23.123，仅出现在 bundle id/证书串，无业务入口；DNS 无独立运营证据）
+  #      sz-cms.youyu.cn（NXDOMAIN，CN 内网线路）、applinks-sit/qa 环境、m-qa/sz-cms 等测试域
+  #      superapp5-d26d8.firebasestorage.app（Firebase）、codepush.appcenter.ms、imgsrc/2fimg 等 index.html 里的新闻配图外链
+  #      有料社区 index.html 内嵌的 jquery/bootstrap 版权声明域与世界名（sh-cms/sz-cms 仅为 CMS 双活线路）
+  - 'DOMAIN-SUFFIX,youyu.cn'
+  - 'DOMAIN-SUFFIX,youyu.hk'
+  - 'DOMAIN-SUFFIX,yff.com'
