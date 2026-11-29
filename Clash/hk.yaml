@@ -150,3 +150,18 @@ payload:
   - 'DOMAIN-SUFFIX,usmart.sg'
   - 'DOMAIN-SUFFIX,yxzjhk.com'
   - 'DOMAIN-SUFFIX,yxzjsg.com'
+  # ── 卓锐证券 / 卓锐金融集团（卓锐证券（香港）有限公司，SFC 中央编号 BRE865，1/2/4/5/9 号牌照）（4 条）
+  #    com.zhuorui.securities.hk 3.2.4(00001) IPA（112.8 MB）；主二进制 __TEXT 33.4 MB 全部 cryptid=1，
+  #    只剩 entitlements（主二进制尾部内嵌）与 lproj 字符串可读，因此域名主要来自这里 + 官网核对
+  #    entitlements：applinks:www.zhuoruint.com、webcredentials:backendpro.zr.hk（Apple 登录/绑卡凭据）
+  #    zr.hk A 8.218.193.133（cam.zr.hk 同 IP，开户 H5 oaccess），NS vip7/vip8.alidns.com，MX 在 sg.aliyun.com —— 香港出口正常可达
+  #    zr.com / hk.zr.com / www.zr.com 均 CNAME → *.queniuaa.com（43.109.70.19x，与 starryblu 静态域同边缘），集团站
+  #    zhuoruint.com / zr66.com CNAME → OSS cn-shenzhen 桶（zhuoruint / zhuorui-zr66），是国内落地页与邮件域，与 zrsec.com 同桶
+  #    已剔除：backendpro.zr.hk（已由 zr.hk 覆盖，ALB 双 IP、经 ga-…aliyunga0019.com）；zhuorui.com（203.12.200.78，dnspod，HK 机但无业务功能）
+  #      winfieldglobal.com（集团旗下赢领资本，Wix 托管）；zrotc.hk（官网公告明确其非本公司渠道，NX A）
+  #      zirconsecurities.com（Afternic 停放抢注）；zhuoruihk.com（东莞金属注射成型厂，同名不同业）
+  #      以及微博/新浪、网易易盾 dun.163、App 内网 appsflyersdk / Sensors / FBSDK / 腾讯
+  - 'DOMAIN-SUFFIX,zr.hk'
+  - 'DOMAIN-SUFFIX,zr.com'
+  - 'DOMAIN-SUFFIX,zhuoruint.com'
+  - 'DOMAIN-SUFFIX,zr66.com'
