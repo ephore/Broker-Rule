@@ -129,3 +129,24 @@ payload:
   - 'DOMAIN-SUFFIX,pandaremit.com'
   - 'DOMAIN-SUFFIX,wotransfer.com'
   - 'DOMAIN,www.starryblu.com'
+  # ── uSMART 盈立证券（香港 SFC 持牌法团 BJA907 / 新加坡 MAS CMS，UEN 202110113K）（6 条）
+  #    com.usmart.global.sg.stock 7.1.0(1871) IPA（179.8 MB）是 HK/SG/NZ 共用 App
+  #    主二进制 cryptid=1，__TEXT 65.8 MB 加密，仅尾部约 11 MB 可读；328 个 framework 同为 FairPlay
+  #    main.jsbundle 只有 1 MB 且是纯 RN 运行时（只有 react.dev 等），业务域名全在二进制尾部
+  #    Info.plist NSAppTransportSecurity 白名单（App 实际连接的域）：usmartglobal.com / usmartsecurities.com
+  #      / usmarthk.com / usmart.sg / usmartnz.com / yxzq.com / youxinhk.com / windin.com / usmartsecurities.com.hk/.com.cn
+  #    jsbridge_test.html（随 YXKit 打包，注释写明 HK/SG/US 共享）：m.usmart.hk、m.usmart.sg
+  #    usmart.sg → CloudFront d12cyf2bo229r6；usmartglobal.com A 47.242.182.40（阿里云 SG）；SOA 均为 Route53
+  #    usmarthk.com / usmart.hk / usmartsecurities.com A 119.28.205.187（阿里云 HK）
+  #      usmart.hk SOA ns-872.awsdns-45.net，但主 App ATS 只白名单 .com，故推 m.usmart.hk 与镜像域进本集
+  #    yxzjhk.com / yxzjsg.com 同为 47.119.134.60（dnspod 企业版，与 usmarthk.com 同账号）
+  #    已剔除：usmartsg.com（HK 后台备用线路，CloudFront d3sgt8zi1rr4z0）；usmartnz.com（新西兰，NZ 子域走 de）
+  #      usmartsecurities.com.cn / yxzq.com / ylzqhk.com / ylzqsg.com（阿里云 CN 内网，新加坡用户不连）
+  #      youxin.com / youxinhk.com / windin.com（友信金服集团金融科技域，非证券业务出入）；esunny.com.cn（易盛期货 SDK）
+  #      以及 Onfido / Jumio / 微博 / ShareSDK / 阿里云 RUM / Sensors / AWS / Firebase
+  - 'DOMAIN-SUFFIX,usmartglobal.com'
+  - 'DOMAIN-SUFFIX,usmartsecurities.com'
+  - 'DOMAIN-SUFFIX,usmarthk.com'
+  - 'DOMAIN-SUFFIX,usmart.sg'
+  - 'DOMAIN-SUFFIX,yxzjhk.com'
+  - 'DOMAIN-SUFFIX,yxzjsg.com'
