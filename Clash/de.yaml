@@ -68,6 +68,12 @@ payload:
   - 'DOMAIN-SUFFIX,neverless.com'
   - 'DOMAIN-SUFFIX,neverless.wtf'
 
+  # ── ether.fi（4 条）
+  - 'DOMAIN-SUFFIX,ether.fi'
+  - 'DOMAIN,email.mg.ether.fi'
+  - 'DOMAIN,sd.prod.eu.ether.fi'
+  - 'DOMAIN,p.production.sd.eu.ether.fi'
+
   # ── 风控 / 反欺诈（8 条）
   - 'DOMAIN-SUFFIX,riskified.com'
   - 'DOMAIN,use1-turn.fpjs.io'
