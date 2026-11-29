@@ -5,7 +5,7 @@
 # 用途：FlClash / mihomo rule-provider  →  RULE-SET,direct-academic,DIRECT
 payload:
 
-  # ── 后缀匹配（35 条）────────────────────────────
+  # ── 后缀匹配（41 条）────────────────────────────
   # ACS
   - 'DOMAIN-SUFFIX,acs.org'
   # Wiley
@@ -58,6 +58,16 @@ payload:
   - 'DOMAIN-SUFFIX,utppublishing.com'
   # 智慧树
   - 'DOMAIN-SUFFIX,hybbtree.com'
+  # WeLab Bank（汇丰旗下虚拟银行，风控敏感，必须直连）
+  - 'DOMAIN-SUFFIX,welab.bank'
+  - 'DOMAIN-SUFFIX,welab.com.hk'
+  # WeLab App 依赖的第三方 SDK
+  # LexisNexis ThreatMetrix 设备指纹
+  - 'DOMAIN-SUFFIX,online-metrix.net'
+  # SecIron RASP / 加固
+  - 'DOMAIN-SUFFIX,seciron.com'
+  - 'DOMAIN-SUFFIX,meawallet.app'
+  - 'DOMAIN-SUFFIX,mesl.cloud'
 
   # ── 精确匹配（18 条）────────────────────────────
   # OUP / SPIE / Hogrefe / 出版社子站
