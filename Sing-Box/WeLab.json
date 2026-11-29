@@ -1,0 +1,15 @@
+{
+  "version": 2,
+  "rules": [
+    {
+      "domain_suffix": [
+        "meawallet.app",
+        "mesl.cloud",
+        "online-metrix.net",
+        "seciron.com",
+        "welab.bank",
+        "welab.com.hk"
+      ]
+    }
+  ]
+}
