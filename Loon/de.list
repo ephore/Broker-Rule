@@ -45,6 +45,10 @@ DOMAIN,coinbase.onelink.me
 DOMAIN,coinbase-dapps.onelink.me
 DOMAIN-SUFFIX,neverless.com
 DOMAIN-SUFFIX,neverless.wtf
+DOMAIN-SUFFIX,ether.fi
+DOMAIN,email.mg.ether.fi
+DOMAIN,sd.prod.eu.ether.fi
+DOMAIN,p.production.sd.eu.ether.fi
 DOMAIN-SUFFIX,riskified.com
 DOMAIN,use1-turn.fpjs.io
 DOMAIN,api.sprig.com
