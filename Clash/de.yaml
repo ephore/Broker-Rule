@@ -36,7 +36,7 @@ payload:
   - 'DOMAIN-SUFFIX,cambiodecuenta.es'
   - 'DOMAIN-SUFFIX,n26.go.link'
 
-  # ── Kraken（13 条）
+  # ── Kraken（15 条）
   - 'DOMAIN-SUFFIX,kraken.com'
   - 'DOMAIN-SUFFIX,kraken.onl'
   - 'DOMAIN-SUFFIX,krakenfx.com'
@@ -50,6 +50,8 @@ payload:
   - 'DOMAIN-SUFFIX,krak.app'
   - 'DOMAIN-SUFFIX,getkrak.com'
   - 'DOMAIN,kraken.zendesk.com'
+  - 'DOMAIN-SUFFIX,kraken.trade'
+  - 'DOMAIN-SUFFIX,kraken.zone'
 
   # ── Coinbase（1 条）
   - 'DOMAIN-SUFFIX,coinbase.com'
