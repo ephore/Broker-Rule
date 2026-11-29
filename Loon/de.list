@@ -32,6 +32,8 @@ DOMAIN-SUFFIX,cryptowatch.com
 DOMAIN-SUFFIX,krak.app
 DOMAIN-SUFFIX,getkrak.com
 DOMAIN,kraken.zendesk.com
+DOMAIN-SUFFIX,kraken.trade
+DOMAIN-SUFFIX,kraken.zone
 DOMAIN-SUFFIX,coinbase.com
 DOMAIN-SUFFIX,neverless.com
 DOMAIN-SUFFIX,riskified.com
