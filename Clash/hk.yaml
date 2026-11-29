@@ -115,3 +115,14 @@ payload:
   - 'DOMAIN-SUFFIX,dtcpay.com'
   - 'DOMAIN-SUFFIX,dtcpayment.com'
   - 'DOMAIN-SUFFIX,dtcpayment.net'
+
+  # ── Starryblu / Wotransfer（新加坡 Wotransfer Pte. Ltd.，MAS MPI 牌照 PS20200501）（3 条）
+  #    com.nextpls.starryblu 2.5.4(356) IPA（164.5 MB）26 个 Mach-O 全 FairPlay 加密
+  #    明文仅 16 主机；品牌域来自 entitlements applinks / GuideLine.strings / blog
+  #    starryblu.com CNAME → ap-southeast-1.alb-291yjahksngziwm1hy.aliyuncsslbintl.com
+  #    SOA vip3.alidns.com. hostmaster.hichina.com.（nextpls / pandaremit 同账号）
+  #    p.pandaremit.com 为同集团 KYC/OCR 域，WotransferIdentifySDK 协议页实测引用
+  #    已剔除 dev1 / dev1-sf.pandaremit.com（包内 README 测试环境）与极验 geetest 全家
+  - 'DOMAIN-SUFFIX,starryblu.com'
+  - 'DOMAIN-SUFFIX,pandaremit.com'
+  - 'DOMAIN,www.starryblu.com'
