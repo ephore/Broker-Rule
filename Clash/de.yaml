@@ -93,3 +93,12 @@ payload:
 
   # ── 其他（1 条）
   - 'DOMAIN-KEYWORD,s2xiwm'
+
+  # ── UR / SR Saphirstein AG（瑞士苏黎世，FINMA Fintech 牌照，CHE-256.014.995）（1 条）
+  #    xyz.mantle.ur 3.9.2 (99901) Flutter IPA（77 MB），68 个 Mach-O 全 FairPlay 加密
+  #    flutter_assets 未混淆，明文仅 ur.app 一族；bridge_test.html 含 get.ur.app/my/usde-earn
+  #    ur.app A 216.150.1.1（Vercel）SOA awsdns-hostmaster.amazon.com；
+  #    get / api / www / docs.ur.app 均 CNAME 至 *.ur.app.edgesuite.net（Akamai）
+  #    support.ur.app → mantle-81315.zendesk.com（Zendesk），partner → Vercel
+  #    已剔除 Marqeta 卡组件 / Zendesk / ReadID / 极验 geetest 与 firebase 桶
+  - 'DOMAIN-SUFFIX,ur.app'
