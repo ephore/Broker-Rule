@@ -76,10 +76,11 @@ payload:
   # ── 统计 / 追踪（精确匹配）（1 条）
   - 'DOMAIN,muf.app-ads-services.com'
 
-  # ── Ethena Pay（主 API / 官网）（3 条）
+  # ── Ethena Pay（主 API / 官网）（4 条）
   - 'DOMAIN-SUFFIX,ethenapay-api.co'
   - 'DOMAIN-SUFFIX,ethenapay.co'
   - 'DOMAIN-SUFFIX,ethena.fi'
+  - 'DOMAIN,ethenapay.onelink.me'
   # ── 长桥证券 Longbridge（官网 / API / 行情 / 交易 / 开放平台）（15 条）
   #    网页端 longbridge.com 6 个页面 190 资源 + 150 个 JS chunk 静态提取
   #    自有域族 lbkrs / lbctrl / pbkrs / wbrks 四根域同挂阿里云 vip3/vip4.alidns.com
