@@ -1,6 +1,6 @@
 # Loon 分流规则
 
-与 `Clash/` 目录一一对应，共 **987 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
+与 `Clash/` 目录一一对应，共 **1004 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
 
 | 文件 | 条数 | [Rule] 里指定的策略 | 对应 Clash 文件 |
 |---|---|---|---|
@@ -12,6 +12,7 @@
 | `us.list` | 318 | `🇺🇸 美国专线` | Clash/us.yaml |
 | `de.list` | 70 | `🇩🇪 德国专线` | Clash/de.yaml |
 | `sea.list` | 75 | `🌏 东南亚专线` | Clash/sea.yaml（Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz） |
+| `oracle.list` | 17 | `Oracle` | Clash/oracle.yaml（Oracle 甲骨文：主站 / 文档 / 云控制台 / Java·MySQL·VirtualBox·NetBeans / Eloqua） |
 
 `Clash/kr.yaml` 为空规则集（0 条），不生成对应的 Loon 文件。
 
@@ -34,6 +35,7 @@ RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/tw.list,
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/us.list,🇺🇸 美国专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/de.list,🇩🇪 德国专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/sea.list,🌏 东南亚专线
+RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/oracle.list,Oracle
 
 # 兜底（FINAL 只能写在配置里）
 FINAL,PROXY
