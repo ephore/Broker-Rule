@@ -1,10 +1,10 @@
 # Loon 分流规则
 
-与 `Clash/` 目录一一对应，共 **1014 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
+与 `Clash/` 目录一一对应，共 **1056 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
 
 | 文件 | 条数 | [Rule] 里指定的策略 | 对应 Clash 文件 |
 |---|---|---|---|
-| `adblock.list` | 62 | `REJECT` | Clash/adblock.yaml |
+| `adblock.list` | 104 | `REJECT` | Clash/adblock.yaml |
 | `direct.list` | 57 | `DIRECT` | Clash/direct.yaml |
 | `jp.list` | 110 | `🇯🇵 日本专线` | Clash/jp.yaml（含 Cloudflare 15 个 IPv4 + 7 个 IPv6 段） |
 | `hk.list` | 114 | `🇭🇰 香港专线` | Clash/hk.yaml |
