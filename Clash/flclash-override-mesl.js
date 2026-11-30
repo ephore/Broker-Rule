@@ -160,6 +160,7 @@ function main(config) {
       name: "Oracle",
       type: "select",
       proxies: [
+      "DIRECT",
       "🇭🇰 香港 01",
       "🇭🇰 香港 02",
       "🇭🇰 香港 03 [0.3X]",
@@ -332,7 +333,6 @@ function main(config) {
       "🇿🇦 南非",
       "🇬🇱 格陵兰岛",
       "🇦🇶 南极洲",
-      "DIRECT"
       ]
     }
   ];
