@@ -1,0 +1,17 @@
+DOMAIN-SUFFIX,oracle.com
+DOMAIN-SUFFIX,oraclecloud.com
+DOMAIN-SUFFIX,oracleimg.com
+DOMAIN,www.oracle.com
+DOMAIN,cloud.oracle.com
+DOMAIN,console.oraclecloud.com
+DOMAIN,signon.oraclecloud.com
+DOMAIN,store.oracle.com
+DOMAIN,docs.oracle.com
+DOMAIN,download.oracle.com
+DOMAIN,yum.oracle.com
+DOMAIN,oss.oracle.com
+DOMAIN-SUFFIX,java.com
+DOMAIN-SUFFIX,mysql.com
+DOMAIN-SUFFIX,virtualbox.org
+DOMAIN-SUFFIX,netbeans.org
+DOMAIN-SUFFIX,eloqua.com
