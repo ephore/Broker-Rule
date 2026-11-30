@@ -1,0 +1,66 @@
+# ══════════════════════════════════════════════════════════════
+#  指定节点分流规则集 · Oracle 甲骨文（Oracle 官方站点 / 文档 / 云 / 营销）
+#
+#  格式：classical（与 adblock/direct 的 domain 格式不同）
+#    DOMAIN-SUFFIX,oracle.com
+#    DOMAIN,docs.oracle.com
+#
+#  ⚠️ 脚本里 my-oracle 的 behavior 必须写 "classical"
+#
+#  更新后清缓存：
+#    https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/oracle.yaml
+#
+#  内容（共 17 条）：
+#    · 主站与云控制台 —— 8 条
+#    · 文档 / 下载 / 样本仓库 —— 4 条
+#    · 产品域（Java / MySQL / VirtualBox / NetBeans）—— 4 条
+#    · 营销与邮件推送 —— 1 条
+#
+#  归属核查（2026-11-30，DoH）：
+#    · oracle.com / oraclecloud.com / oracleimg.com / java.com / mysql.com /
+#      virtualbox.org 全部 A → 138.1.33.162（Oracle 自建 IG 服务器）
+#    · SOA 统一为 ns1.p201.dns.oraclecloud.net. hostmaster.oracle.com. 2026113001
+#      （与 eloqua.com / oracleinfinity.io 同一 Oracle Dyn 托管区 = 同一账户）
+#    · www/docs 走 Akamai edgekey（ds-www.oracle.com.edgekey.net）；docs 为
+#      docs.oracle.com.akadns.net —— Akamai 仅边缘，源站是 Oracle
+#    · store.oracle.com → lb-oalosp-dp-prod-ext-https.oracle.com → 170.9.197.136
+#
+#  明确不收：
+#    · oracle.com.cn / oraclecloud.com.cn —— NS elle.ns.cloudflare.com、
+#      ns1.22.cn，与 Oracle 自有托管区无关，疑似第三方代持/停放
+#    · oraclecloud.cn —— SOA launch1.spaceship.net（Namecheap/Spaceship 注册商停放）
+#    · oracle-cdn.com —— SOA 与根域不同，Cloudflare 代理，未确认归属
+#    · oc-cdn.com —— SOA kiki.bunny.net（bunny CDN 默认 zone），apex 无 A 记录
+#    · oracleappstore.com —— 独立主机 74.220.199.6，与 Oracle 无 DNS 关联
+#    · oracle-samples.github.io —— GitHub Pages CNAME 托管，多租户平台
+#    · oraclecloud.net —— 虽有 hostmaster.oracle.com SOA，但 NS 为
+#      dynamicnetworkservices.net 且 apex/子域无 A 记录（注册池，无流量）
+#
+#  挂载：RULE-SET,my-oracle → Oracle 分组（脚本内由 MESL 订阅全部节点组成）
+# ══════════════════════════════════════════════════════════════
+payload:
+
+  # ── 主站与云控制台（8 条）────────────────────────────────
+  - 'DOMAIN-SUFFIX,oracle.com'
+  - 'DOMAIN-SUFFIX,oraclecloud.com'
+  - 'DOMAIN-SUFFIX,oracleimg.com'
+  - 'DOMAIN,www.oracle.com'
+  - 'DOMAIN,cloud.oracle.com'
+  - 'DOMAIN,console.oraclecloud.com'
+  - 'DOMAIN,signon.oraclecloud.com'
+  - 'DOMAIN,store.oracle.com'
+
+  # ── 文档 / 下载 / 样本仓库（4 条）────────────────────────
+  - 'DOMAIN,docs.oracle.com'
+  - 'DOMAIN,download.oracle.com'
+  - 'DOMAIN,yum.oracle.com'
+  - 'DOMAIN,oss.oracle.com'
+
+  # ── 产品域（Java / MySQL / VirtualBox / NetBeans）（4 条）
+  - 'DOMAIN-SUFFIX,java.com'
+  - 'DOMAIN-SUFFIX,mysql.com'
+  - 'DOMAIN-SUFFIX,virtualbox.org'
+  - 'DOMAIN-SUFFIX,netbeans.org'
+
+  # ── 营销与邮件推送（1 条）───────────────────────────────
+  - 'DOMAIN-SUFFIX,eloqua.com'
