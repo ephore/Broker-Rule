@@ -129,12 +129,4 @@ DOMAIN,bundler.biconomy.io
 DOMAIN,paymaster.biconomy.io
 DOMAIN,plasma.gateway.tenderly.co
 DOMAIN-SUFFIX,bridge.xyz
-DOMAIN-SUFFIX,sumsub.com
-DOMAIN-SUFFIX,withpersona.com
-DOMAIN-SUFFIX,i.posthog.com
-DOMAIN-SUFFIX,appsflyer.com
-DOMAIN,o447951.ingest.sentry.io
-DOMAIN-SUFFIX,intercom.io
-DOMAIN,intercom.help
-DOMAIN,vitals.vercel-insights.com
 DOMAIN,pay.coinbase.com
