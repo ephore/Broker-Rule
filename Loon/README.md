@@ -14,7 +14,7 @@
 | `sea.list` | 75 | `🌏 东南亚专线` | Clash/sea.yaml（Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz） |
 | `oracle.list` | 17 | `Oracle` | Clash/oracle.yaml（Oracle 甲骨文：主站 / 文档 / 云控制台 / Java·MySQL·VirtualBox·NetBeans / Eloqua） |
 
-`Clash/kr.yaml` 为空规则集（0 条），不生成对应的 Loon 文件。
+韩国专线没有独立规则集：原 `Clash/kr.yaml` 一直是空文件（0 条），已于 2026-12 删除；Polymarket 等 Korea 相关域名统一放在 `sea.yaml`。
 
 ## 使用方法
 
