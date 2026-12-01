@@ -1,6 +1,6 @@
 # Loon 分流规则
 
-与 `Clash/` 目录一一对应，共 **1080 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
+与 `Clash/` 目录一一对应，共 **1079 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
 
 | 文件 | 条数 | [Rule] 里指定的策略 | 对应 Clash 文件 |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | `direct.list` | 60 | `DIRECT` | Clash/direct.yaml |
 | `jp.list` | 110 | `🇯🇵 日本专线` | Clash/jp.yaml（含 Cloudflare 15 个 IPv4 + 7 个 IPv6 段） |
 | `hk.list` | 132 | `🇭🇰 香港专线` | Clash/hk.yaml |
-| `tw.list` | 191 | `🇨🇳 台湾专线` | Clash/tw.yaml |
+| `tw.list` | 190 | `🇨🇳 台湾专线` | Clash/tw.yaml |
 | `us.list` | 318 | `🇺🇸 美国专线` | Clash/us.yaml |
 | `de.list` | 70 | `🇩🇪 德国专线` | Clash/de.yaml |
 | `sea.list` | 75 | `🌏 东南亚专线` | Clash/sea.yaml（Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz） |
@@ -18,23 +18,24 @@
 
 ## 使用方法
 
-把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停）：
+把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停；此处顺序与 `Clash/flclash-override-mesl.js` 的 `prepend` 完全一致：direct → adblock → hk → tw → sea → jp → us → de → oracle）：
 
 ```
 [Rule]
-# 去广告（最先匹配）
-RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/adblock.list,REJECT
-
-# 学术出版直连
+# ① 学术出版直连
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/direct.list,DIRECT
+# ② 自定义去广告
+RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/adblock.list,REJECT
+# ③ blackmatrix7 去广告（如需与 FlClash 完全对齐，再补这一行）
+# RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/bm7-ad.list,REJECT
 
-# 分区专线（策略名需与 Loon 配置一致）
-RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/jp.list,🇯🇵 日本专线
+# ④–⑩ 分区专线（策略名需与 Loon 配置一致）
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/hk.list,🇭🇰 香港专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/tw.list,🇨🇳 台湾专线
+RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/sea.list,🌏 东南亚专线
+RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/jp.list,🇯🇵 日本专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/us.list,🇺🇸 美国专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/de.list,🇩🇪 德国专线
-RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/sea.list,🌏 东南亚专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/oracle.list,Oracle
 
 # 兜底（FINAL 只能写在配置里）
