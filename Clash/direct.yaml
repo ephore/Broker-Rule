@@ -5,7 +5,7 @@
 # 用途：FlClash / mihomo rule-provider  →  RULE-SET,direct-academic,DIRECT
 payload:
 
-  # ── 后缀匹配（41 条）────────────────────────────
+  # ── 后缀匹配（44 条）────────────────────────────
   # ACS
   - 'DOMAIN-SUFFIX,acs.org'
   # Wiley
@@ -64,6 +64,10 @@ payload:
   # SecIron RASP / 加固
   - 'DOMAIN-SUFFIX,seciron.com'
   - 'DOMAIN-SUFFIX,meawallet.app'
+  # 直播吧（体育直播资讯站）
+  - 'DOMAIN-SUFFIX,zhibo8.com'
+  - 'DOMAIN-SUFFIX,zhibo8.cc'
+  - 'DOMAIN-SUFFIX,duoduocdn.com'
   # ── 精确匹配（18 条）────────────────────────────
   # OUP / SPIE / Hogrefe / 出版社子站
   - 'DOMAIN,academic.oup.com'
