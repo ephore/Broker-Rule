@@ -1,11 +1,11 @@
 # Loon 分流规则
 
-与 `Clash/` 目录一一对应，共 **1070 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
+与 `Clash/` 目录一一对应，共 **1080 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
 
 | 文件 | 条数 | [Rule] 里指定的策略 | 对应 Clash 文件 |
 |---|---|---|---|
-| `adblock.list` | 104 | `REJECT` | Clash/adblock.yaml |
-| `direct.list` | 57 | `DIRECT` | Clash/direct.yaml |
+| `adblock.list` | 107 | `REJECT` | Clash/adblock.yaml |
+| `direct.list` | 60 | `DIRECT` | Clash/direct.yaml |
 | `jp.list` | 110 | `🇯🇵 日本专线` | Clash/jp.yaml（含 Cloudflare 15 个 IPv4 + 7 个 IPv6 段） |
 | `hk.list` | 132 | `🇭🇰 香港专线` | Clash/hk.yaml |
 | `tw.list` | 191 | `🇨🇳 台湾专线` | Clash/tw.yaml |
@@ -50,7 +50,7 @@ FINAL,PROXY
 
 `.list` 里的目标策略名必须和 Loon 配置里的一致，否则规则不生效。需要建：
 
-`🇯🇵 日本专线`、`🇭🇰 香港专线`、`🇨🇳 台湾专线`、`🇺🇸 美国专线`、`🇩🇪 德国专线`、`🌏 东南亚专线`
+`🇯🇵 日本专线`、`🇭🇰 香港专线`、`🇨🇳 台湾专线`、`🇺🇸 美国专线`、`🇩🇪 德国专线`、`🌏 东南亚专线`、`Oracle`
 
 或者把 `.list` 里的策略名全局替换成你已有的策略名。
 
