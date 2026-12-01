@@ -13,13 +13,13 @@
 payload:
 
   # ── 交易所 / 钱包 App（Binance / OKX / Bitget / Gate / BitKeep / Backpack / BIT）
-  #    + Binance NFT / SaaS 后端（nftstatic / saasexch.io / saasexch.info）（106 条）
-  #    + dquery.sintral.me：链上查询后端（CloudFront d1iuaxjkb8z8iz），后缀属第三方，仅收精确子域（107 条）
+  #    + Binance NFT / SaaS 后端（nftstatic / saasexch.io / saasexch.info）（105 条）
+  #    + dquery.sintral.me：链上查询后端（CloudFront d1iuaxjkb8z8iz），后缀属第三方，仅收精确子域（106 条）
+  #    剔除 backpack.workers.dev：jp.yaml 已有 workers.dev 后缀（Cloudflare 段），此条永远不会命中
   - 'DOMAIN-SUFFIX,backpack.exchange'
   - 'DOMAIN-SUFFIX,backpack.app'
   - 'DOMAIN-SUFFIX,xnftdata.com'
   - 'DOMAIN-SUFFIX,xnfts.dev'
-  - 'DOMAIN-SUFFIX,backpack.workers.dev'
   - 'DOMAIN-SUFFIX,bpx.works'
   - 'DOMAIN-SUFFIX,bpx.systems'
   - 'DOMAIN-SUFFIX,bit.com'
