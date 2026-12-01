@@ -51,7 +51,6 @@ DOMAIN,ulogs.umeng.com
 DOMAIN,utoken.umeng.com
 DOMAIN,umeng-cn-shenzhen520.cn-shenzhen.log.aliyuncs.com
 DOMAIN-SUFFIX,snssdk.com
-DOMAIN-SUFFIX,ctobsnssdk.com
 DOMAIN-SUFFIX,csjplatform.com
 DOMAIN-SUFFIX,pangle.cn
 DOMAIN-SUFFIX,pangle.io
