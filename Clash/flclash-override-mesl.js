@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════════
-//  FlClash 覆写脚本 · 完整版（日本 + 香港 + 台湾 + 美国 + 德国 + 东南亚）
+//  FlClash 覆写脚本 · 完整版（日本 + 香港 + 台湾 + 美国 + 德国 + 东南亚 + Oracle）
 //
 //  规则集（ephore/Broker-Rule → Clash/）
 //    ├─ adblock.yaml  → RULE-SET,my-adblock,REJECT   广告（classical）
@@ -9,7 +9,8 @@
 //    ├─ tw.yaml       → RULE-SET,my-tw,🇨🇳 台湾专线   交易所/钱包/CDN（classical）
 //    ├─ us.yaml       → RULE-SET,my-us,🇺🇸 美国专线   AT&T/DIRECTV/Yahoo/Reddit（classical）
 //    ├─ de.yaml       → RULE-SET,my-de,🇩🇪 德国专线   N26/Kraken/Coinbase（classical）
-//    └─ sea.yaml      → RULE-SET,my-sea,🌏 东南亚专线  Polymarket（classical）
+//    ├─ sea.yaml      → RULE-SET,my-sea,🌏 东南亚专线  Polymarket（classical）
+//    └─ oracle.yaml   → RULE-SET,my-oracle,Oracle     Oracle 甲骨文（classical）
 //
 //  外部
 //    └─ blackmatrix7 → RULE-SET,bm7-ad,REJECT
