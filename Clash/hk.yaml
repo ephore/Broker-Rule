@@ -268,9 +268,8 @@ payload:
   #    · 登录 / 钱包：privy（auth/api.wallet.privy.io，TEE 托管钱包）、pimlico（ERC-4337 bundler/paymaster）、
   #      biconomy（bundler/paymaster）、tenderly（交易模拟 / 广播网关）
   #    · 入金桥：bridge.xyz（Bridge 稳定币基础设施，api.bridge.xyz 走 us-west-2 ELB）
-  #    · 风控 / 实名：api.sumsub.com（Sumsub，主要用自然人口径）、withpersona.com（Persona KYC）
-  #    · 统计 / 埋点：PostHog（us/eu.i.posthog.com）、AppsFlyer（api/api2）、Sentry（o447951 ingest）、
-  #      Vercel Vitals；Intercom 客服
+  #    · 风控 / 实名：不入组（Sumsub / Persona 走默认策略，与归因/统计同类处理）
+  #    · 统计 / 埋点 / 归因 / 客服：不入组（PostHog、AppsFlyer、Sentry、Vercel Vitals、Intercom）
   #    · 出金 / 法币通道：pay.coinbase.com、MoonPay（平台托管页）
   #    · 未收：RPC 与区块浏览器（rpc.juneo-mainnet.network / *.skalenodes / *.privy.systems /
   #      v1.orchestrator.rhinestone.dev / *.drpc / infura / alchemy / rpc.ankr 等）—— 纯链上读写，
@@ -293,12 +292,4 @@ payload:
   - 'DOMAIN,paymaster.biconomy.io'
   - 'DOMAIN,plasma.gateway.tenderly.co'
   - 'DOMAIN-SUFFIX,bridge.xyz'
-  - 'DOMAIN-SUFFIX,sumsub.com'
-  - 'DOMAIN-SUFFIX,withpersona.com'
-  - 'DOMAIN-SUFFIX,i.posthog.com'
-  - 'DOMAIN-SUFFIX,appsflyer.com'
-  - 'DOMAIN,o447951.ingest.sentry.io'
-  - 'DOMAIN-SUFFIX,intercom.io'
-  - 'DOMAIN,intercom.help'
-  - 'DOMAIN,vitals.vercel-insights.com'
   - 'DOMAIN,pay.coinbase.com'
