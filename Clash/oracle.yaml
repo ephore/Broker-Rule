@@ -10,11 +10,12 @@
 #  更新后清缓存：
 #    https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/oracle.yaml
 #
-#  内容（共 17 条）：
+#  内容（共 23 条）：
 #    · 主站与云控制台 —— 8 条
 #    · 文档 / 下载 / 样本仓库 —— 4 条
 #    · 产品域（Java / MySQL / VirtualBox / NetBeans）—— 4 条
-#    · 营销与邮件推送 —— 1 条
+#    · Oracle 收购 / 关联网站（sun/ateam/foundation/java.net/covid19）—— 6 条
+#    · 营销与邮件推送 —— 2 条
 #
 #  归属核查（2026-11-30，DoH）：
 #    · oracle.com / oraclecloud.com / oracleimg.com / java.com / mysql.com /
@@ -24,6 +25,21 @@
 #    · www/docs 走 Akamai edgekey（ds-www.oracle.com.edgekey.net）；docs 为
 #      docs.oracle.com.akadns.net —— Akamai 仅边缘，源站是 Oracle
 #    · store.oracle.com → lb-oalosp-dp-prod-ext-https.oracle.com → 170.9.197.136
+#
+#  明确不收（2026-12-02 追加核查）：
+#    · bronto.com —— Oracle 已出售；apex A 23.51.14.135、www 216.27.63.200，
+#      均非 Oracle 网段，现由独立公司运营
+#    · addthis.com / addthiscdn.com / addthisedge.com —— AddThis 已停服，
+#      apex 无 A 记录，空壳域（NS 仍注册 Oracle Dyn 区）
+#    · custhelp.com —— RightNow 客服系统，NS 已迁至 rightnowtech.com
+#    · bluekai.com —— NS 在 AWS Route53（ns-1497.awsdns-59.org），非 Oracle 托管
+#    · en25.com / responsys.net —— Responsys 邮件；en25 apex 仅 208.80.56.11，
+#      responsys.net apex 无 A（www 仅 CNAME 跳 www-legacy.oracle.com）
+#    · eloquaeditors.com / eloquapreview.com —— 营销编辑器预览环境，apex 无 A
+#    · addthis.com.edgekey.net —— NXDOMAIN（edgekey 主机名为客户自有前缀）
+#    · a1cbafa5ea9a6480cb8e9ffba46cbad9-466059813.us-west-2.elb.amazonaws.com
+#      —— AWS ELB 自动生成长串，已 NXDOMAIN，换账号即失效
+#    · oracle / java（裸 TLD）—— DOMAIN-SUFFIX 会整收 .oracle / .java 顶级域
 #
 #  明确不收：
 #    · oracle.com.cn / oraclecloud.com.cn —— NS elle.ns.cloudflare.com、
@@ -62,5 +78,19 @@ payload:
   - 'DOMAIN-SUFFIX,virtualbox.org'
   - 'DOMAIN-SUFFIX,netbeans.org'
 
-  # ── 营销与邮件推送（1 条）───────────────────────────────
+  # ── Oracle 收购 / 关联网站（6 条，2026-12-02 核查）────────
+  # 证据：ateam-oracle.com、oraclefoundation.org、sun.com 的 A 全部指向
+  #   138.1.33.162（与 oracle.com 同一台 Oracle IG 服务器）；
+  #   java.net NS 为 ns1.p201.dns.oraclecloud.net（与 java.com 同区）；
+  #   covid19rx.org / covid19-rx.org A → 2.21.164.83 / 23.63.76.89，
+  #   NS 含 ns*.p201.dns.oraclecloud.net 且落同一 Akamai 边缘。
+  - 'DOMAIN-SUFFIX,ateam-oracle.com'
+  - 'DOMAIN-SUFFIX,oraclefoundation.org'
+  - 'DOMAIN-SUFFIX,sun.com'
+  - 'DOMAIN-SUFFIX,java.net'
+  - 'DOMAIN-SUFFIX,covid19rx.org'
+  - 'DOMAIN-SUFFIX,covid19-rx.org'
+
+  # ── 营销与邮件推送（2 条）───────────────────────────────
   - 'DOMAIN-SUFFIX,eloqua.com'
+  - 'DOMAIN-SUFFIX,oracleinfinity.io'
