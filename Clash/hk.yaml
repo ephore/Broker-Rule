@@ -293,3 +293,19 @@ payload:
   - 'DOMAIN,plasma.gateway.tenderly.co'
   - 'DOMAIN-SUFFIX,bridge.xyz'
   - 'DOMAIN,pay.coinbase.com'
+
+  # ── Infini Money（港币/稳定币银行卡，3 条，2026-12-02 从 iOS IPA 提取）──
+  #    · money.infini.infini 1.6.0 (53)，Expo/RN，域名全在 main.jsbundle
+  #    · infini.money 及 www/app/api/help/app-download 全部 Cloudflare 代理
+  #      (104.26.14/15.138、172.67.71.177)，主 API 走 api.infini.money
+  #    · 资源桶 infini-public-assets.s3.ap-east-1 → s3-r-w.ap-east-1
+  #      （香港区，卡片图/视频/分享海报）；不收 amazonaws.com 大后缀，精确到桶
+  #    · u.expo.dev 是 EAS 热更新（EXUpdatesCheckOnLaunch=ALWAYS），
+  #      用精确条避免误收 expo.dev 下的文档站
+  #    · 与 Plasma One 同为境外卡产品，同 hk 组
+  #    · 未收：PostHog/Sentry/AppsFlyer（埋点归因，按既有口径）、
+  #      Ankr/Infura/Chainstack/Polygon RPC 与 blockscout/etherscan（纯链上读写）、
+  #      flagcdn、challenges.cloudflare.com、ai-gateway.vercel.sh（通用第三方）
+  - 'DOMAIN-SUFFIX,infini.money'
+  - 'DOMAIN,infini-public-assets.s3.ap-east-1.amazonaws.com'
+  - 'DOMAIN,u.expo.dev'
