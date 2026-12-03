@@ -112,3 +112,39 @@ payload:
   - 'DOMAIN,astat.bugly.qcloud.com'
   - 'DOMAIN,astat.bugly.cros.wr.pvp.net'
   - 'DOMAIN,plbslog.umeng.com'
+
+  # ── Yahoo / AT&T 内容站广告链（2026-12-02 实测 currently.att.yahoo.com）──
+  # 实测 52 个请求域，以下为第三方 SSP/DSP/身份同步/审计面板（Kargo、Taboola、
+  # PubMatic、Media.net、Magnite、Criteo、Index Exchange、OpenX、Sonobi、Seedtag、
+  # 3lift、Cootlogix、Xandr、Trade Desk、LiveIntent、Adobe AAM、Comscore、LiveRamp、
+  # Google AdX/GPT/GTM、Yahoo 自家 SSP ay.delivery、Verint 会话回放、反作弊 clean.gg）
+  - 'DOMAIN-SUFFIX,taboola.com'
+  - 'DOMAIN-SUFFIX,pubmatic.com'
+  - 'DOMAIN-SUFFIX,pubmnet.com'
+  - 'DOMAIN-SUFFIX,media.net'
+  - 'DOMAIN-SUFFIX,rubiconproject.com'
+  - 'DOMAIN-SUFFIX,criteo.com'
+  - 'DOMAIN-SUFFIX,casalemedia.com'
+  - 'DOMAIN-SUFFIX,openx.net'
+  - 'DOMAIN-SUFFIX,sonobi.com'
+  - 'DOMAIN-SUFFIX,seedtag.com'
+  - 'DOMAIN-SUFFIX,3lift.com'
+  - 'DOMAIN-SUFFIX,kargo.com'
+  - 'DOMAIN-SUFFIX,cootlogix.com'
+  - 'DOMAIN-SUFFIX,adnxs.com'
+  - 'DOMAIN-SUFFIX,adsrvr.org'
+  - 'DOMAIN-SUFFIX,liadm.com'
+  - 'DOMAIN-SUFFIX,liveintent.com'
+  - 'DOMAIN-SUFFIX,demdex.net'
+  - 'DOMAIN-SUFFIX,scorecardresearch.com'
+  - 'DOMAIN-SUFFIX,rlcdn.com'
+  - 'DOMAIN-SUFFIX,googlesyndication.com'
+  - 'DOMAIN-SUFFIX,doubleclick.net'
+  - 'DOMAIN-SUFFIX,googletagmanager.com'
+  - 'DOMAIN-SUFFIX,ay.delivery'
+  - 'DOMAIN-SUFFIX,verint-cdn.com'
+  - 'DOMAIN-SUFFIX,ad-delivery.net'
+  - 'DOMAIN-SUFFIX,clean.gg'
+  - 'DOMAIN-SUFFIX,athwartwhoafat.com'
+  - 'DOMAIN-SUFFIX,rubiconproject.net'
+
