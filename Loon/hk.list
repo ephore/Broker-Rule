@@ -130,3 +130,6 @@ DOMAIN,paymaster.biconomy.io
 DOMAIN,plasma.gateway.tenderly.co
 DOMAIN-SUFFIX,bridge.xyz
 DOMAIN,pay.coinbase.com
+DOMAIN-SUFFIX,infini.money
+DOMAIN,infini-public-assets.s3.ap-east-1.amazonaws.com
+DOMAIN,u.expo.dev
