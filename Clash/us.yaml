@@ -339,3 +339,7 @@ payload:
 
   # ── 精确匹配
   - 'DOMAIN,cdn.js7k.com'
+  # Yahoo/Verizon 同意管理平台（CMP）。只加精确条、不加 oath.com 后缀：
+  #   oath.com 下还有 dcs-core-dmp（广告 DMP），整收会把同意墙和广告一起放进来。
+  #   解析 consent-cmp-prod.dcs-core-dmp-prd.aws.oath.cloud → AWS，归属明确。
+  - 'DOMAIN,consent.cmp.oath.com'
