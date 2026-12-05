@@ -191,6 +191,36 @@ function main(config) {
     else config["proxy-groups"].unshift(g);
   });
 
+  // ── 0.4 健康检查地址改成 HTTPS ─────────────────────────────
+  //    原因：mihomo 的 URL 测速会「连发两次」——先 HEAD 探一下再正式请求。
+  //      · http://cp.cloudflare.com/generate_204 是 captive-portal 探测点，
+  //        部分机场会劫持它做跳转 / 登录，且不支持重复 HEAD → 第二次请求
+  //        返回非 204，节点被误判为死亡，日志刷
+  //        "failed to get the second response ... io: read/write on closed pipe"。
+  //      · HTTPS 有 TLS 握手，劫持者拿不到合法证书就没法劫持，测速更可信。
+  //    只改「测速地址」，不动业务流量走向。
+  var HEALTH_URL = "https://www.gstatic.com/generate_204";
+  var HEALTH = {
+    enable: true,
+    url: HEALTH_URL,
+    interval: 300,
+    lazy: true,
+    timeout: 5000
+  };
+  config["proxy-groups"] = config["proxy-groups"] || [];
+  config["proxy-groups"].forEach(function (g) {
+    if (!g || g.name === "GLOBAL") return;
+    g["health-check"] = Object.assign({}, HEALTH);
+    // 分组级 URL 测试（fallback / url-test 才用，select 无副作用）
+    if (g.type === "url-test" || g.type === "fallback") g.url = HEALTH_URL;
+    g.interval = g.interval || 300;
+  });
+  if (Array.isArray(config["proxies"])) {
+    config["proxies"].forEach(function (p) {
+      if (p) p["health-check"] = Object.assign({}, HEALTH);
+    });
+  }
+
   // ── 0.5 开启域名嗅探 ───────────────────────────────────────
   //    作用：让「直连 IP」和「QUIC/HTTP3」的连接也能识别出域名，
   //          否则广告 SDK（自带 DNS / 硬编码 IP / 走 UDP 443）会绕过所有
