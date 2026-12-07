@@ -309,3 +309,45 @@ payload:
   - 'DOMAIN-SUFFIX,infini.money'
   - 'DOMAIN,infini-public-assets.s3.ap-east-1.amazonaws.com'
   - 'DOMAIN,u.expo.dev'
+
+  # ── 富途牛牛 / moomoo / Airstar（10 条，2026-12-05 从 APK v16.41.27708 提取）──
+  #    来源：base.apk 36 个 dex 的裸域扫描，共 219 个候选、约 100 个有效业务域
+  #  归属核查（DoH）：
+  #    · futunn.com   A 119.28.218.206，NS ns3/4.dnsv4.com（腾讯 DNSPod 企业版）
+  #    · futu5.com    同上 dnsv4.com 区；www.futu5.com → 129.226.111.60（行情长连接域）
+  #    · futuhk.com   A 43.135.111.59，NS AWS Route53（香港实体）
+  #    · futuhn.com   A 129.226.111.45 / confnn 81.71.250.202，NS dnspod.net
+  #                    —— App 里真实引用的备用拼写，不是笔误丢掉的误报
+  #    · futuniuniu.com A 81.71.82.49，NS dnspod.net（牛牛旧域）
+  #    · futufin.com  money-plus.futufin.com → eo.dnse2.com / 43.174.250.223（EdgeOne）
+  #    · moomoo.com   A 124.156.233.223，NS ns3/4.dnsv5.com（DNSPod）
+  #    · moomooapp.com A 43.129.150.223，NS dnspod.net（海外版下载 / CDN）
+  #    · elebank.com  www → eo.dnse4.com / 43.169.32.14，NS Google Cloud DNS
+  #    · airstarbank.com www/app → eo.dnse5.com / 43.159.109.33，NS Google Cloud DNS
+  #      （Airstar Bank 为富途控股旗下新加坡数字银行）
+  #  覆盖范围：futunn.com 下 33 个子域（api/api5/auth/pass/passport/conf/sdauth/token/
+  #    finance/portfolio/qquote/stock-resource/static/webcache/news/live/coupon/course/
+  #    report/support/update/avatar/emoticon/statementftt/exchangeftt/snsim/funds5/risk5/
+  #    w5/my5/qm/earningshub/invite-code/promo），moomoo.com 下 22 个子域，
+  #    elebank/airstarbank 下 platform.* 全套
+  #  明确不收：
+  #    · moomoocn.com —— 只在 live./news. 出现，主业务已被 moomoo.com 覆盖
+  #    · moomooinc.com —— NS ns31.domaincontrol.com（GoDaddy）、A 指向 216.239.32.21，
+  #      与富途自有 DNSPod 体系不符，无法确认归属
+  #    · 归因 / 埋点 —— futunn.onelink.me、appsflyersdk.com、hevents.appsflyer-cn.com、
+  #      app-measurement.com（Firebase）
+  #    · 第三方 SDK —— 腾讯云直播（*.myqcloud.com、*.qcloud.com、tlivesource.com、
+  #      vod*.com 系列）、运营商一键登录（cmpassport.com）、厂商推送
+  #      （xiaomi/vivo/huawei/honor）、KYC（jumio.ai、zoloz.net）、小米金融 insightbank.mi.com
+  #    · 分享外链 —— www.baidu.com、qq.com、facebook.com、instagram.com
+  #    · 无法核实 —— cn.futu.f3c.net、ih5.cn、p.ai、d.b.tw、position.xyz、data.so、model.link
+  - 'DOMAIN-SUFFIX,futunn.com'
+  - 'DOMAIN-SUFFIX,futuhk.com'
+  - 'DOMAIN-SUFFIX,futuhn.com'
+  - 'DOMAIN-SUFFIX,futuniuniu.com'
+  - 'DOMAIN-SUFFIX,futu5.com'
+  - 'DOMAIN-SUFFIX,futufin.com'
+  - 'DOMAIN-SUFFIX,moomoo.com'
+  - 'DOMAIN-SUFFIX,moomooapp.com'
+  - 'DOMAIN-SUFFIX,elebank.com'
+  - 'DOMAIN-SUFFIX,airstarbank.com'
