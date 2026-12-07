@@ -351,3 +351,21 @@ payload:
   - 'DOMAIN-SUFFIX,moomooapp.com'
   - 'DOMAIN-SUFFIX,elebank.com'
   - 'DOMAIN-SUFFIX,airstarbank.com'
+
+  # ── 富途牛牛 · 抓包补充（2 条，2026-12-07 PCAPdroid 实测）──
+  #    抓包：cn.futu.trader.universal 355 条记录 / 103 条 DNS / 55 个域
+  #    已有 futunn.com、moomoo.com、futufin.com 后缀覆盖了其中 48 个，只差这两个：
+  #    · futustatic.com      NS laura/saw.dnspod.net（与 moomooapp、futufin 同 DNSPod 账户）
+  #                          A 106.55.175.98；cdn.futustatic.com → cdn.dnsv1.com（腾讯云 CDN 调度）
+  #                          用途：公告 / 投资者关系静态资源
+  #    · my-imcloud.com      NS ns3/4.dnsv5.com（与 moomoo.com 同 DNSPod 区）
+  #                          A 106.55.120.91 / 120.53.71.88
+  #                          抓包中 1400001456l4c.my-imcloud.com 有实际连接；富途社群 IM 长连接
+  #  抓包中不收（第三方）：
+  #    · time1~5.cloud.tencent.com（NTP 对时，13 次）、shortconn.im.qcloud.com（8080）、
+  #      nnq-1251001049.cos.ap-guangzhou.myqcloud.com、1251001049.trtcube-license.cn
+  #    · nglcg5.launches.appsflyersdk.com（归因）、graph.facebook.com（FB 登录 SDK 探测，
+  #      9 次连接 —— 不入 adblock，避免连带影响其它应用的 FB 登录）
+  #    · content-autofill.googleapis.com（WebView 自动填充）
+  - 'DOMAIN-SUFFIX,futustatic.com'
+  - 'DOMAIN-SUFFIX,my-imcloud.com'
