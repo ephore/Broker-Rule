@@ -369,3 +369,32 @@ payload:
   #    · content-autofill.googleapis.com（WebView 自动填充）
   - 'DOMAIN-SUFFIX,futustatic.com'
   - 'DOMAIN-SUFFIX,my-imcloud.com'
+
+  # ── 富途集团域补全（12 条，2026-12-07 依照 futu.json sing-box 规则集逐个 DoH 核查）──
+  #    21 个候选全部确认为富途自有（DNSPod 各版本区 / AWS Route53 / 腾讯 EdgeOne），
+  #    已在库 9 个（futu5/futufin/futuhk/futuhn/futuniuniu/futunn/futustatic/moomoo），
+  #    本次补 12 个：
+  #    · futu.link          A → eo.dnse2.com / 43.174.250.223，NS laura/saw.dnspod.net（短链）
+  #    · futuau.com         A 54.253.247.117 / 54.206.142.126（AWS ap-southeast-2 悉尼），NS dnsv4
+  #    · futuesop.com       A 81.71.82.252，NS ns3/4.dnsv5.com（员工期权平台）
+  #    · futuhk1/2.com      A 101.32.198.22 / 129.226.79.254（香港备用接入），NS dnspod.net
+  #    · futuhkapp.com      A 150.109.153.221，NS ns-1251.awsdns-28.org（App 下载域）
+  #    · futuholdings.com   A 43.132.138.15，NS f1g1ns*.dnspod.net（富途控股集团官网 FUTU）
+  #    · futuoa.com         A 111.230.120.89，NS ns3/4.dnsv3.com（内部 OA）
+  #    · futusg.com         A 43.153.237.57，NS f1g1ns*.dnspod.net（新加坡实体）
+  #    · fututrade.com      A 49.51.79.106，NS ns3/4.dnsv5.com（交易域）
+  #    · moomooequity.com   A 101.33.100.246，NS laura/saw.dnspod.net（股权）
+  #    · moomootrustee.com  A 101.32.133.130，NS laura/saw.dnspod.net（信托托管）
+  #    · 未收 futu.cn（A 111.230.120.89 腾讯云国内机房，大陆访问走 hk 反而更慢）
+  - 'DOMAIN-SUFFIX,futu.link'
+  - 'DOMAIN-SUFFIX,futuau.com'
+  - 'DOMAIN-SUFFIX,futuesop.com'
+  - 'DOMAIN-SUFFIX,futuhk1.com'
+  - 'DOMAIN-SUFFIX,futuhk2.com'
+  - 'DOMAIN-SUFFIX,futuhkapp.com'
+  - 'DOMAIN-SUFFIX,futuholdings.com'
+  - 'DOMAIN-SUFFIX,futuoa.com'
+  - 'DOMAIN-SUFFIX,futusg.com'
+  - 'DOMAIN-SUFFIX,fututrade.com'
+  - 'DOMAIN-SUFFIX,moomooequity.com'
+  - 'DOMAIN-SUFFIX,moomootrustee.com'
