@@ -315,5 +315,8 @@ DOMAIN-SUFFIX,redditstatic.com
 DOMAIN-SUFFIX,reddituploads.com
 DOMAIN-SUFFIX,reddituploads.com.cdn-cf.behance.net
 DOMAIN-SUFFIX,reddituploads.com.cdn-cf.dropbox.com
+DOMAIN-SUFFIX,nvidia.com
+DOMAIN-SUFFIX,ngc.nvidia.com
+DOMAIN-SUFFIX,nvgs.nvidia.com
 DOMAIN,cdn.js7k.com
 DOMAIN,consent.cmp.oath.com
