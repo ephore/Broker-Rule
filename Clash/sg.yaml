@@ -1,0 +1,64 @@
+# ══════════════════════════════════════════════════════════════
+#  指定节点分流规则集 · 新加坡专线（Qwen 国际站 / 阿里云海外）
+#
+#  格式：classical（与 adblock/direct 的 domain 格式不同）
+#    DOMAIN-SUFFIX,qwen.ai
+#    DOMAIN,chat.qwen.ai
+#
+#  ⚠️ 脚本里 my-sg 的 behavior 必须写 "classical"
+#
+#  更新后清缓存：
+#    https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/sg.yaml
+#
+#  组内节点（Clash/flclash-override-mesl.js 的 "🇸🇬 新加坡专线"）：
+#    · MESL 订阅中全部 12 个新加坡节点，家宽（住宅 IP）置顶，DIRECT 兜底
+#
+#  内容（共 4 条）：Qwen 国际站（通义千问海外版）
+#    · qwen.ai      —— 主站 / chat / pre-chat / auth / ss / aplus / api 全部子域
+#    · qwen.com     —— 账户与权益后端（sg-member / sg-entitlement / www）
+#    · qwenchat.com —— 国际站备用入口
+#    · qwenlm.ai    —— 国际站另一入口（与 chat.qwen.ai 同 IP）
+#
+#  归属核查（2026-12-08，DoH + ipinfo）：
+#    · qwen.ai      NS ns1/ns2.alibabadns.com；A 139.95.10.165/252
+#                   → AS45102 Alibaba (US) Technology，SG Singapore
+#    · chat.qwen.ai  CNAME ga-bp126u6glc02vbpq9tob9.aliyunga0019.com
+#                   （阿里云全球加速）；A 47.245.39.95/55.62 → 阿里云 JP Tokyo；
+#                   响应头 set-cookie x-ap=ap-northeast-1（接入点在东北亚）
+#    · pre-chat.qwen.ai / ss.qwen.ai / api.qwen.ai / aplus.qwen.ai
+#                   → ali yunga0017/0018 全球加速，落点 8.212.x(HK) / 8.222.x(JP) /
+#                     47.91.x(JP)，均 AS45102 阿里云
+#    · qwen.com     注册商 HiChina（万网），2003-09-02 注册，2034 到期；
+#                   www / sg-member / sg-entitlement CNAME
+#                   international.ovs.sg.tengine.ingress.alibabacorp.com
+#                   （Tengine ingress，.sg. 节点）；A 47.246.110.x/165.x/167.x
+#                   → AS45102 阿里云 SG Singapore
+#    · qwenchat.com A 47.77.4.100/67.38 → 阿里云；出现在 chat.qwen.ai 前端
+#                   prodDomain 白名单（与 qwen.ai / qwenlm.ai / pre-chat.qwen.ai 同级）
+#    · qwenlm.ai    A 47.245.39.95/55.62，CNAME 同 chat.qwen.ai（同一全球加速实例）
+#
+#  明确不收（2026-12-08 核查）：
+#    · www.qwen.ai / cdn.qwen.ai / static.qwen.ai / www.qwenchat.com
+#      —— NXDOMAIN，无 A 记录（泛解析空壳），已被 qwen.ai / qwenchat.com 后缀覆盖
+#    · tongyi.com —— A 49.7.41.188 → beijing.tfe.alibaba-clould.alibabacorp.com，
+#      国内北京机房，走新加坡只会更慢
+#    · alicdn.com 全系（assets / img / g / o / at / alidt）—— 阿里公共 CDN，
+#      国内直连更快；订阅自带的 DomainKeyword(alicdn) → DIRECT 已正确
+#    · *.aliyuncs.com（captcha-open-southeast / cloudauth-device-dualstack /
+#      static-captcha-sgp）—— 阿里云验证码与实名校验，子域带随机串；
+#      用 aliyuncs.com 后缀会牵进整片阿里云，故只让 GeoIP(cn) → DIRECT 处理
+#    · sg-wum.alibaba.com —— 已由 GeoIP(cn) → DIRECT 正确处理
+#    · dw-data-channel-sg.ucweb.com —— UC/夸克埋点通道，属埋点性质，不收
+#    · qwenaistudio.com —— A 44.232.173.249 / 52.40.42.113（AWS 美国），
+#      非阿里云，归属未证实
+#    · app.adjust.world —— Adjust 归因 SDK，按既定口径不加进任何分流组
+#
+#  挂载：RULE-SET,my-sg → 🇸🇬 新加坡专线
+# ══════════════════════════════════════════════════════════════
+payload:
+
+  # ── Qwen 国际站（4 条）──────────────────────────────────
+  - 'DOMAIN-SUFFIX,qwen.ai'
+  - 'DOMAIN-SUFFIX,qwen.com'
+  - 'DOMAIN-SUFFIX,qwenchat.com'
+  - 'DOMAIN-SUFFIX,qwenlm.ai'
