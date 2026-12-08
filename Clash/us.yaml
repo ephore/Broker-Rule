@@ -337,6 +337,19 @@ payload:
   - 'DOMAIN-SUFFIX,reddituploads.com.cdn-cf.behance.net'
   - 'DOMAIN-SUFFIX,reddituploads.com.cdn-cf.dropbox.com'
 
+  # ── NVIDIA（Build / NGC 容器与模型 API，1 条）
+  # 2026-12-08 日志取证：build / www / images.nvidia.com 均为 CloudFront / Akamai，
+  #   login.nvidia.com 在 AWS us-west-2；catalog / registry / org.ngc.nvidia.com 均有
+  #   A 记录。全部北美节点，无国内备案入口。
+  - 'DOMAIN-SUFFIX,nvidia.com'
+
+  # ── NVIDIA NGC / 开发者账号（2 条）
+  # api.ngc / buildapi.ngc（35.x、44.x）= NGC 模型 API；accounts / login.nvgs
+  #   （13.158、CloudFront）= NVIDIA 开发者账号登录。两者 NS 均在 Route53，
+  #   与 nvidia.com 分属不同托管区，故单独列出便于审计。
+  - 'DOMAIN-SUFFIX,ngc.nvidia.com'
+  - 'DOMAIN-SUFFIX,nvgs.nvidia.com'
+
   # ── 精确匹配
   - 'DOMAIN,cdn.js7k.com'
   # Yahoo/Verizon 同意管理平台（CMP）。只加精确条、不加 oath.com 后缀：
