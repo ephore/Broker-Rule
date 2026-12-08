@@ -10,6 +10,7 @@
 //    ├─ us.yaml       → RULE-SET,my-us,🇺🇸 美国专线   AT&T/DIRECTV/Yahoo/Reddit（classical）
 //    ├─ de.yaml       → RULE-SET,my-de,🇩🇪 德国专线   N26/Kraken/Coinbase（classical）
 //    ├─ sea.yaml      → RULE-SET,my-sea,🌏 东南亚专线  Polymarket（classical）
+//    ├─ sg.yaml       → RULE-SET,my-sg,🇸🇬 新加坡专线   Qwen 国际站（classical）
 //    └─ oracle.yaml   → RULE-SET,my-oracle,Oracle     Oracle 甲骨文（classical）
 //
 //  外部
@@ -153,6 +154,27 @@ function main(config) {
       "🇵🇭 菲律宾 01",
       "🇱🇦 老挝",
       "🇰🇭 柬埔寨",
+      "DIRECT"
+      ]
+    },
+    {
+      // 新加坡：MESL 订阅全部 12 个新加坡节点，家宽（住宅 IP）优先，DIRECT 兜底
+      //   用途：Qwen 国际站（qwen.ai / qwen.com），后端在阿里云新加坡机房
+      name: "🇸🇬 新加坡专线",
+      type: "select",
+      proxies: [
+      "🇸🇬 新加坡 12 家宽",
+      "🇸🇬 新加坡 01 [0.3X]",
+      "🇸🇬 新加坡 02",
+      "🇸🇬 新加坡 03",
+      "🇸🇬 新加坡 04",
+      "🇸🇬 新加坡 05",
+      "🇸🇬 新加坡 06",
+      "🇸🇬 新加坡 07",
+      "🇸🇬 新加坡 08",
+      "🇸🇬 新加坡 09",
+      "🇸🇬 新加坡 10",
+      "🇸🇬 新加坡 11",
       "DIRECT"
       ]
     },
@@ -311,6 +333,13 @@ function main(config) {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/sea.yaml",
       path: "./ruleset/my-sea.yaml", interval: 3600
+    },
+
+    // 新加坡：classical 格式（Qwen 国际站）
+    "my-sg": {
+      type: "http", behavior: "classical", format: "yaml",
+      url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/sg.yaml",
+      path: "./ruleset/my-sg.yaml", interval: 3600
     }
   };
 
@@ -318,16 +347,17 @@ function main(config) {
 
   // ── 2. 规则顺序（自上而下，命中即停）────────────────────────
   var prepend = [
-    "RULE-SET,my-direct,DIRECT",      // ① 学术白名单
-    "RULE-SET,my-adblock,REJECT",     // ② 自定义广告
-    "RULE-SET,bm7-ad,REJECT",         // ③ blackmatrix7
-    "RULE-SET,my-hk,🇭🇰 香港专线",     // ④ 香港：Stripe / iFAST / Wise
-    "RULE-SET,my-tw,🇨🇳 台湾专线",     // ⑤ 台湾：交易所 / 钱包 / CDN
-    "RULE-SET,my-sea,🌏 东南亚专线",   // ⑥ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
-    "RULE-SET,my-jp,🇯🇵 日本专线",     // ⑦ 日本：券商 / 开发工具
-    "RULE-SET,my-us,🇺🇸 美国专线",      // ⑧ 美国：AT&T / DIRECTV / Yahoo / Reddit
-    "RULE-SET,my-de,🇩🇪 德国专线",      // ⑨ 德国：N26 / Kraken / Coinbase
-    "RULE-SET,my-oracle,Oracle"       // ⑩ Oracle 甲骨文
+    "RULE-SET,my-direct,DIRECT",  // ① 学术白名单
+    "RULE-SET,my-adblock,REJECT", // ② 自定义广告
+    "RULE-SET,bm7-ad,REJECT",     // ③ blackmatrix7
+    "RULE-SET,my-hk,🇭🇰 香港专线", // ④ 香港：Stripe / iFAST / Wise
+    "RULE-SET,my-tw,🇨🇳 台湾专线", // ⑤ 台湾：交易所 / 钱包 / CDN
+    "RULE-SET,my-sea,🌏 东南亚专线", // ⑥ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
+    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑦ 新加坡：Qwen 国际站
+    "RULE-SET,my-jp,🇯🇵 日本专线", // ⑧ 日本：券商 / 开发工具
+    "RULE-SET,my-us,🇺🇸 美国专线", // ⑨ 美国：AT&T / DIRECTV / Yahoo / Reddit
+    "RULE-SET,my-de,🇩🇪 德国专线", // ⑩ 德国：N26 / Kraken / Coinbase
+    "RULE-SET,my-oracle,Oracle"   // ⑪ Oracle 甲骨文
   ];
 
   var existing = Array.isArray(config.rules) ? config.rules : [];
