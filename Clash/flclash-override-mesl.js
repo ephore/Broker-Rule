@@ -350,13 +350,13 @@ function main(config) {
     "RULE-SET,my-direct,DIRECT",  // ① 学术白名单
     "RULE-SET,my-adblock,REJECT", // ② 自定义广告
     "RULE-SET,bm7-ad,REJECT",     // ③ blackmatrix7
-    "RULE-SET,my-hk,🇭🇰 香港专线", // ④ 香港：Stripe / iFAST / Wise
+    "RULE-SET,my-jp,🇯🇵 日本专线", // ④ 日本：券商 / 开发工具
     "RULE-SET,my-tw,🇨🇳 台湾专线", // ⑤ 台湾：交易所 / 钱包 / CDN
-    "RULE-SET,my-sea,🌏 东南亚专线", // ⑥ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
-    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑦ 新加坡：Qwen 国际站
-    "RULE-SET,my-jp,🇯🇵 日本专线", // ⑧ 日本：券商 / 开发工具
-    "RULE-SET,my-us,🇺🇸 美国专线", // ⑨ 美国：AT&T / DIRECTV / Yahoo / Reddit
-    "RULE-SET,my-de,🇩🇪 德国专线", // ⑩ 德国：N26 / Kraken / Coinbase
+    "RULE-SET,my-hk,🇭🇰 香港专线", // ⑥ 香港：Stripe / iFAST / Wise
+    "RULE-SET,my-de,🇩🇪 德国专线", // ⑦ 德国：N26 / Kraken / Coinbase
+    "RULE-SET,my-us,🇺🇸 美国专线", // ⑧ 美国：AT&T / DIRECTV / Yahoo / Reddit
+    "RULE-SET,my-sea,🌏 东南亚专线", // ⑨ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
+    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑩ 新加坡：Qwen 国际站
     "RULE-SET,my-oracle,Oracle"   // ⑪ Oracle 甲骨文
   ];
 
