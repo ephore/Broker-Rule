@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Order in which RULE-SET lines must appear — must match
 # Clash/flclash-override-mesl.js `prepend`.
-ORDER = ["direct", "adblock", "hk", "tw", "sea", "sg", "jp", "us", "de", "oracle"]
+ORDER = ["direct", "adblock", "jp", "tw", "hk", "de", "us", "sea", "sg", "oracle"]
 
 RAW_BASE = "https://raw.githubusercontent.com/ephore/Broker-Rule/main/"
 TIMEOUT = 40
