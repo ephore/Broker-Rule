@@ -25,7 +25,7 @@ for (const [k, v] of Object.entries(prov)) {
 }
 
 // 期望：带类型前缀的文件必须 classical
-const EXPECT_CLASSICAL = LITE ? ['direct', 'adblock'] : ['jp', 'hk', 'tw', 'de', 'sea'];
+const EXPECT_CLASSICAL = LITE ? ['direct', 'adblock'] : ['jp', 'hk', 'tw', 'de', 'sea', 'sg'];
 let bad = [];
 for (const n of EXPECT_CLASSICAL) {
   const k = 'my-' + n;
