@@ -108,6 +108,15 @@ payload:
   - 'DOMAIN-SUFFIX,videodelivery.net'
   - 'DOMAIN-SUFFIX,warp.plus'
   - 'DOMAIN-SUFFIX,workers.dev'
+
+  # ── Mistral AI（1 条）
+  # 2026-12-08 取证：mistral.ai NS laylah/woz.ns.cloudflare.com；A 162.159.142.207 /
+  #   172.66.2.203（Cloudflare 欧洲边缘）。chat / console / api / auth / admin /
+  #   docs / www 全部有 A 记录，统一由 mistral.ai 后缀覆盖。
+  #   不收：mistral.ai.console（NXDOMAIN）、mistralcdn.com（仅 NS 无 A）、
+  #   docs 的 CNAME 末站 netlify.app（第三方 PaaS）。
+  - 'DOMAIN-SUFFIX,mistral.ai'
+
   - 'IP-CIDR,103.21.244.0/22'
   - 'IP-CIDR,103.22.200.0/22'
   - 'IP-CIDR,103.31.4.0/22'
