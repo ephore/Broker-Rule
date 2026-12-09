@@ -1,11 +1,12 @@
 # Loon 分流规则
 
-与 `Clash/` 目录一一对应，共 **1151 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
+与 `Clash/` 目录一一对应，共 **1276 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
 
 | 文件 | 条数 | [Rule] 里指定的策略 | 对应 Clash 文件 |
 |---|---|---|---|
 | `adblock.list` | 136 | `REJECT` | Clash/adblock.yaml |
 | `direct.list` | 60 | `DIRECT` | Clash/direct.yaml |
+| `meta.list` | 125 | `Meta` | Clash/Meta.yaml（Meta 系：Facebook / Instagram / WhatsApp / Threads / Meta AI，已剔除 432 条仿冒与停放域名） |
 | `jp.list` | 111 | `🇯🇵 日本专线` | Clash/jp.yaml（含 Cloudflare 15 个 IPv4 + 7 个 IPv6 段） |
 | `hk.list` | 159 | `🇭🇰 香港专线` | Clash/hk.yaml |
 | `tw.list` | 190 | `🇨🇳 台湾专线` | Clash/tw.yaml |
@@ -19,7 +20,7 @@
 
 ## 使用方法
 
-把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停；此处顺序与 `Clash/flclash-override-mesl.js` 的 `prepend` 完全一致：direct → adblock → jp → tw → hk → de → us → sea → sg → oracle）：
+把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停；此处顺序与 `Clash/flclash-override-mesl.js` 的 `prepend` 一致（Loon 无 bm7-ad）：direct → adblock → meta → jp → tw → hk → de → us → sea → sg → oracle）：
 
 ```
 [Rule]
@@ -30,7 +31,10 @@ RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/adblock.
 # ③ blackmatrix7 去广告（如需与 FlClash 完全对齐，再补这一行）
 # RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/bm7-ad.list,REJECT
 
-# ④–⑪ 分区专线（策略名需与 Loon 配置一致）
+# ④ Meta 系（FB / IG / WhatsApp / Threads / Meta AI）
+RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/meta.list,Meta
+
+# ⑤–⑫ 分区专线（策略名需与 Loon 配置一致）
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/jp.list,🇯🇵 日本专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/tw.list,🇨🇳 台湾专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/hk.list,🇭🇰 香港专线
@@ -53,7 +57,7 @@ FINAL,PROXY
 
 `.list` 里的目标策略名必须和 Loon 配置里的一致，否则规则不生效。需要建：
 
-`🇯🇵 日本专线`、`🇭🇰 香港专线`、`🇨🇳 台湾专线`、`🇺🇸 美国专线`、`🇩🇪 德国专线`、`🌏 东南亚专线`、`🇸🇬 新加坡专线`、`Oracle`
+`🇯🇵 日本专线`、`🇭🇰 香港专线`、`🇨🇳 台湾专线`、`🇺🇸 美国专线`、`🇩🇪 德国专线`、`🌏 东南亚专线`、`🇸🇬 新加坡专线`、`Oracle`、`Meta`
 
 或者把 `.list` 里的策略名全局替换成你已有的策略名。
 
