@@ -56,6 +56,7 @@ function main(config) {
       name: "🇯🇵 日本专线",
       type: "select",
       proxies: [
+      "🇯🇵 日本 01 [0.3X]",
       "🇯🇵 日本 08 家宽",
       "🇯🇵 日本 09 家宽",
       "🇯🇵 日本 10 家宽",
@@ -188,6 +189,7 @@ function main(config) {
       type: "select",
       proxies: [
       "DIRECT",
+      "🇭🇰 香港 03 [0.3X]",
       "🇭🇰 香港 13 家宽",
       "🇭🇰 香港 14 家宽",
       "🇭🇰 香港 15 家宽",
@@ -205,16 +207,18 @@ function main(config) {
     },
     {
       // Meta 系（Facebook / Instagram / WhatsApp / Threads / Meta AI）
-      //   成员：MESL 订阅里的香港、日本、美国、德国家宽节点 + DIRECT
+      //   成员：MESL 订阅里的香港、日本、美国、德国家宽节点 + 香港 03 / 日本 01 低倍率 + DIRECT
       //   家宽（住宅 IP）优先：Meta 风控对数据中心 IP 有额外挑战，
       //   住宅 IP 走登录/注册流程更稳；四个地区覆盖 Meta 全球边缘的常用落点。
       name: "Meta",
       type: "select",
       proxies: [
       "DIRECT",
+      "🇭🇰 香港 03 [0.3X]",
       "🇭🇰 香港 13 家宽",
       "🇭🇰 香港 14 家宽",
       "🇭🇰 香港 15 家宽",
+      "🇯🇵 日本 01 [0.3X]",
       "🇯🇵 日本 08 家宽",
       "🇯🇵 日本 09 家宽",
       "🇯🇵 日本 10 家宽",
