@@ -103,9 +103,15 @@ def snippet(seq, i, width=2):
 
 
 # ── checks ─────────────────────────────────────────────────────────────────
+# Files whose repo stem differs from the lower-case rule-set name
+# (Clash/Meta.yaml -> name "meta" -> Loon/meta.list).
+STEM = {"meta": "Meta"}
+
+
 def check_set(name, remote):
     problems = []
-    ypath = ROOT / "Clash" / f"{name}.yaml"
+    stem = STEM.get(name, name)
+    ypath = ROOT / "Clash" / f"{stem}.yaml"
     lpath = ROOT / "Loon" / f"{name}.list"
 
     if not ypath.exists():
@@ -151,7 +157,7 @@ def check_set(name, remote):
     remote_count = None
     if remote:
         for kind, path, expect in (
-                ("Clash yaml", f"Clash/{name}.yaml", entries),
+                ("Clash yaml", f"Clash/{stem}.yaml", entries),
                 ("Loon list", f"Loon/{name}.list", entries)):
             ok, body = fetch(RAW_BASE + path)
             if not ok:
@@ -211,8 +217,9 @@ def check_order():
     for name in prepend:
         if name not in ORDER:
             problems.append(f"prepend 引用的 {name} 不在 ORDER 里")
-        if not (ROOT / "Clash" / f"{name}.yaml").exists():
-            problems.append(f"prepend 引用的 Clash/{name}.yaml 不存在")
+        stem = STEM.get(name, name)
+        if not (ROOT / "Clash" / f"{stem}.yaml").exists():
+            problems.append(f"prepend 引用的 Clash/{stem}.yaml 不存在")
     # providers declared in the script must point at existing repo files
     for m in re.finditer(
             r'url:\s*"https://raw\.githubusercontent\.com/ephore/Broker-Rule/main/(Clash/[\w.-]+\.yaml)"',
@@ -263,7 +270,7 @@ def main():
 
     all_entries = defaultdict(list)
     for r in results:
-        ypath = ROOT / "Clash" / f"{r['name']}.yaml"
+        ypath = ROOT / "Clash" / f"{STEM.get(r['name'], r['name'])}.yaml"
         if ypath.exists():
             for e in clash_entries(ypath.read_text(encoding="utf-8")):
                 all_entries[e].append(r["name"])
