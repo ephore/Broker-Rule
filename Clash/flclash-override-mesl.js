@@ -11,7 +11,8 @@
 //    ├─ de.yaml       → RULE-SET,my-de,🇩🇪 德国专线   N26/Kraken/Coinbase（classical）
 //    ├─ sea.yaml      → RULE-SET,my-sea,🌏 东南亚专线  Polymarket（classical）
 //    ├─ sg.yaml       → RULE-SET,my-sg,🇸🇬 新加坡专线   Qwen 国际站（classical）
-//    └─ oracle.yaml   → RULE-SET,my-oracle,Oracle     Oracle 甲骨文（classical）
+//    ├─ oracle.yaml   → RULE-SET,my-oracle,Oracle     Oracle 甲骨文（classical）
+//    └─ Meta.yaml     → RULE-SET,my-meta,Meta         Meta 系（FB/IG/WA/Threads，classical）
 //
 //  外部
 //    └─ blackmatrix7 → RULE-SET,bm7-ad,REJECT
@@ -201,6 +202,31 @@ function main(config) {
       "🇺🇸 美国 13 家宽",
       "🇺🇸 美国 14 家宽"
       ]
+    },
+    {
+      // Meta 系（Facebook / Instagram / WhatsApp / Threads / Meta AI）
+      //   成员：MESL 订阅里的香港、日本、美国、德国家宽节点 + DIRECT
+      //   家宽（住宅 IP）优先：Meta 风控对数据中心 IP 有额外挑战，
+      //   住宅 IP 走登录/注册流程更稳；四个地区覆盖 Meta 全球边缘的常用落点。
+      name: "Meta",
+      type: "select",
+      proxies: [
+      "DIRECT",
+      "🇭🇰 香港 13 家宽",
+      "🇭🇰 香港 14 家宽",
+      "🇭🇰 香港 15 家宽",
+      "🇯🇵 日本 08 家宽",
+      "🇯🇵 日本 09 家宽",
+      "🇯🇵 日本 10 家宽",
+      "🇯🇵 日本 11 家宽",
+      "🇯🇵 日本 12 家宽",
+      "🇺🇸 美国 10 家宽",
+      "🇺🇸 美国 11 家宽",
+      "🇺🇸 美国 12 家宽",
+      "🇺🇸 美国 13 家宽",
+      "🇺🇸 美国 14 家宽",
+      "🇩🇪 德国 04 家宽"
+      ]
     }
   ];
 
@@ -340,6 +366,13 @@ function main(config) {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/sg.yaml",
       path: "./ruleset/my-sg.yaml", interval: 3600
+    },
+
+    // Meta 系：classical 格式（FB / IG / WhatsApp / Threads / Meta AI，125 条）
+    "my-meta": {
+      type: "http", behavior: "classical", format: "yaml",
+      url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/Meta.yaml",
+      path: "./ruleset/my-meta.yaml", interval: 3600
     }
   };
 
@@ -347,17 +380,18 @@ function main(config) {
 
   // ── 2. 规则顺序（自上而下，命中即停）────────────────────────
   var prepend = [
-    "RULE-SET,my-direct,DIRECT",  // ① 学术白名单
-    "RULE-SET,my-adblock,REJECT", // ② 自定义广告
-    "RULE-SET,bm7-ad,REJECT",     // ③ blackmatrix7
-    "RULE-SET,my-jp,🇯🇵 日本专线", // ④ 日本：券商 / 开发工具
-    "RULE-SET,my-tw,🇨🇳 台湾专线", // ⑤ 台湾：交易所 / 钱包 / CDN
-    "RULE-SET,my-hk,🇭🇰 香港专线", // ⑥ 香港：Stripe / iFAST / Wise
-    "RULE-SET,my-de,🇩🇪 德国专线", // ⑦ 德国：N26 / Kraken / Coinbase
-    "RULE-SET,my-us,🇺🇸 美国专线", // ⑧ 美国：AT&T / DIRECTV / Yahoo / Reddit
-    "RULE-SET,my-sea,🌏 东南亚专线", // ⑨ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
-    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑩ 新加坡：Qwen 国际站
-    "RULE-SET,my-oracle,Oracle"   // ⑪ Oracle 甲骨文
+    "RULE-SET,my-direct,DIRECT",   // ① 学术白名单
+    "RULE-SET,my-adblock,REJECT",  // ② 自定义广告
+    "RULE-SET,bm7-ad,REJECT",      // ③ blackmatrix7
+    "RULE-SET,my-meta,Meta",       // ④ Meta：FB / IG / WhatsApp / Threads / Meta AI
+    "RULE-SET,my-jp,🇯🇵 日本专线",  // ⑤ 日本：券商 / 开发工具
+    "RULE-SET,my-tw,🇨🇳 台湾专线",  // ⑥ 台湾：交易所 / 钱包 / CDN
+    "RULE-SET,my-hk,🇭🇰 香港专线",  // ⑦ 香港：Stripe / iFAST / Wise
+    "RULE-SET,my-de,🇩🇪 德国专线",  // ⑧ 德国：N26 / Kraken / Coinbase
+    "RULE-SET,my-us,🇺🇸 美国专线",  // ⑨ 美国：AT&T / DIRECTV / Yahoo / Reddit
+    "RULE-SET,my-sea,🌏 东南亚专线", // ⑩ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
+    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑪ 新加坡：Qwen 国际站
+    "RULE-SET,my-oracle,Oracle"    // ⑫ Oracle 甲骨文
   ];
 
   var existing = Array.isArray(config.rules) ? config.rules : [];
