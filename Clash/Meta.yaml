@@ -10,18 +10,19 @@
 #  更新后清缓存：
 #    https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/Meta.yaml
 #
-#  内容（共 125 条）：
+#  内容（共 126 条）：
 #    · 品牌主域 / 社交通讯（25 条）
 #    · 官方短链 / CDN / 登录出口（21 条）
 #    · 企业与历史品牌（44 条）
 #    · Meta AI（6 条）
+#    · GIPHY（1 条）
 #    · 开源基建（27 条）
 #    · 精确匹配（2 条）
 #
 #  上游：KaringX/karing-ruleset · sing/geo/geosite/meta.json（version 2）
 #    https://raw.githubusercontent.com/KaringX/karing-ruleset/sing/geo/geosite/meta.json
 #    2026-12-09 抓取，上游原样 557 条（domain 2 + domain_suffix 555）。
-#    本文件在原文基础上剔除 432 条，保留 125 条。
+#    本文件在原文基础上剔除 432 条，保留 125 条；另补 1 条上游没有的 GIPHY（见下）。
 #
 #  剔除依据（2026-12-09 逐条 curl -I / DoH 实测，非估计）：
 #    1. 仿冒拼写 —— facebok.com / acebooik.com / instagramm.com / instagrm.com 一类，
@@ -165,6 +166,14 @@ payload:
   - 'DOMAIN-SUFFIX,muse.ai'
   - 'DOMAIN-SUFFIX,vibes.ai'
   - 'DOMAIN-SUFFIX,llama.com'
+
+  # ── GIPHY（1 条）───────────────────────────────────
+  # 2026-12-09 实测 www.threads.com：帖子内容会呼 media1/2/4.giphy.com 加载 GIF 与贴纸
+  #   （CNAME → limited-mbz200-ext-prod.giphy.map.fastly.net，Fastly 边缘）。
+  #   归属：GIPHY 2020 年被 Meta 收购，2023 年英国 CMA 裁定后于 2025 年出售给
+  #   Shutterstock，现由 GIPHY, Inc. 独立运营（NS 在 AWS Route53）；此处按
+  #   「Threads 内容依赖」收录，不按 Meta 自有资产。
+  - 'DOMAIN-SUFFIX,giphy.com'
 
   # ── 开源基建（27 条）────────────────────────────────
   # React / Relay / GraphQL / Jest / Flow / Hack / HHVM / PyTorch / BoTorch /
