@@ -10,10 +10,10 @@
 #  更新后清缓存：
 #    https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/Meta.yaml
 #
-#  内容（共 126 条）：
+#  内容（共 131 条）：
 #    · 品牌主域 / 社交通讯（25 条）
 #    · 官方短链 / CDN / 登录出口（21 条）
-#    · 企业与历史品牌（44 条）
+#    · 企业与历史品牌（49 条）
 #    · Meta AI（6 条）
 #    · GIPHY（1 条）
 #    · 开源基建（27 条）
@@ -22,7 +22,9 @@
 #  上游：KaringX/karing-ruleset · sing/geo/geosite/meta.json（version 2）
 #    https://raw.githubusercontent.com/KaringX/karing-ruleset/sing/geo/geosite/meta.json
 #    2026-12-09 抓取，上游原样 557 条（domain 2 + domain_suffix 555）。
-#    本文件在原文基础上剔除 432 条，保留 125 条；另补 1 条上游没有的 GIPHY（见下）。
+#    本文件在原文基础上剔除 432 条，保留 125 条；另补 6 条上游没有的域名：
+#    GIPHY（Threads 内容依赖）+ metamail / workplacemail / wit.ai / gameroom /
+#    facebookgames（2026-12-09 DNS 反查 *.ns.facebook.com 所得）。
 #
 #  剔除依据（2026-12-09 逐条 curl -I / DoH 实测，非估计）：
 #    1. 仿冒拼写 —— facebok.com / acebooik.com / instagramm.com / instagrm.com 一类，
@@ -156,6 +158,22 @@ payload:
   - 'DOMAIN-SUFFIX,accountkit.com'
   - 'DOMAIN-SUFFIX,sportstream.com'
   - 'DOMAIN-SUFFIX,instanttelegram.com'
+
+  # ── Meta 邮件 / NLP / 游戏平台（5 条，2026-12-09 DNS 反查 *.ns.facebook.com 所得）
+  # metamail.com —— NS ns.facebook.com，打开是「检查邮件是否确实来自 Facebook」
+  #   官方帮助页；Meta 通知邮件的发信域。
+  # workplacemail.com —— NS ns.facebook.com，A 34.150.228.201（GCP），
+  #   Workplace 企业版通知邮件域。
+  # wit.ai —— NS ns.facebook.com，首页实测正常并呼 graph.wit.ai，Meta 的 NLP 平台。
+  # gameroom.com —— NS ns.facebook.com，页面为 Gameroom Live，Facebook Gameroom。
+  # facebookgames.com —— NS ns.facebook.com，落到 Facebook 登录页，游戏平台入口。
+  # 未收录（同一批查找结果，判定不属于现行业务）：onavo.com（已停服，页面 Error）、
+  #   parl.ai（facebookresearch/ParlAI 文档站，托管在 AWS，学术项目站点）。
+  - 'DOMAIN-SUFFIX,metamail.com'
+  - 'DOMAIN-SUFFIX,workplacemail.com'
+  - 'DOMAIN-SUFFIX,wit.ai'
+  - 'DOMAIN-SUFFIX,gameroom.com'
+  - 'DOMAIN-SUFFIX,facebookgames.com'
 
   # ── Meta AI（6 条）─────────────────────────────────
   # meta.ai 主站与 metaaiusercontent / metaaivm（AI 附件与 VM 后端）、
