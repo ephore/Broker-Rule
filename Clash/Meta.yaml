@@ -1,5 +1,6 @@
 # ══════════════════════════════════════════════════════════════
 #  指定节点分流规则集 · Meta（Facebook / Instagram / WhatsApp / Threads）
+#    （2026-12-10 追加 Pinterest 11 条）
 #
 #  格式：classical（与 adblock/direct 的 domain 格式不同）
 #    DOMAIN-SUFFIX,meta.com
@@ -10,13 +11,14 @@
 #  更新后清缓存：
 #    https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/Meta.yaml
 #
-#  内容（共 131 条）：
+#  内容（共 142 条）：
 #    · 品牌主域 / 社交通讯（25 条）
 #    · 官方短链 / CDN / 登录出口（21 条）
 #    · 企业与历史品牌（49 条）
 #    · Meta AI（6 条）
 #    · GIPHY（1 条）
 #    · 开源基建（27 条）
+#    · Pinterest（11 条）
 #    · 精确匹配（2 条）
 #
 #  上游：KaringX/karing-ruleset · sing/geo/geosite/meta.json（version 2）
@@ -225,6 +227,30 @@ payload:
   - 'DOMAIN-SUFFIX,rocksdb.org'
   - 'DOMAIN-SUFFIX,yogalayout.com'
 
+  # ── Pinterest（11 条，2026-12-10 实测首页 / ideas / pin 详情页 + DoH 取证）────────
+  # 图片灵感与收藏类社交平台（Pinterest, Inc.，NYSE: PINS，美国旧金山）。
+  # 归属证据：NS 全部为自建 ns5/ns6/ns9/ns10.pinterest.com；边缘为 Fastly 151.101.x。
+  #   pinterest.com        主站 www / api / ct（点击追踪）/ log / business / help /
+  #                        developers 全在此后缀下。
+  #   pinimg.com           s. / i. / v. 图片与视频 CDN，CNAME → *.gslb2.pinterest.net。
+  #   okra.pinterest.com   API 别名，CNAME → api.pinterest.com。
+  #   pinterest.net        内部 GSLB 后缀（无 A，真实主机在 *.gslb2.pinterest.net）。
+  #   pin.it               官方短链。
+  #   pinterestcareers.com 招聘站。
+  #   国家站 co.uk / de / jp / fr / com.mx —— 均有 A，走同一套 Fastly。
+  # 不收：pinimg.net（NS namefind.com，域名停放商）；news / idea / events.pinterest.com
+  #   （NXDOMAIN）；accounts.google.com / recaptcha.net / gstatic.com（Google 登录验证，非 Pinterest）。
+  - 'DOMAIN-SUFFIX,pinterest.com'
+  - 'DOMAIN-SUFFIX,pinimg.com'
+  - 'DOMAIN-SUFFIX,pinterest.net'
+  - 'DOMAIN-SUFFIX,pin.it'
+  - 'DOMAIN-SUFFIX,pinterest.co.uk'
+  - 'DOMAIN-SUFFIX,pinterest.de'
+  - 'DOMAIN-SUFFIX,pinterest.jp'
+  - 'DOMAIN-SUFFIX,pinterest.fr'
+  - 'DOMAIN-SUFFIX,pinterest.com.mx'
+  - 'DOMAIN-SUFFIX,pinterestcareers.com'
+  - 'DOMAIN,okra.pinterest.com'
   # ── 精确匹配（2 条）──────────────────────────────
   # fbcdn-a.akamaihd.net（CDN 入口，动态子域）、developers.facebook.com（开放平台）。
   - 'DOMAIN,fbcdn-a.akamaihd.net'
