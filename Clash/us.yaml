@@ -350,6 +350,26 @@ payload:
   - 'DOMAIN-SUFFIX,ngc.nvidia.com'
   - 'DOMAIN-SUFFIX,nvgs.nvidia.com'
 
+  # ── Medium（5 条，2026-12-10 实测：Cloudflare 挡了首页，改从 RSS 接口 + DoH 取证）
+  # 博客与长文发布平台（Medium, Inc.，旧金山，2012 年由 Evan Williams 创立）。
+  # 归属证据：NS alina/kip.ns.cloudflare.com，A 162.159.152.4 / 162.159.153.4。
+  #   medium.com            主站 + 全部 *.medium.com：作者自定义子域（RSS 实测命中
+  #                         martin128.medium.com、mohammadmd1383.medium.com）、图片
+  #                         miro / cdn-images-1,2、图标 glyph、脚本 cdn-client、
+  #                         blog / about / policy / help / eng 全部在内。
+  #   medium.design         官方设计博客（NS awsdns，A 亦为 Cloudflare）。
+  #   medium.engineering    工程博客（NS cloudflare）。
+  #   mediumcdn.com         自建 CDN，页面标题即「Medium CDN」，A 83.126.45.204。
+  #   medium.camera         官方摄像头网页工具，标题「Medium Camera」，A 199.36.158.100。
+  # 不收：spectrum.chat（已归 GitHub，页面标题 GitHub Platform）；
+  #   medium.statuspage.io（第三方 statuspage，无独立域）；medium.host /
+  #   mediumcareers.com（NXDOMAIN）；cloudflareinsights / challenges.cloudflare（CF 组件）；
+  #   fonts.googleapis / gstatic（Google 字体，仅 medium.camera 外引）。
+  - 'DOMAIN-SUFFIX,medium.com'
+  - 'DOMAIN-SUFFIX,medium.design'
+  - 'DOMAIN-SUFFIX,medium.engineering'
+  - 'DOMAIN-SUFFIX,mediumcdn.com'
+  - 'DOMAIN-SUFFIX,medium.camera'
   # ── 精确匹配
   - 'DOMAIN,cdn.js7k.com'
   # Yahoo/Verizon 同意管理平台（CMP）。只加精确条、不加 oath.com 后缀：
