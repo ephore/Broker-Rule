@@ -127,5 +127,16 @@ DOMAIN-SUFFIX,rocksdb.com
 DOMAIN-SUFFIX,rocksdb.net
 DOMAIN-SUFFIX,rocksdb.org
 DOMAIN-SUFFIX,yogalayout.com
+DOMAIN-SUFFIX,pinterest.com
+DOMAIN-SUFFIX,pinimg.com
+DOMAIN-SUFFIX,pinterest.net
+DOMAIN-SUFFIX,pin.it
+DOMAIN-SUFFIX,pinterest.co.uk
+DOMAIN-SUFFIX,pinterest.de
+DOMAIN-SUFFIX,pinterest.jp
+DOMAIN-SUFFIX,pinterest.fr
+DOMAIN-SUFFIX,pinterest.com.mx
+DOMAIN-SUFFIX,pinterestcareers.com
+DOMAIN,okra.pinterest.com
 DOMAIN,fbcdn-a.akamaihd.net
 DOMAIN,developers.facebook.com
