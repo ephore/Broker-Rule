@@ -370,6 +370,27 @@ payload:
   - 'DOMAIN-SUFFIX,medium.engineering'
   - 'DOMAIN-SUFFIX,mediumcdn.com'
   - 'DOMAIN-SUFFIX,medium.camera'
+  # ── Quora / Poe（7 条，2026-12-10 取证：主站与 press 页被 Cloudflare 403 全挡，改走 DoH）
+  # 问答社区（Quora, Inc.，2009 年由 Adam D'Angelo / Charlie Cheever 创立，山景城）。
+  # 归属证据：quora.com NS ns-1143.awsdns-14.org，A 162.159.152.17 / 162.159.153.247
+  #   （Cloudflare）；qph/qsf 系均 CNAME → *.cdn.cloudflare.net。
+  #   quora.com        主站 + 全部子域：press（新闻）/ blog / help（CNAME quora.zendesk）
+  #                    / careers / business（CNAME HubSpot）均在此后缀内。
+  #   qr.ae            官方短链，同批 CF IP。
+  #   qph.*            问答图片 CDN（fs = 自有源站，cf2 = Cloudflare 第二入口）。
+  #   qsf.*            静态资源（JS / CSS / 字体），同上双入口。
+  #   poe.com          Quora 的 AI 聊天产品 Poe，A 与 quora.com 同批 CF IP，NS awsdns。
+  # 不收（逐条 curl 实测）：quorablog.com（第三方 SEO 站，NS namecheaphosting，正文无
+  #   Quora Inc）；quora.cn（仅 A 无 TLS，第三方）；quora.org（个人站「Daniel J Blueman」）；
+  #   quoracdn.net 裸域（无泛解析，随机子域 NXDOMAIN，整收会带进 AWS 无关主机）；
+  #   poecdn.com / quoracdn.com / quoramail.com / quoracdn.org（有 NS 无 A，预留域）。
+  - 'DOMAIN-SUFFIX,quora.com'
+  - 'DOMAIN-SUFFIX,qr.ae'
+  - 'DOMAIN-SUFFIX,qph.fs.quoracdn.net'
+  - 'DOMAIN-SUFFIX,qph.cf2.quoracdn.net'
+  - 'DOMAIN-SUFFIX,qsf.fs.quoracdn.net'
+  - 'DOMAIN-SUFFIX,qsf.cf2.quoracdn.net'
+  - 'DOMAIN-SUFFIX,poe.com'
   # ── 精确匹配
   - 'DOMAIN,cdn.js7k.com'
   # Yahoo/Verizon 同意管理平台（CMP）。只加精确条、不加 oath.com 后缀：
