@@ -323,5 +323,12 @@ DOMAIN-SUFFIX,medium.design
 DOMAIN-SUFFIX,medium.engineering
 DOMAIN-SUFFIX,mediumcdn.com
 DOMAIN-SUFFIX,medium.camera
+DOMAIN-SUFFIX,quora.com
+DOMAIN-SUFFIX,qr.ae
+DOMAIN-SUFFIX,qph.fs.quoracdn.net
+DOMAIN-SUFFIX,qph.cf2.quoracdn.net
+DOMAIN-SUFFIX,qsf.fs.quoracdn.net
+DOMAIN-SUFFIX,qsf.cf2.quoracdn.net
+DOMAIN-SUFFIX,poe.com
 DOMAIN,cdn.js7k.com
 DOMAIN,consent.cmp.oath.com
