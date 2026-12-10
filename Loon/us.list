@@ -318,5 +318,10 @@ DOMAIN-SUFFIX,reddituploads.com.cdn-cf.dropbox.com
 DOMAIN-SUFFIX,nvidia.com
 DOMAIN-SUFFIX,ngc.nvidia.com
 DOMAIN-SUFFIX,nvgs.nvidia.com
+DOMAIN-SUFFIX,medium.com
+DOMAIN-SUFFIX,medium.design
+DOMAIN-SUFFIX,medium.engineering
+DOMAIN-SUFFIX,mediumcdn.com
+DOMAIN-SUFFIX,medium.camera
 DOMAIN,cdn.js7k.com
 DOMAIN,consent.cmp.oath.com
