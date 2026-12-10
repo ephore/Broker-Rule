@@ -5,7 +5,7 @@
 # 用途：FlClash / mihomo rule-provider  →  RULE-SET,direct-academic,DIRECT
 payload:
 
-  # ── 后缀匹配（46 条）────────────────────────────
+  # ── 后缀匹配（44 条）────────────────────────────
   # ACS
   - 'DOMAIN-SUFFIX,acs.org'
   # Wiley
@@ -68,25 +68,6 @@ payload:
   - 'DOMAIN-SUFFIX,zhibo8.com'
   - 'DOMAIN-SUFFIX,zhibo8.cc'
   - 'DOMAIN-SUFFIX,duoduocdn.com'
-  # ── 自建 Emby（2 条，2026-12-10 实测）──────────────────
-  # imetyou.top —— 私人 Emby 媒体服务器，前端挂在 Cloudflare（A 104.21.38.104 /
-  #   172.67.221.252，CF-RAY 落在 NRT 东京边缘；AAAA 2606:4700:3033::/48）。
-  #   归 DIRECT 的原因：
-  #     1. jp.yaml 里有 15 个 Cloudflare IP-CIDR 段，本站会被 my-jp 抓走并送往
-  #        🇯🇵 日本专线；日本家宽节点的 IPv6（So-net 240d:1a:116e::/48）已被该站
-  #        Cloudflare WAF 拉黑，实测 403；换节点才通。
-  #     2. 关掉 FlClash 纯直连实测 200，CF 就近接入，无需代理。
-  #     3. 影视播放是单向大流量（1080p 约 3.6 GB/小时、4K 约 20–35 GB/部），
-  #        走代理会吃光套餐流量，直连零消耗。
-  #   DOMAIN-SUFFIX 覆盖 cf. / emby. / api. 等全部子域。
-  - 'DOMAIN-SUFFIX,imetyou.top'
-  # fool.im —— 私人 Emby 媒体服务器「Phoenix」v4.10.2.0，同样挂在 Cloudflare
-  #   （A 104.21.46.34 / 172.67.223.34，AAAA 2606:4700:3037/3030，CF-RAY NRT）。
-  #   直连 5 次采样全部 200，TTFB 0.44–0.68s、TLS 0.14–0.37s，远优于 imetyou.top；
-  #   走代理（日本家宽）TTFB 0.27–0.67s、吞吐仅快 6%（13.2 vs 14.0 KB/s，波动内），
-  #   无优势且要看剧吃流量，故归 DIRECT。DOMAIN-SUFFIX 覆盖 emby. 及其他子域。
-  #   注：ICMP ping 有 25% 丢包（234ms），系 CF 边缘对 ICMP 限速，TCP/TLS 握手正常，不影响。
-  - 'DOMAIN-SUFFIX,fool.im'
   # ── 精确匹配（18 条）────────────────────────────
   # OUP / SPIE / Hogrefe / 出版社子站
   - 'DOMAIN,academic.oup.com'
