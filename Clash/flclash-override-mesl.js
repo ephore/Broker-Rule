@@ -15,13 +15,13 @@
 //    └─ Meta.yaml     → RULE-SET,my-meta,Meta         Meta 系（FB/IG/WA/Threads，classical）
 //
 //  外部
-//    └─ blackmatrix7 → RULE-SET,bm7-ad,REJECT
+//    └─ Matrix-io Ad  → RULE-SET,matrix-ad,REJECT  Advertising（domain，22.4 万条）
 //
 //  ⚠️ 脚本会同时开启 sniffer（域名嗅探）——否则 QUIC/直连 IP 的广告拦不住
 //
-//  ⚠️ behavior 必须和文件格式匹配：本脚本全部 provider 均为 "classical"
-//       （Clash/*.yaml 每行都带 DOMAIN / DOMAIN-SUFFIX 类型前缀）
-//       新增规则集时若用裸域名格式，behavior 才写 "domain"
+//  ⚠️ behavior 必须和文件格式匹配：
+//       classical —— Clash/*.yaml（每行带 DOMAIN / DOMAIN-SUFFIX 类型前缀）
+//       domain    —— Matrix-io 的 Advertising.yaml（裸域名 +.xxx 列表）
 //
 //  安装（URL 导入，推荐）：
 //       底部「配置」→ 右上「覆写脚本」→ ＋ → 加载方式选 URL → 粘贴
@@ -304,15 +304,19 @@ function main(config) {
       path: "./ruleset/my-adblock.yaml", interval: 86400
     },
 
-    // blackmatrix7 去广告 · 全量版（131,987 条）
-    //   精简版 Advertising.yaml            545 条 / 15 KB    ← 以前用的
-    //   全量版 Advertising_Classical.yaml  131,987 条 / 4.4 MB ← 现在用的
-    //   全量版含 115,185 条 DOMAIN-SUFFIX + 16,257 条 DOMAIN + 428 条 IP-CIDR
-    //   想省内存可用 Advertising_Domain.yaml（13.1 万条，无 IP 规则，3.2 MB）
-    "bm7-ad": {
-      type: "http", behavior: "classical", format: "yaml",
-      url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Advertising/Advertising_Classical.yaml",
-      path: "./ruleset/bm7-ad.yaml", interval: 86400
+    // Centralmatrix3/Matrix-io · Advertising（去广告主规则集，替代原 blackmatrix7）
+    //   223,958 条 / 6.50 MB，纯 "+.域名" 格式 → behavior: domain，无 IP-CIDR。
+    //   与 AdBlock.yaml（102,453 条 / 2.78 MB）的关系：Advertising 是超集，
+    //   AdBlock 的 84.7% 都在 Advertising 里，另有 13.7 万条 Advertising 独有。
+    //   已实测：零条两段式父域（不会误伤整段），apple/google/cloudflare/github
+    //   /bilibili/qq 等大站均未被收录。
+    //   ⚠️ 相比原 bm7 Advertising_Classical.yaml（131,987 条）多 9.2 万条，
+    //      代价是丢了那 428 条 IP-CIDR，硬编码 IP 的广告改由 sniffer
+    //      (parse-pure-ip: true) 嗅出域名后匹配。
+    "matrix-ad": {
+      type: "http", behavior: "domain", format: "yaml",
+      url: "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/Advertising.yaml",
+      path: "./ruleset/matrix-ad.yaml", interval: 86400
     },
 
     // 日本：classical 格式（jp.yaml 已并入 Cloudflare 的 15 个 IP 段）
@@ -386,7 +390,7 @@ function main(config) {
   var prepend = [
     "RULE-SET,my-direct,DIRECT",   // ① 学术白名单
     "RULE-SET,my-adblock,REJECT",  // ② 自定义广告
-    "RULE-SET,bm7-ad,REJECT",      // ③ blackmatrix7
+    "RULE-SET,matrix-ad,REJECT",   // ③ Matrix-io Advertising（22.4 万条）
     "RULE-SET,my-meta,Meta",       // ④ Meta：FB / IG / WhatsApp / Threads / Meta AI
     "RULE-SET,my-jp,🇯🇵 日本专线",  // ⑤ 日本：券商 / 开发工具
     "RULE-SET,my-tw,🇨🇳 台湾专线",  // ⑥ 台湾：交易所 / 钱包 / CDN
@@ -405,12 +409,12 @@ function main(config) {
 }
 
 // ══════════════════════════════════════════════════════════════
-//  bm7-ad 可选清单
-//    精简  Advertising.yaml                     545 条    15 KB
-//    全量  Advertising_Classical.yaml      131,987 条   4.4 MB  ← 当前
-//    全量  Advertising_Domain.yaml         131,442 条   3.2 MB  （无 IP 规则）
-//    全量  Advertising_Classical_No_Resolve.yaml  同全量 + no-resolve（更快）
+//  matrix-ad 备选
+//    Advertising.yaml   223,958 条   6.50 MB   ← 当前（覆盖最全）
+//    AdBlock.yaml       102,453 条   2.78 MB   （只留核心广告域，省内存）
+//    两者同为 behavior: domain，换 URL 即可降级。
 //
-//  ⚠️ 首次加载要下 4.4 MB，若 jsDelivr 不通会导致整份配置加载失败。
-//     出问题就把 url 换回 Advertising.yaml 即可回滚。
+//  ⚠️ 首次加载要下 6.5 MB，若 raw.githubusercontent 不通会导致整份配置加载失败。
+//     出问题就把 url 换成 AdBlock.yaml，或临时注释掉 matrix-ad provider
+//     与 prepend 里对应的 RULE-SET 行。
 // ══════════════════════════════════════════════════════════════
