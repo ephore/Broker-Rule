@@ -59,13 +59,13 @@ function main(config) {
     "my-direct": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/direct.yaml",
-      path: "./ruleset/my-direct.yaml", interval: 3600
+      path: "./ruleset/my-direct.yaml", interval: 86400
     },
 
     "my-adblock": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/adblock.yaml",
-      path: "./ruleset/my-adblock.yaml", interval: 3600
+      path: "./ruleset/my-adblock.yaml", interval: 86400
     },
 
     // blackmatrix7 去广告 · 全量版（131,987 条）
@@ -76,7 +76,7 @@ function main(config) {
     "bm7-ad": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Advertising/Advertising_Classical.yaml",
-      path: "./ruleset/bm7-ad.yaml", interval: 3600
+      path: "./ruleset/bm7-ad.yaml", interval: 86400
     },
 
     // Centralmatrix3/Matrix-io · DIRECT（国内常见站点白名单）
