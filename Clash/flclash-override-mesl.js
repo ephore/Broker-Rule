@@ -301,7 +301,7 @@ function main(config) {
     "my-adblock": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/adblock.yaml",
-      path: "./ruleset/my-adblock.yaml", interval: 3600
+      path: "./ruleset/my-adblock.yaml", interval: 86400
     },
 
     // blackmatrix7 去广告 · 全量版（131,987 条）
@@ -312,7 +312,7 @@ function main(config) {
     "bm7-ad": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Advertising/Advertising_Classical.yaml",
-      path: "./ruleset/bm7-ad.yaml", interval: 3600
+      path: "./ruleset/bm7-ad.yaml", interval: 86400
     },
 
     // 日本：classical 格式（jp.yaml 已并入 Cloudflare 的 15 个 IP 段）
@@ -320,63 +320,63 @@ function main(config) {
       type: "http", behavior: "classical", format: "yaml",
       // 全仓库统一走 raw.githubusercontent.com（无 CDN 缓存，推送即生效）
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/jp.yaml",
-      path: "./ruleset/my-jp.yaml", interval: 3600
+      path: "./ruleset/my-jp.yaml", interval: 86400
     },
 
     // 香港：classical 格式（全部 DOMAIN-SUFFIX，无关键字匹配）
     "my-hk": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/hk.yaml",
-      path: "./ruleset/my-hk.yaml", interval: 3600
+      path: "./ruleset/my-hk.yaml", interval: 86400
     },
 
     // 台湾：domain 格式
     "my-tw": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/tw.yaml",
-      path: "./ruleset/my-tw.yaml", interval: 3600
+      path: "./ruleset/my-tw.yaml", interval: 86400
     },
 
     // 美国：domain 格式
     "my-us": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/us.yaml",
-      path: "./ruleset/my-us.yaml", interval: 3600
+      path: "./ruleset/my-us.yaml", interval: 86400
     },
 
     // 德国：classical 格式（含 DOMAIN-KEYWORD,s2xiwm.）
     "my-de": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/de.yaml",
-      path: "./ruleset/my-de.yaml", interval: 3600
+      path: "./ruleset/my-de.yaml", interval: 86400
     },
 
     // Oracle 甲骨文：classical 格式（官方站点/文档/云控制台/产品域）
     "my-oracle": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/oracle.yaml",
-      path: "./ruleset/my-oracle.yaml", interval: 3600
+      path: "./ruleset/my-oracle.yaml", interval: 86400
     },
 
     // 东南亚：classical 格式（Polymarket 专用域名）
     "my-sea": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/sea.yaml",
-      path: "./ruleset/my-sea.yaml", interval: 3600
+      path: "./ruleset/my-sea.yaml", interval: 86400
     },
 
     // 新加坡：classical 格式（Qwen 国际站）
     "my-sg": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/sg.yaml",
-      path: "./ruleset/my-sg.yaml", interval: 3600
+      path: "./ruleset/my-sg.yaml", interval: 86400
     },
 
     // Meta 系：classical 格式（FB / IG / WhatsApp / Threads / Meta AI，125 条）
     "my-meta": {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/Meta.yaml",
-      path: "./ruleset/my-meta.yaml", interval: 3600
+      path: "./ruleset/my-meta.yaml", interval: 86400
     }
   };
 
