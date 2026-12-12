@@ -4,7 +4,8 @@
 //  规则集
 //    ├─ direct.yaml   → RULE-SET,my-direct,DIRECT    学术白名单（classical）
 //    ├─ adblock.yaml  → RULE-SET,my-adblock,REJECT   自定义广告（classical）
-//    └─ blackmatrix7  → RULE-SET,bm7-ad,REJECT       第三方去广告（classical）
+//    ├─ blackmatrix7  → RULE-SET,bm7-ad,REJECT       第三方去广告（classical）
+//    └─ Matrix-io     → RULE-SET,matrix-direct,DIRECT 国内直连白名单（domain，10.8 万条）
 //
 //  与完整版 flclash-override-mesl.js 的区别：
 //    不含任何地区专线策略组（日本/香港/台湾/美国/德国/东南亚），
@@ -76,6 +77,20 @@ function main(config) {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/blackmatrix7/ios_rule_script/release/rule/Clash/Advertising/Advertising_Classical.yaml",
       path: "./ruleset/bm7-ad.yaml", interval: 3600
+    },
+
+    // Centralmatrix3/Matrix-io · DIRECT（国内常见站点白名单）
+    //   上游 Loon 版：Ruleset/Loon/DIRECT.list   108,732 条（108,170 DOMAIN-SUFFIX + 562 DOMAIN）
+    //   这里用同一仓库的 Clash 版：Ruleset/Clash/DIRECT.yaml  2.24 MB / 108,732 条
+    //   格式为 behavior: domain（裸域名列表，无类型前缀）—— mihomo 对 domain 行为
+    //   按「域名 + 子域」匹配，与上游 Loon 的 DOMAIN-SUFFIX 语义一致；
+    //   上游那 562 条精确 DOMAIN 在此同样收录，会被当作后缀匹配，属可接受的放宽。
+    //   ⚠️ 首次加载要下 2.24 MB；若 raw.githubusercontent 不通会导致整份配置加载失败，
+    //      出问题把 url 换成国内镜像或注释掉本 provider 即可。
+    "matrix-direct": {
+      type: "http", behavior: "domain", format: "yaml",
+      url: "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/DIRECT.yaml",
+      path: "./ruleset/matrix-direct.yaml", interval: 86400
     }
   };
 
@@ -85,7 +100,8 @@ function main(config) {
   var prepend = [
     "RULE-SET,my-direct,DIRECT",      // ① 学术白名单
     "RULE-SET,my-adblock,REJECT",     // ② 自定义广告
-    "RULE-SET,bm7-ad,REJECT"          // ③ blackmatrix7
+    "RULE-SET,bm7-ad,REJECT",         // ③ blackmatrix7 去广告
+    "RULE-SET,matrix-direct,DIRECT"   // ④ Matrix-io 国内直连白名单（10.8 万条）
   ];
 
   var existing = Array.isArray(config.rules) ? config.rules : [];
