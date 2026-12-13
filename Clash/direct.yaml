@@ -94,4 +94,4 @@ payload:
   # 注：utppublishing.com 已用后缀覆盖，此处不再重复
 
   # ── matrix-ad 豁免（不想被去广告规则拦截，走直连）──
-  - 'DOMAIN-SUFFIX,webstat.qiumibao.com'
+  - 'DOMAIN-SUFFIX,qiumibao.com'
