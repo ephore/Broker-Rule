@@ -3,9 +3,9 @@
 //
 //  规则集
 //    ├─ direct.yaml   → RULE-SET,my-direct,DIRECT    学术白名单（classical）
+//    ├─ Matrix-io     → RULE-SET,matrix-direct,DIRECT 国内直连白名单（domain，10.8 万条）
 //    ├─ adblock.yaml  → RULE-SET,my-adblock,REJECT   自定义广告（classical）
-//    ├─ Matrix-io Ad  → RULE-SET,matrix-ad,REJECT    去广告（domain，22.4 万条）
-//    └─ Matrix-io     → RULE-SET,matrix-direct,DIRECT 国内直连白名单（domain，10.8 万条）
+//    └─ Matrix-io Ad  → RULE-SET,matrix-ad,REJECT    去广告（domain，22.4 万条）
 //
 //  与完整版 flclash-override-mesl.js 的区别：
 //    不含任何地区专线策略组（日本/香港/台湾/美国/德国/东南亚），
@@ -106,9 +106,9 @@ function main(config) {
   // ── 2. 规则顺序（自上而下，命中即停）────────────────────────
   var prepend = [
     "RULE-SET,my-direct,DIRECT",      // ① 学术白名单
-    "RULE-SET,my-adblock,REJECT",     // ② 自定义广告
-    "RULE-SET,matrix-ad,REJECT",      // ③ Matrix-io Advertising 去广告（22.4 万条）
-    "RULE-SET,matrix-direct,DIRECT"   // ④ Matrix-io 国内直连白名单（10.8 万条）
+    "RULE-SET,matrix-direct,DIRECT",  // ② Matrix-io 国内直连白名单（10.8 万条）
+    "RULE-SET,my-adblock,REJECT",     // ③ 自定义广告
+    "RULE-SET,matrix-ad,REJECT"       // ④ Matrix-io Advertising 去广告（22.4 万条）
   ];
 
   var existing = Array.isArray(config.rules) ? config.rules : [];
