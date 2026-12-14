@@ -261,7 +261,7 @@ payload:
   - 'DOMAIN-SUFFIX,fintrustskill.com'
   - 'DOMAIN-SUFFIX,finchain.global'
 
-  # ── Plasma One（稳定币支付 / XPL 卡，App v1.38.0 IPA 静态提取）（26 条）
+  # ── Plasma One（稳定币支付 / XPL 卡，App v1.38.0 IPA 静态提取）（25 条）
   #    · 自有：plasma.to（官网，Cloudflare）/ plasma.org（品牌站）/ plasma-one.tech（支付后端）
   #      pay-biz-bff.prod-use2 = 支付主 API，pay-tasks / pay-tasks-ws = 任务与 WebSocket，
   #      backoffice.prod.internal 为内部后台（内网解析，命中也无害）
@@ -270,7 +270,7 @@ payload:
   #    · 入金桥：bridge.xyz（Bridge 稳定币基础设施，api.bridge.xyz 走 us-west-2 ELB）
   #    · 风控 / 实名：不入组（Sumsub / Persona 走默认策略，与归因/统计同类处理）
   #    · 统计 / 埋点 / 归因 / 客服：不入组（PostHog、AppsFlyer、Sentry、Vercel Vitals、Intercom）
-  #    · 出金 / 法币通道：pay.coinbase.com、MoonPay（平台托管页）
+  #    · 出金 / 法币通道：MoonPay（平台托管页）；pay.coinbase.com 2026-12-14 移交 de.yaml（与 Coinbase 主体同走德国）
   #    · 未收：RPC 与区块浏览器（rpc.juneo-mainnet.network / *.skalenodes / *.privy.systems /
   #      v1.orchestrator.rhinestone.dev / *.drpc / infura / alchemy / rpc.ankr 等）—— 纯链上读写，
   #      走哪个出口都对结果无影响，隐私隔离意义也就没有，故不进 hk 而留给默认策略
@@ -292,7 +292,6 @@ payload:
   - 'DOMAIN,paymaster.biconomy.io'
   - 'DOMAIN,plasma.gateway.tenderly.co'
   - 'DOMAIN-SUFFIX,bridge.xyz'
-  - 'DOMAIN,pay.coinbase.com'
 
   # ── Infini Money（港币/稳定币银行卡，3 条，2026-12-02 从 iOS IPA 提取）──
   #    · money.infini.infini 1.6.0 (53)，Expo/RN，域名全在 main.jsbundle
