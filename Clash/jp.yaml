@@ -90,7 +90,7 @@ payload:
   - 'DOMAIN,nexus-websocket-a.intercom.io'
 
   # ── Cloudflare（29 条）──────────────────────────────
-  #    含 challenges.cloudflare.com（安全验证）+ 21 条 Anycast IP 段
+  #    含 challenges.cloudflare.com（安全验证）+ 22 条 Anycast IP 段（15 IPv4 + 7 IPv6）
   - 'DOMAIN-SUFFIX,cf-ipfs.com'
   - 'DOMAIN-SUFFIX,cloudflare-dns.com'
   - 'DOMAIN-SUFFIX,cloudflare-ipfs.com'
