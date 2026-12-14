@@ -54,13 +54,15 @@ payload:
   - 'DOMAIN-SUFFIX,kraken.zone'
   - 'DOMAIN-SUFFIX,kraken.ai'
 
-  # ── Coinbase（8 条）
+  # ── Coinbase（10 条）
   - 'DOMAIN-SUFFIX,coinbase.com'
   - 'DOMAIN-SUFFIX,base.org'
   - 'DOMAIN-SUFFIX,cbhq.net'
   - 'DOMAIN-SUFFIX,coinbase-corp.com'
   - 'DOMAIN-SUFFIX,coinbase.global'
   - 'DOMAIN-SUFFIX,coinbase-staging.com'
+  - 'DOMAIN-SUFFIX,elephant-blue.org'
+  - 'DOMAIN,pay.coinbase.com'
   - 'DOMAIN,coinbase.onelink.me'
   - 'DOMAIN,coinbase-dapps.onelink.me'
 
