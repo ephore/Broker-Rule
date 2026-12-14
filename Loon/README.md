@@ -1,6 +1,6 @@
 # Loon 分流规则
 
-与 `Clash/` 目录一一对应，共 **1311 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
+与 `Clash/` 目录一一对应，共 **1312 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
 
 | 文件 | 条数 | [Rule] 里指定的策略 | 对应 Clash 文件 |
 |---|---|---|---|
@@ -8,10 +8,10 @@
 | `direct.list` | 60 | `DIRECT` | Clash/direct.yaml |
 | `meta.list` | 142 | `Meta` | Clash/Meta.yaml（Meta 系：Facebook / Instagram / WhatsApp / Threads / Meta AI，已剔除 432 条仿冒与停放域名） |
 | `jp.list` | 117 | `🇯🇵 日本专线` | Clash/jp.yaml（含 Cloudflare 15 个 IPv4 + 7 个 IPv6 段） |
-| `hk.list` | 159 | `🇭🇰 香港专线` | Clash/hk.yaml |
+| `hk.list` | 158 | `🇭🇰 香港专线` | Clash/hk.yaml |
 | `tw.list` | 190 | `🇨🇳 台湾专线` | Clash/tw.yaml |
 | `us.list` | 334 | `🇺🇸 美国专线` | Clash/us.yaml |
-| `de.list` | 70 | `🇩🇪 德国专线` | Clash/de.yaml |
+| `de.list` | 72 | `🇩🇪 德国专线` | Clash/de.yaml |
 | `sea.list` | 75 | `🌏 东南亚专线` | Clash/sea.yaml（Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz） |
 | `sg.list` | 4 | `🇸🇬 新加坡专线` | Clash/sg.yaml（Qwen 国际站：qwen.ai / qwen.com / qwenchat.com / qwenlm.ai） |
 | `oracle.list` | 24 | `Oracle` | Clash/oracle.yaml（Oracle 甲骨文：主站 / 文档 / 云控制台 / 产品域 / 收购关联网站 / Eloqua·Oracle Infinity） |
