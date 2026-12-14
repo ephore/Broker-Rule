@@ -16,7 +16,7 @@
 # ══════════════════════════════════════════════════════════════
 payload:
 
-  # ── 券商 / 开发工具（59 条，原有）────────────────────
+  # ── 券商 / 开发工具（65 条）────────────────────
   - 'DOMAIN-SUFFIX,interactivebrokers.com'
   - 'DOMAIN-SUFFIX,interactivebrokers.ie'
   - 'DOMAIN-SUFFIX,interactivebrokers.ca'
@@ -48,23 +48,35 @@ payload:
   - 'DOMAIN-SUFFIX,clientam.com.hk'
   - 'DOMAIN-SUFFIX,interactiveadvisors.com'
   - 'DOMAIN-SUFFIX,ibkrcampus.eu'
+  #   Charles Schwab（23 条）—— 2026-12-12 核对 forecho/broker-rules 后补齐：
+  #   schwabapi.com（api.schwabapi.com → 23.192.45.219，OAuth/交易 API 网关）
+  #   schwabbank.com（156.55.203.150）、schwabfunds.com / schwabinstitutional.com /
+  #   schwabmoneywise.com / schwabrt.com / schwab.com.cn（均 162.93.x.x 自有网段）。
+  #   client.schwabcdn.com 升级为 schwabcdn.com（www 同 IP 23.192.45.242）。
+  #   剔除 DOMAIN,schwab.wsodqa.com（QA 测试环境）。
   - 'DOMAIN-SUFFIX,schwab.com'
+  - 'DOMAIN-SUFFIX,schwab.com.cn'
   - 'DOMAIN-SUFFIX,schwab.com.hk'
   - 'DOMAIN-SUFFIX,schwab.com.sg'
   - 'DOMAIN-SUFFIX,schwab.co.uk'
+  - 'DOMAIN-SUFFIX,schwabapi.com'
+  - 'DOMAIN-SUFFIX,schwabcdn.com'
+  - 'DOMAIN-SUFFIX,schwabbank.com'
   - 'DOMAIN-SUFFIX,schwabassetmanagement.com'
+  - 'DOMAIN-SUFFIX,schwabinstitutional.com'
+  - 'DOMAIN-SUFFIX,schwabmoneywise.com'
+  - 'DOMAIN-SUFFIX,schwabfunds.com'
+  - 'DOMAIN-SUFFIX,schwabrt.com'
   - 'DOMAIN-SUFFIX,schwabplan.com'
-  - 'DOMAIN-SUFFIX,aboutschwab.com'
-  - 'DOMAIN-SUFFIX,thinkorswim.com'
-  - 'DOMAIN-SUFFIX,client.schwabcdn.com'
-  - 'DOMAIN-SUFFIX,tdameritrade.com'
   - 'DOMAIN-SUFFIX,schwabcharitable.org'
   - 'DOMAIN-SUFFIX,schwabnetwork.com'
-  - 'DOMAIN-SUFFIX,schwab.tech'
   - 'DOMAIN-SUFFIX,schwaballiance.com'
   - 'DOMAIN-SUFFIX,schwabcloud.com'
+  - 'DOMAIN-SUFFIX,schwab.tech'
+  - 'DOMAIN-SUFFIX,aboutschwab.com'
+  - 'DOMAIN-SUFFIX,thinkorswim.com'
+  - 'DOMAIN-SUFFIX,tdameritrade.com'
   - 'DOMAIN-SUFFIX,tos.mx'
-  - 'DOMAIN,schwab.wsodqa.com'
   - 'DOMAIN-SUFFIX,firstrade.com'
   - 'DOMAIN-SUFFIX,firstrade.net'
   - 'DOMAIN-SUFFIX,firstrade.info'
@@ -77,8 +89,8 @@ payload:
   - 'DOMAIN,k41967p8-ios.mobile-messenger.intercom.com'
   - 'DOMAIN,nexus-websocket-a.intercom.io'
 
-  # ── Cloudflare（51 条）──────────────────────────────
-  #    含 challenges.cloudflare.com（安全验证）+ 15 个 Anycast IP 段
+  # ── Cloudflare（29 条）──────────────────────────────
+  #    含 challenges.cloudflare.com（安全验证）+ 21 条 Anycast IP 段
   - 'DOMAIN-SUFFIX,cf-ipfs.com'
   - 'DOMAIN-SUFFIX,cloudflare-dns.com'
   - 'DOMAIN-SUFFIX,cloudflare-ipfs.com'
