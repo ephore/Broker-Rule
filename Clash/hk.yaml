@@ -397,3 +397,12 @@ payload:
   - 'DOMAIN-SUFFIX,fututrade.com'
   - 'DOMAIN-SUFFIX,moomooequity.com'
   - 'DOMAIN-SUFFIX,moomootrustee.com'
+
+  # ── Peanut（2 条，2026-12-14 从 iOS IPA v1.73.5 静态提取）──
+  #    me.peanut.wallet，Capacitor + Next.js 网页壳，后端只有 api.peanut.me 一个。
+  #    · peanut.me  A 216.150.1.1（Vercel），覆盖 api. / open. 两个子域
+  #    · peanut.to  A 89.106.200.1，旧域，仅用于生成分享链接 /claim?c=...#p=
+  #    未收：peanut-api-ts.onrender.com（只在代码里做 staging 字符串判断）、
+  #          peanut.invalid / capture.invalid（代码内的哨兵域，永不解析）
+  - 'DOMAIN-SUFFIX,peanut.me'
+  - 'DOMAIN,peanut.to'
