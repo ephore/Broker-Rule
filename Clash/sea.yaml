@@ -1,5 +1,5 @@
 # ══════════════════════════════════════════════════════════════
-#  指定节点分流规则集 · 东南亚专线（Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz）
+#  指定节点分流规则集 · 东南亚专线（Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz / Maya）
 #
 #  格式：classical（与 adblock/direct 的 domain 格式不同）
 #    DOMAIN-SUFFIX,polymarket.com
@@ -16,6 +16,7 @@
 #    · PolyEase    ——  2 条（第三方图表站，行情直连 Hyperliquid 官方域名）
 #    · predict.fun ——  6 条（BNB 链预测市场：GraphQL / WS / 静态资源 / 登录）
 #    · trade[XYZ]  ——  3 条（美股/IPO 永续，行情直连 Hyperliquid）
+#    · Maya        ——  4 条（菲律宾电子钱包/数字银行：maya.ph / paymaya.com / mayabank.ph / smartpadala.ph）
 #  挂载：RULE-SET,my-sea → 🌏 东南亚专线
 # ══════════════════════════════════════════════════════════════
 payload:
@@ -163,3 +164,29 @@ payload:
   - 'DOMAIN-SUFFIX,trade.xyz'
   - 'DOMAIN,app.trade.xyz'
   - 'DOMAIN,docs.trade.xyz'
+
+  # ══════════════════════════════════════════════════════════════
+  #  Maya（菲律宾电子钱包 / 数字银行，Voyager Innovations + Maya Bank）—— 共 4 条
+  #  来源：2026-12-16 iOS IPA v2.150.4（com.paymaya.ios，Flutter，260 MB）
+  #    Dart AOT 字符串池 + 原生二进制静态提取
+  #  核查（2026-12-16，DoH）：
+  #    · maya.ph       A 199.60.103.121 / 199.60.103.21，NS ns-1170/1693.awsdns-*.org
+  #                    覆盖 www. / assets. / support. 子域
+  #    · paymaya.com   www A 141.193.213.21（Cloudflare）+ 35.223.90.198，
+  #                    NS ns-1160/1642.awsdns-*.org；覆盖 assets. / web. 子域
+  #    · mayabank.ph   A 141.193.213.21（同 www.paymaya.com），NS ns-1143/147.awsdns-*.org
+  #                    Maya Bank 数字银行主体，App 内 mayabank.ph/privacy 条款链接
+  #    · smartpadala.ph A 35.229.205.37，NS ns-1468/1709.awsdns-*.org（Smart Padala 汇款品牌）
+  #  明确不收：
+  #    · ilovemaya.com       NS nsg1/nsg2.namebrightdns.com —— NameBright 停放/交易域，撞名
+  #    · paymaya.page.link / paymaya.onelink.me —— Google FDL / AppsFlyer OneLink 深链，归因域
+  #    · paymaya.io          —— 只是 bundle id 段（com.paymaya.ios），不是域名
+  #    · paymaya-71a13.firebaseio.com —— Firebase 实例，非网站
+  #    · kyc-cms-bucket-test.s3.ap-southeast-1.amazonaws.com —— 带 test 的 KYC 桶
+  #    · att.attr.whappsflyer.com / att.launches.appsflyer-cn.com —— AppsFlyer 埋点
+  #    · sdk.faceid.qq.com —— 腾讯云人脸核身；www.westernunion.com / www.sefram.com —— 合作方
+  # ══════════════════════════════════════════════════════════════
+  - 'DOMAIN-SUFFIX,maya.ph'
+  - 'DOMAIN-SUFFIX,paymaya.com'
+  - 'DOMAIN-SUFFIX,mayabank.ph'
+  - 'DOMAIN-SUFFIX,smartpadala.ph'
