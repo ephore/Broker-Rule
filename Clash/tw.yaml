@@ -252,3 +252,36 @@ payload:
   - 'DOMAIN-SUFFIX,longbridge.global'
   - 'DOMAIN-SUFFIX,longbridge-inc.com'
   - 'DOMAIN-SUFFIX,whale-staging.com'
+
+  # ── Bybit（9 条，2026-12-16 iOS IPA v5.31.5 + www.bybit.com/zh-MY 官网页静态提取）──
+  #    com.bybit.app（Flutter Runner.app，341 MB）；NS 全为 awsdns（Route53），边缘 CloudFront/Cloudflare。
+  #    多司法辖区独立站点布局，几组共用同一批 AWS 新加坡 IP（18.140.106.165 / 47.128.82.226）。
+  #    · bybit.com       www/api/stream/announcements/learn/help/blog、下载子域
+  #                      download./t./mobile./dl./pkg./soft./load./store./install. + api./stream.
+  #    · bycsi.com       静态资源/CDN 主域（s1. + fh-static.，IPA 内 1789 次、最高频）
+  #    · bycustody.com   Bybit Custody（www.；A 18.140.106.165 / 47.128.82.226）
+  #    · bybit.eu        欧洲实体（www. / api3.）
+  #    · bybit-tr.com    土耳其站；bybit.tr 土耳其站（另一域）
+  #    · bybit.kz        哈萨克站（www. / announcements.）
+  #    · bybit.nl        荷兰站（www.）
+  #    · bybitgeorgia.ge 格鲁吉亚站
+  #    明确不收：
+  #    · bybit.app           App 里仅作 bundle id 段（com.bybit.app.walletuiextension 等），域名不作收
+  #    · bybit.zendesk.com   Zendesk 客服 SaaS；ekr.zdassets.com 同为 Zendesk 资产
+  #    · bybit-exchange.github.io  GitHub Pages 文档
+  #    · bybit.onelink.me / bybit.app.link   AppsFlyer OneLink / Firebase 深链（归因）
+  #    · whitebird.io / aletaplanet.com / archax.com / volet.com / radiant.capital
+  #      → 法币通道与合规合作方（Whitebird 俄语合同托管、Aleta Planet 支付、Archax 受 FCA 监管交易所）
+  #    · cbb.gov.bh（巴林央行）、www.iban.com、www.whatismyip-address.com（KYC 帮助文案外链）
+  #    · d19xpeczeo7tzg.cloudfront.net（documentDetector.mlmodel 模型 CDN）、appsflyer-skadnetwork.com
+  #    · baibit.com          仅 1 处 A2UI catalog 路径，NS 阿里云，证据不足暂不收
+  #    · whitebird / spot.spot.tr / finance.assets.co 等 250+ "域名" 实为 Flutter l10n key 点分命名，已剔
+  - 'DOMAIN-SUFFIX,bybit.com'
+  - 'DOMAIN-SUFFIX,bycsi.com'
+  - 'DOMAIN-SUFFIX,bycustody.com'
+  - 'DOMAIN-SUFFIX,bybit.eu'
+  - 'DOMAIN-SUFFIX,bybit-tr.com'
+  - 'DOMAIN-SUFFIX,bybit.tr'
+  - 'DOMAIN-SUFFIX,bybit.kz'
+  - 'DOMAIN-SUFFIX,bybit.nl'
+  - 'DOMAIN-SUFFIX,bybitgeorgia.ge'
