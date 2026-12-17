@@ -427,3 +427,30 @@ payload:
   - 'DOMAIN-SUFFIX,kastcard.com'
   - 'DOMAIN-SUFFIX,kast.finance'
   - 'DOMAIN-SUFFIX,kastapi.com'
+
+  # ── 大象银行（Airstar Bank）iOS v16.43.27908 补充（6 条，2026-12-16 静态提取）──
+  #    com.airstarbank.mobilebanking（FTAirstar.app，747 MB，345 MB 原生二进制）
+  #    富途同源框架（FT* / F3C*），带 67 MB 行情库。hk 原有 futu 家族 24 条不动。
+  #    · futujp.com      富途日本（funds.futujp.com / exchange.futujp.com）
+  #                      A 3.33.130.190 / 15.197.148.33（CloudFront）
+  #    · futu88.com      A 同上（3.33.130.190 / 15.197.148.33）
+  #    · futuhainan.com  富途海南，A 81.71.250.219，NS f1g1ns1/2.dnspod.net
+  #    · futulti.com     NS saw/laura.dnspod.net（富途族同 NS），暂无 A
+  #    · moomoobull.com  A 119.28.183.242，NS saw/laura.dnspod.net
+  #    · moomoocn.com    A 129.226.111.49，NS saw/laura.dnspod.net
+  #    明确不收：
+  #    · futu.io          NS ns1/ns2.afternic.com（Afternic 停放/待售域，非富途）
+  #    · futunn.app.link / futunn.test-app.link → Branch.io 深链（applinks:）
+  #    · moomoo.au / moomoo.jp / moomoo.ca / moomoo.my / moomoo.nz
+  #      → DNS NS 分别 afternic / lolipop / domaincontrol / gandi / 1stdomains，
+  #        非富途持有；包内仅作 bundle id 前缀出现（com.moomoo.xx），不做收录
+  #    · att.*.appsflyer/-cn/whappsflyer → AppsFlyer；facebook.com / ep1.facebook.com
+  #    · *.cos.accelerate.myqcloud.com / pubimg-*.picsh.myqcloud.com / turing.captcha.qcloud.com → 腾讯云
+  #    · airstar-74e57-default-rtdb.firebaseio.com → Firebase
+  #    · futu.feishu.cn → 飞书；www.finra.org / www.sipc.org → 合规外链
+  - 'DOMAIN-SUFFIX,futujp.com'
+  - 'DOMAIN-SUFFIX,futu88.com'
+  - 'DOMAIN-SUFFIX,futuhainan.com'
+  - 'DOMAIN-SUFFIX,futulti.com'
+  - 'DOMAIN-SUFFIX,moomoobull.com'
+  - 'DOMAIN-SUFFIX,moomoocn.com'
