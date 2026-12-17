@@ -1,6 +1,6 @@
 # Loon 分流规则
 
-与 `Clash/` 目录一一对应，共 **1340 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
+与 `Clash/` 目录一一对应，共 **1346 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
 
 | 文件 | 条数 | [Rule] 里指定的策略 | 对应 Clash 文件 |
 |---|---|---|---|
@@ -8,7 +8,7 @@
 | `direct.list` | 60 | `DIRECT` | Clash/direct.yaml |
 | `meta.list` | 142 | `Meta` | Clash/Meta.yaml（Meta 系：Facebook / Instagram / WhatsApp / Threads / Meta AI，已剔除 432 条仿冒与停放域名） |
 | `jp.list` | 117 | `🇯🇵 日本专线` | Clash/jp.yaml（含 Cloudflare 15 个 IPv4 + 7 个 IPv6 段） |
-| `hk.list` | 164 | `🇭🇰 香港专线` | Clash/hk.yaml |
+| `hk.list` | 170 | `🇭🇰 香港专线` | Clash/hk.yaml |
 | `tw.list` | 202 | `🇨🇳 台湾专线` | Clash/tw.yaml |
 | `us.list` | 334 | `🇺🇸 美国专线` | Clash/us.yaml |
 | `de.list` | 74 | `🇩🇪 德国专线` | Clash/de.yaml |
