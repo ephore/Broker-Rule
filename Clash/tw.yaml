@@ -240,3 +240,15 @@ payload:
   # ── 视频 / 风控指纹（2 条）
   - 'DOMAIN,h64.online-metrix.net'
   - 'DOMAIN,aa.online-metrix.net'
+
+  # ── 长桥集团补充（3 条，2026-12-16 从 iOS IPA v5.6.2 静态提取）──
+  #    global.longbridge.ios，95 MB 原生 + H5Hub 网页 bundle（5981 个 js）静态提取。
+  #    长桥自有域族 19 个根域里 16 个已在 hk.yaml，2 个已在本文件（wbrks.com / longbridgewhale.com），
+  #    本次补 3 个：
+  #    · longbridge.global        A 13.226.69.50/86（CloudFront），NS ns-1065.awsdns-05.org（同 longbridge.xyz）
+  #    · longbridge-inc.com       A 8.217.171.213 / 8.217.172.8（阿里云香港），NS vip3/4.alidns.com（同 lbkrs.com）
+  #    · whale-staging.com        mr.whale-staging.com A 13.229.190.40（AWS 新加坡），NS ns-1088.awsdns-08.org（同 longbridge-staging.com）
+  #    （wbrks.com / longbridgewhale.com 的 tw 归属来自更早批次，未动）
+  - 'DOMAIN-SUFFIX,longbridge.global'
+  - 'DOMAIN-SUFFIX,longbridge-inc.com'
+  - 'DOMAIN-SUFFIX,whale-staging.com'
