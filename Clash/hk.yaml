@@ -406,3 +406,24 @@ payload:
   #          peanut.invalid / capture.invalid（代码内的哨兵域，永不解析）
   - 'DOMAIN-SUFFIX,peanut.me'
   - 'DOMAIN,peanut.to'
+
+  # ── KAST（4 条，2026-12-16 从 iOS IPA v3.38.1 静态提取）──
+  #    app.kastcard.com（Flutter Runner.app，300 MB）；美元卡/加密卡产品，Info.plist + contact_deep_links.json。
+  #    · kast.xyz       applinks: kast.xyz / www. / app. / web. / go.（www/app/go A 104.18.28.27，
+  #                     web A 162.159.140.159，全 Cloudflare）；support@kast.xyz
+  #    · kastcard.com   A 104.18.13.101 / 104.18.12.101（Cloudflare）；bundle id app.kastcard.com
+  #    · kast.finance   concierge.kast.finance A 104.26.13.89 / 172.67.72.105（客服文章）
+  #    · kastapi.com    A 76.76.21.21（Vercel），assets.prod.app.kastapi.com A 13.33.183.129（CloudFront）
+  #    NS：kast.xyz / kastcard.com / kast.finance 同为 daisy/sage.ns.cloudflare.com；
+  #        kastapi.com 为 ns-159/ns-720.awsdns（独立 Zone，同属 KAST）
+  #    明确不收：
+  #    · app.kastcard.com A 为空（是 bundle id 前缀 app.kastcard.com.kastuiextension 等，不是站点）
+  #    · kastfinance.app.link / kastfinance-alternate.app.link → Branch 深链（app.link 属 Branch）
+  #    · z3n-malek.zendesk.com / static.zdassets.com / api.smooch.io → Zendesk + Smooch 客服
+  #    · sdk.id-01.braze.com → Braze；att.*.appsflyer*-cn.com → AppsFlyer
+  #    · kast-production-5d043.firebasestorage.app → Firebase 存储实例
+  #    · kast.com / kast.app / kastpay.com / kast.io / kast.co → 包里 0 次出现，撞名，不做收录
+  - 'DOMAIN-SUFFIX,kast.xyz'
+  - 'DOMAIN-SUFFIX,kastcard.com'
+  - 'DOMAIN-SUFFIX,kast.finance'
+  - 'DOMAIN-SUFFIX,kastapi.com'
