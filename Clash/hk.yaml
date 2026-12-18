@@ -212,6 +212,16 @@ payload:
   #    yfyouyu.com：首页 mkt.youyu.cn 的 CNAME 目标 ap-bgp-01.yfyouyu.com；与 youyu.cn/youyu.hk/yff.com 同 A 47.243.231.44、同 NS vip3/vip4.alidns.com，SPF include:spf.mxhichina.com → 云锋自有前端域
   - 'DOMAIN-SUFFIX,yff.com'
   - 'DOMAIN-SUFFIX,yfyouyu.com'
+  #    云锋证券官网 www.yfs.com.hk（2026-12-17 实测页面静态提取）：
+  #      yfs.com.hk  www A 47.243.231.44（同 youyu.cn/yff.com 同机），NS mitchell/summer.ns.cloudflare.com
+  #                  页面主体「云锋证券有限公司 SFC 中央编号 AYT670，1/4/9 类牌照」；og:url → https://www.yfs.com/
+  #      yfs.com     A 54.215.31.113（AWS 美西），NS ns1/ns2.dyna-ns.net；与 yff.hk 停放同 IP 但为 yfs.com.hk 的 og:url 正式域
+  #      yfyy.com    页脚「云锋有鱼」→ http://www.yfyy.com/，A 47.243.231.44（同机），NS dns9/dns10.hichina.com
+  #    已剔除：hm.baidu.com / www.googletagmanager.com / beian.miit.gov.cn（第三方统计与备案外链）
+  #      resources.youyu.cn → idv0ugd.qiniudns.com 七牛云 CDN（已在 youyu.cn 后缀内，不额外收）
+  - 'DOMAIN-SUFFIX,yfs.com.hk'
+  - 'DOMAIN-SUFFIX,yfs.com'
+  - 'DOMAIN-SUFFIX,yfyy.com'
 
   # ── 致富集團 / 致富證券（Chief Group，SFC 中央编号 AAB537）（5 条）
   #    com.ChiefApp.new 0.9.23 IPA（135 MB，SwiftUICHIEF 重写版）。主二进制 __TEXT 60.5 MB 已加密，但包内直接带
