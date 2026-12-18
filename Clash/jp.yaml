@@ -90,6 +90,15 @@ payload:
   - 'DOMAIN-SUFFIX,schwabcloud.com'
   - 'DOMAIN-SUFFIX,schwab.tech'
   - 'DOMAIN-SUFFIX,aboutschwab.com'
+  #   Schwab 子品牌根域（thinkorswim 桌面版 1994.1.16 / Schwab Mobile 16.11 APK 交叉核对，2026-12-18）：
+  #     schwab.com.au       162.93.220.136 / 162.93.233.136（Schwab 自有 162.93.x 网段，澳洲站）
+  #     charlesschwab.com   162.93.217.211 / 162.93.228.211（同上）
+  #     schwabinvestors.com 3.33.152.147 / 15.197.142.173（CloudFront，IR）
+  #     剔除 schwab.ca / schwab.co.in / schwab.com.br（解析到 127.0.0.1）、schwab.co.jp / .com.mx（无解析）、
+  #     schwab.de / schwab.fr（85.13.133.213 / 88.198.116.121，非 Schwab 所有）、dxfeed.com（第三方行情 SaaS）
+  - 'DOMAIN-SUFFIX,schwab.com.au'
+  - 'DOMAIN-SUFFIX,charlesschwab.com'
+  - 'DOMAIN-SUFFIX,schwabinvestors.com'
   - 'DOMAIN-SUFFIX,thinkorswim.com'
   - 'DOMAIN-SUFFIX,tdameritrade.com'
   - 'DOMAIN-SUFFIX,tos.mx'
