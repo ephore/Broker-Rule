@@ -54,6 +54,16 @@ payload:
   #     （clientam.ch 无 A 不收录；interactivebrokers.de/fr/it/es/nl/pl、ibkr.de/hu/jp 用户只要这两条）
   - 'DOMAIN-SUFFIX,portfolioanalyst.com'
   - 'DOMAIN-SUFFIX,ibkrcampus.com'
+  #   IBKR 补充（TWS 1054 / IBKR Desktop 0017.2 安装包 + IBKR Mobile 8.4.953 APK，2026-12-18）：
+  #     ibllc.com.cn        中国区网关，mcgw1.ibllc.com.cn A 101.52.237.228（TWS WebRegionMgr）
+  #     clientamdocs.com    Client Portal 文档站，A 160.153.175.93（IBKR Desktop ScreenerDisclosurePopup.qml）
+  #     tradersinsight.news IBKR Traders' Insight 研究站，A 3.33.251.168 / 15.197.225.128（APK dex RESEARCH 菜单）
+  #     ibkrwebinars.com    IBKR Webinars 直播课，同 IP 3.33.251.168 / 15.197.225.128（APK dex）
+  #     剔除：prod.ibkr-web.com（内部 Jira/Confluence，仅源码注释）、ibkr-int.com/*.dev/qa（无公网 A）、ibll.com（非 IBKR）
+  - 'DOMAIN-SUFFIX,ibllc.com.cn'
+  - 'DOMAIN-SUFFIX,clientamdocs.com'
+  - 'DOMAIN-SUFFIX,tradersinsight.news'
+  - 'DOMAIN-SUFFIX,ibkrwebinars.com'
   #   Charles Schwab（23 条）—— 2026-12-12 核对 forecho/broker-rules 后补齐：
   #   schwabapi.com（api.schwabapi.com → 23.192.45.219，OAuth/交易 API 网关）
   #   schwabbank.com（156.55.203.150）、schwabfunds.com / schwabinstitutional.com /
