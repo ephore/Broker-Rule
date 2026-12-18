@@ -48,6 +48,12 @@ payload:
   - 'DOMAIN-SUFFIX,clientam.com.hk'
   - 'DOMAIN-SUFFIX,interactiveadvisors.com'
   - 'DOMAIN-SUFFIX,ibkrcampus.eu'
+  #   IBKR 补充（ndcdyn.interactivebrokers.com 首页 CSP frame-ancestors 提取，2026-12-18）：
+  #     portfolioanalyst.com  持仓分析，A 23.199.34.112 / 23.199.34.80（Akamai）
+  #     ibkrcampus.com        IBKR Campus 教育站，A 34.75.163.204
+  #     （clientam.ch 无 A 不收录；interactivebrokers.de/fr/it/es/nl/pl、ibkr.de/hu/jp 用户只要这两条）
+  - 'DOMAIN-SUFFIX,portfolioanalyst.com'
+  - 'DOMAIN-SUFFIX,ibkrcampus.com'
   #   Charles Schwab（23 条）—— 2026-12-12 核对 forecho/broker-rules 后补齐：
   #   schwabapi.com（api.schwabapi.com → 23.192.45.219，OAuth/交易 API 网关）
   #   schwabbank.com（156.55.203.150）、schwabfunds.com / schwabinstitutional.com /
