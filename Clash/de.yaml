@@ -133,3 +133,20 @@ payload:
   - 'IP-CIDR,139.7.117.168/32,no-resolve'
   - 'IP-CIDR,139.7.117.169/32,no-resolve'
   - 'IP-CIDR,139.7.117.170/32,no-resolve'
+  # ── Vodafone DE 官网 www.vodafone.de 及同域品牌站（1 条根 + 4 条 .com）
+  #    抓取 www.vodafone.de（Akamai/Imperva 45.60.74.114）首页 + s_code.js + core.js + brix 等 8 个脚本，
+  #    提取到的同域主机全部被 DOMAIN-SUFFIX,vodafone.de 覆盖：
+  #      www / unternehmen / forum / shop / shops / refurbished / speedtest / zuhauseplus /
+  #      api / fc / wa / was / service / dsl / dyn / vfd2dyn / checkout / tags / bestell-center /
+  #      beta / at / media / web.tobi / eshop / v / s / cdn / static / img / assets / mobil / kunde /
+  #      kundenservice / smb / business / gigabit / tv / wlan / vowifi / epdg / beratung / store / prepaid /
+  #      sim / partner / developer / tech / meinvodafone / kundencenter / hilfe / rechnung / kabel /
+  #      internet / mobilfunk / login / www2 / sso / auth / selfcare / app（均解析 139.7.147.49 / 45.60.74.50）
+  #    vodafone.com 侧（International）：www.vodafone.com 52.17.142.199、connect.vodafone.com 45.60.79.192、
+  #      careers.vodafone.com 45.60.199.192、developer.vodafone.com 45.223.148.228（均 Imperva）
+  #      wf-de.vodafone.com / eshop.v.vodafone.com 无 A（3GPP 无解析）不收
+  #    第三方（不收）：dpm.demdex.net、tt.omtrdc.net / atvodafone-fpssl.tt.omtrdc.net（Adobe Analytics）、
+  #      tags.vodafone.de → greylabeldelivery.com（Tealium）、forum.vodafone.de → lithium.com（Khoro）、
+  #      refurbished → akoova.cloud、speedtest → impervadns.net、wa/was → omtrdc.net、tv.vodafone.de → cloudfront
+  - 'DOMAIN-SUFFIX,vodafone.de'
+  - 'DOMAIN-SUFFIX,vodafone.com'
