@@ -492,3 +492,14 @@ payload:
   - 'DOMAIN-SUFFIX,futulti.com'
   - 'DOMAIN-SUFFIX,moomoobull.com'
   - 'DOMAIN-SUFFIX,moomoocn.com'
+
+  # ── 栖影 HDHaven（影视资料分享社区，Cloudflare 托管）—— 1 条
+  #    https://hdhaven.com/ 走代理可用；直连被 Cloudflare WAF 403 拦截（实测 2026-12-21）
+  #    站点：Next.js 15（App Router），全站 Cloudflare（A 104.21.16.1/104.21.32.1，NS athena/merlin.ns.cloudflare.com）
+  #      /login、/、/terms、/privacy 无独立 API 域，接口全部同源 /api/*（/api/auth/*、/api/account/*）
+  #      第三方仅 image.tmdb.org（TMDB 海报）、challenges.cloudflare.com（Turnstile）、telegram.org/js/telegram-widget.js（TG 登录）
+  #      mail.hdhaven.com → us1.workspace.org（162.244.93.81，第三方邮箱）；SPF include:_spf.workspace.org
+  #      子域探测：www/api/app/m/tg/bot/static/cdn/img/... 均 NXDOMAIN；仅 mail. 有 A
+  #      同品牌 hdhaven.net/.org/.io/.cn/.app/.tv/.cc/.xyz/.top/.co/.me 均 NXDOMAIN（无)
+  #      证书 SAN：hdhaven.com, *.hdhaven.com（无其他域）
+  - 'DOMAIN-SUFFIX,hdhaven.com'
