@@ -204,7 +204,7 @@ payload:
   #    www.dito.ph → HubSpot 托管站点（19618217.group17.sites.hubspot.net）— 第三方托管，但域名属 dito.ph
   #    DOMAIN-SUFFIX,dito.ph 一条覆盖全部上述主机与后续子域
   #  ⚠️ 不收（第三方 / 非域名）：SensorsData（sa85646696）、Firebase（GoogleService-Info-dis/hoc.plist）、
-  #    Facebook SDK（fb183537300506457 / fb278763106678006）、微信 SDK（wxc835d30f0208bd8e）、
+  #    Facebook SDK（fb183537300506457 / fb278763106678006）、微信 SDK（WechatOpenSDK，AppID 已略）、
   #    Google Maps / Places、AFNetworking、SDWebImage、Lottie、YY*、SJVideoPlayer 等三方 SDK 的域名
   #    （IPA 里未发现任何其它业务域；主二进制 28 MB 除 ATS 例外外无明文 API host）
   - 'DOMAIN-SUFFIX,dito.ph'
