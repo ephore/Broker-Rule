@@ -73,6 +73,8 @@ DOMAIN-SUFFIX,lemfi.com
 DOMAIN-SUFFIX,lemonade.finance
 DOMAIN-SUFFIX,braze.eu
 DOMAIN-SUFFIX,epdg.epc.mnc002.mcc262.pub.3gppnetwork.org
-IP-CIDR,139.7.117.168/32
-IP-CIDR,139.7.117.169/32
-IP-CIDR,139.7.117.170/32
+IP-CIDR,139.7.117.168/32,no-resolve
+IP-CIDR,139.7.117.169/32,no-resolve
+IP-CIDR,139.7.117.170/32,no-resolve
+DOMAIN-SUFFIX,vodafone.de
+DOMAIN-SUFFIX,vodafone.com
