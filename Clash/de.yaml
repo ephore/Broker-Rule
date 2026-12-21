@@ -125,3 +125,11 @@ payload:
   #      sdk.fra-01.braze.eu 亦解析（172.64.152.249）；braze.eu 为 Braze 欧洲总域
   #    用 SUFFIX 覆盖全部欧洲集群（fra-01/fra-02/…），不逐条列子域
   - 'DOMAIN-SUFFIX,braze.eu'
+  # ── Vodafone DE VoWiFi / ePDG（4 条）
+  #    epdg.epc.mnc002.mcc262.pub.3gppnetwork.org CNAME → epdg.epc.drz1.vodafone-ip.de
+  #      （mcc262 = 德国，mnc002 = Vodafone；3gppnetwork.org 是 3GPP 公共命名域）
+  #    139.7.117.168/169/170 —— 该 ePDG 的 IP（用户提供的三条 /32，无 PTR）
+  - 'DOMAIN-SUFFIX,epdg.epc.mnc002.mcc262.pub.3gppnetwork.org'
+  - 'IP-CIDR,139.7.117.168/32,no-resolve'
+  - 'IP-CIDR,139.7.117.169/32,no-resolve'
+  - 'IP-CIDR,139.7.117.170/32,no-resolve'
