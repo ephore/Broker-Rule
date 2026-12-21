@@ -79,3 +79,10 @@ IP-CIDR,139.7.117.170/32,no-resolve
 DOMAIN-SUFFIX,vodafone.de
 DOMAIN-SUFFIX,vodafone.com
 DOMAIN-SUFFIX,net-perform.com
+DOMAIN-SUFFIX,lebara.com
+DOMAIN-SUFFIX,lebara.de
+DOMAIN-SUFFIX,lebara.co.uk
+DOMAIN-SUFFIX,lebara.nl
+DOMAIN-SUFFIX,lebara.fr
+DOMAIN-SUFFIX,lebara.dk
+DOMAIN-SUFFIX,lebara.es
