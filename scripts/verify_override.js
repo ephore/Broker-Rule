@@ -25,7 +25,7 @@ for (const [k, v] of Object.entries(prov)) {
 }
 
 // 期望：带类型前缀的文件必须 classical
-const EXPECT_CLASSICAL = LITE ? ['direct', 'adblock'] : ['jp', 'hk', 'tw', 'de', 'sea', 'sg'];
+const EXPECT_CLASSICAL = LITE ? ['direct', 'adblock'] : ['jp', 'hk', 'tw', 'eu', 'sea', 'sg'];
 let bad = [];
 for (const n of EXPECT_CLASSICAL) {
   const k = 'my-' + n;
@@ -35,7 +35,7 @@ for (const n of EXPECT_CLASSICAL) {
 if (LITE) {
   if (!prov['bm7-ad']) bad.push('bm7-ad 缺失');
   else if (prov['bm7-ad'].behavior !== 'classical') bad.push('bm7-ad behavior 应为 classical');
-  const regions = ['jp', 'hk', 'tw', 'us', 'de', 'sea'].map(n => 'my-' + n).filter(k => prov[k]);
+  const regions = ['jp', 'hk', 'tw', 'us', 'eu', 'sea'].map(n => 'my-' + n).filter(k => prov[k]);
   if (regions.length) bad.push(`精简版不应含地区 provider：${regions.join(', ')}`);
 }
 console.log('\n=== behavior 校验 ===');
