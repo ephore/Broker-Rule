@@ -150,3 +150,20 @@ payload:
   #      refurbished → akoova.cloud、speedtest → impervadns.net、wa/was → omtrdc.net、tv.vodafone.de → cloudfront
   - 'DOMAIN-SUFFIX,vodafone.de'
   - 'DOMAIN-SUFFIX,vodafone.com'
+
+  # ── MeinVodafone 15.9.0 IPA（iOS，2026-12 解包）（+2 条：net-perform.com）──
+  #    IPA 内自有主机（均已被上面的 vodafone.de / vodafone.com 后缀覆盖，仅登记不重复加）：
+  #      www.vodafone.de / media.vodafone.de / mail.vodafone.de / forum.vodafone.de /
+  #      speedtest.vodafone.de / webchat.tobi.vodafone.de / a42.vodafone.de
+  #      app.tobi.vodafone.de（→ vfde.tobi.aws.de.vodafone.com 63.187.196.164）
+  #      app.happy.vodafone.de（→ impervadns 45.60.74.63）
+  #      trade-in.vodafone.com（→ prod.prod.dlstradein.link 18.64.8.78）
+  #      in.vodafone.com（无 A，未收）
+  #    net-perform.com：Vodafone 自家 NS（ns1/ns3/ns5.vodafone.com），NetPerformSDK 性能监控 SDK 的
+  #      ATS 例外域 / App 内埋点上报；当前 NXDOMAIN 无 A，按「无解析不收录」本不该收，
+  #      但它是 Vodafone 自有且与 vodafone.de 同属德国业务，登记一条后缀以便以后解析即分流
+  #    均不收（第三方/非域名）：adjust（consent.adjust.*、AdjustSigSdk）、
+  #      vodafone.eu.go.link / vodafone-internal.eu.go.link（Branch/Adjust 跳转 185.151.204.60）、
+  #      *.mock.pstmn.io、*.apple.com、*.mzstatic.com、*.google.com、bit.ly、cdn.pixabay.com、
+  #      de.vodafone.callyaflex（无 A）、github.com / react*.dev / docs.* 等 JS 文档链接
+  - 'DOMAIN-SUFFIX,net-perform.com'
