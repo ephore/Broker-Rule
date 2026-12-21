@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Order in which RULE-SET lines must appear — must match
 # Clash/flclash-override-mesl.js `prepend`.
-ORDER = ["direct", "adblock", "meta", "jp", "tw", "hk", "de", "us", "sea", "sg", "oracle"]
+ORDER = ["direct", "adblock", "meta", "jp", "tw", "hk", "eu", "us", "sea", "sg", "oracle"]
 
 RAW_BASE = "https://raw.githubusercontent.com/ephore/Broker-Rule/main/"
 TIMEOUT = 40
@@ -210,6 +210,7 @@ def check_order():
     stext = script.read_text(encoding="utf-8")
     prepend = [m.group(1) for m in re.finditer(r'"RULE-SET,(?:my-)?([\w-]+),', stext)]
     prepend = [n for n in prepend if n != "bm7-ad"]  # blackmatrix7 has no Loon list
+    prepend = [n for n in prepend if n != "matrix-ad"]  # Matrix-io 广告集为外部 provider（domain 格式），无 Loon list
     rtext = readme.read_text(encoding="utf-8")
     loon = [m.group(1) for m in re.finditer(r"Loon/(\w+)\.list,", rtext)]
     if loon != prepend:
