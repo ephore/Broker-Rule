@@ -1,5 +1,5 @@
 // ══════════════════════════════════════════════════════════════
-//  FlClash 覆写脚本 · 完整版（日本 + 香港 + 台湾 + 美国 + 德国 + 东南亚 + Oracle）
+//  FlClash 覆写脚本 · 完整版（日本 + 香港 + 台湾 + 美国 + 欧洲 + 东南亚 + Oracle）
 //
 //  规则集（ephore/Broker-Rule → Clash/）
 //    ├─ adblock.yaml  → RULE-SET,my-adblock,REJECT   广告（classical）
@@ -8,7 +8,7 @@
 //    ├─ hk.yaml       → RULE-SET,my-hk,🇭🇰 香港专线   Stripe/iFAST/Wise（classical）
 //    ├─ tw.yaml       → RULE-SET,my-tw,🇨🇳 台湾专线   交易所/钱包/CDN（classical）
 //    ├─ us.yaml       → RULE-SET,my-us,🇺🇸 美国专线   AT&T/DIRECTV/Yahoo/Reddit（classical）
-//    ├─ de.yaml       → RULE-SET,my-de,🇩🇪 德国专线   N26/Kraken/Coinbase（classical）
+//    ├─ eu.yaml       → RULE-SET,my-eu,🇪🇺 欧洲专线   N26/Kraken/Coinbase/Vodafone/Lebara（classical）
 //    ├─ sea.yaml      → RULE-SET,my-sea,🌏 东南亚专线  Polymarket（classical）
 //    ├─ sg.yaml       → RULE-SET,my-sg,🇸🇬 新加坡专线   Qwen 国际站（classical）
 //    ├─ oracle.yaml   → RULE-SET,my-oracle,Oracle     Oracle 甲骨文（classical）
@@ -132,10 +132,10 @@ function main(config) {
       ]
     },
     {
-      // 德国专线：含 MESL 订阅的德国节点 + 英国、奥地利节点（欧洲邻近，延迟/风控表现相近）
+      // 欧洲专线：含 MESL 订阅的德国节点 + 英国、奥地利节点（原「德国专线」，扩充为欧洲多国节点）
       //   备注：奥地利节点在订阅里写作「🇦🇹 奧地利」（繁体「奧」，不是「奥」），拼错会在加载时报
-      //   "proxy group[..]: 🇩🇪 德国专线: 'xxx' not found"
-      name: "🇩🇪 德国专线",
+      //   "proxy group[..]: 🇪🇺 欧洲专线: 'xxx' not found"
+      name: "🇪🇺 欧洲专线",
       type: "select",
       proxies: [
       "🇩🇪 德国 04 家宽",
@@ -356,11 +356,11 @@ function main(config) {
       path: "./ruleset/my-us.yaml", interval: 86400
     },
 
-    // 德国：classical 格式（含 DOMAIN-KEYWORD,s2xiwm.）
-    "my-de": {
+    // 欧洲（原德国）：classical 格式（含 DOMAIN-KEYWORD,s2xiwm.）
+    "my-eu": {
       type: "http", behavior: "classical", format: "yaml",
-      url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/de.yaml",
-      path: "./ruleset/my-de.yaml", interval: 86400
+      url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/eu.yaml",
+      path: "./ruleset/my-eu.yaml", interval: 86400
     },
 
     // Oracle 甲骨文：classical 格式（官方站点/文档/云控制台/产品域）
@@ -403,7 +403,7 @@ function main(config) {
     "RULE-SET,my-jp,🇯🇵 日本专线",  // ⑤ 日本：券商 / 开发工具
     "RULE-SET,my-tw,🇨🇳 台湾专线",  // ⑥ 台湾：交易所 / 钱包 / CDN
     "RULE-SET,my-hk,🇭🇰 香港专线",  // ⑦ 香港：Stripe / iFAST / Wise
-    "RULE-SET,my-de,🇩🇪 德国专线",  // ⑧ 德国：N26 / Kraken / Coinbase
+    "RULE-SET,my-eu,🇪🇺 欧洲专线",  // ⑧ 欧洲：N26 / Kraken / Coinbase / Vodafone / Lebara
     "RULE-SET,my-us,🇺🇸 美国专线",  // ⑨ 美国：AT&T / DIRECTV / Yahoo / Reddit
     "RULE-SET,my-sea,🌏 东南亚专线", // ⑩ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
     "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑪ 新加坡：Qwen 国际站
