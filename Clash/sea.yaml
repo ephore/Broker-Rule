@@ -190,3 +190,21 @@ payload:
   - 'DOMAIN-SUFFIX,paymaya.com'
   - 'DOMAIN-SUFFIX,mayabank.ph'
   - 'DOMAIN-SUFFIX,smartpadala.ph'
+
+  # ══════════════════════════════════════════════════════════════
+  #  DITO（菲律宾运营商 DITO Telecommunity）—— 共 1 条
+  #  来源：2026-12-21 iOS IPA v2.12.07（com.dito.echannel.dis.ios，115 MB，ObjC）
+  #    IPA 内出现的 dito 相关主机：
+  #      app.dito.ph（applinks:app.dito.ph；A 131.226.93.194/195/197）
+  #      regdigital.dito.ph / co51t-regdigital.dito.ph（Info.plist ATS 例外，HTTP 注册页；A 131.226.93.161 / 131.226.95.140）
+  #      co3test-regdigital.dito.ph（ATS 例外，测试站，无 A）
+  #      dito.ph（Language.json / PrivacyPolicy.html 中的条款链接）
+  #    另实测同域解析：api.dito.ph 131.226.93.140、eshop.dito.ph 131.226.95.136、
+  #      my.dito.ph 131.226.93.194、register.dito.ph 131.226.93.135（DITO 自有 131.226.93.0/24 + 131.226.95.0/24）
+  #    www.dito.ph → HubSpot 托管站点（19618217.group17.sites.hubspot.net）— 第三方托管，但域名属 dito.ph
+  #    DOMAIN-SUFFIX,dito.ph 一条覆盖全部上述主机与后续子域
+  #  ⚠️ 不收（第三方 / 非域名）：SensorsData（sa85646696）、Firebase（GoogleService-Info-dis/hoc.plist）、
+  #    Facebook SDK（fb183537300506457 / fb278763106678006）、微信 SDK（wxc835d30f0208bd8e）、
+  #    Google Maps / Places、AFNetworking、SDWebImage、Lottie、YY*、SJVideoPlayer 等三方 SDK 的域名
+  #    （IPA 里未发现任何其它业务域；主二进制 28 MB 除 ATS 例外外无明文 API host）
+  - 'DOMAIN-SUFFIX,dito.ph'
