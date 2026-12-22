@@ -12,7 +12,8 @@
 //    ├─ sea.yaml      → RULE-SET,my-sea,🌏 东南亚专线  Polymarket（classical）
 //    ├─ sg.yaml       → RULE-SET,my-sg,🇸🇬 新加坡专线   Qwen 国际站（classical）
 //    ├─ oracle.yaml   → RULE-SET,my-oracle,Oracle     Oracle 甲骨文（classical）
-//    └─ Meta.yaml     → RULE-SET,my-meta,Meta         Meta 系（FB/IG/WA/Threads，classical）
+//    ├─ Meta.yaml     → RULE-SET,my-meta,Meta         Meta 系（FB/IG/WA/Threads，classical）
+//    └─ proxy.yaml    → RULE-SET,my-proxy,MESL        通用代理：默认走 MESL 组（classical）
 //
 //  外部
 //    └─ Matrix-io Ad  → RULE-SET,matrix-ad,REJECT  Advertising（domain，22.4 万条）
@@ -389,6 +390,15 @@ function main(config) {
       type: "http", behavior: "classical", format: "yaml",
       url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/Meta.yaml",
       path: "./ruleset/my-meta.yaml", interval: 86400
+    },
+
+    // 通用代理：classical 格式（目前 0 条，按需往 Clash/proxy.yaml 加）
+    //   目标策略是订阅自带的 MESL 组（select，173 个节点）——
+    //   不是脚本新建的组，所以 GROUPS 里不要定义同名组，否则会把订阅的 MESL 覆盖掉。
+    "my-proxy": {
+      type: "http", behavior: "classical", format: "yaml",
+      url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/proxy.yaml",
+      path: "./ruleset/my-proxy.yaml", interval: 86400
     }
   };
 
@@ -407,7 +417,8 @@ function main(config) {
     "RULE-SET,my-us,🇺🇸 美国专线",  // ⑨ 美国：AT&T / DIRECTV / Yahoo / Reddit
     "RULE-SET,my-sea,🌏 东南亚专线", // ⑩ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
     "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑪ 新加坡：Qwen 国际站
-    "RULE-SET,my-oracle,Oracle"    // ⑫ Oracle 甲骨文
+    "RULE-SET,my-oracle,Oracle",   // ⑫ Oracle 甲骨文
+    "RULE-SET,my-proxy,MESL"       // ⑬ 通用代理：默认走 MESL 组（订阅自带）
   ];
 
   var existing = Array.isArray(config.rules) ? config.rules : [];
