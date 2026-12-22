@@ -15,6 +15,12 @@
 # ══════════════════════════════════════════════════════════════
 payload:
 
+  # ── TMDB 图片 CDN（image.tmdb.org）—— 1 条
+  #    image.tmdb.org → CNAME tmdb-image-prod.b-cdn.net（Bunny CDN），A 3.174.113.x（AWS CloudFront）
+  #    tmdb.org NS ns-*.awsdns（Amazon Route 53）→ 第三方 CDN 托管，域名属 TMDB 自有
+  #    用途：TMDB 海报图（hdhaven.com 等影视站引用）；直连/兜底都慢，归 MESL 通用代理
+  - 'DOMAIN-SUFFIX,tmdb.org'
+
   # ── 栖影 HDHaven（影视资料分享社区，Cloudflare 托管）—— 1 条
   #    https://hdhaven.com/ 走代理可用；直连被 Cloudflare WAF 403 拦截（实测 2026-12-21）
   #    站点：Next.js 15（App Router），全站 Cloudflare（A 104.21.16.1/104.21.32.1，NS athena/merlin.ns.cloudflare.com）
