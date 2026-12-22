@@ -35,7 +35,7 @@ ROOT = Path(__file__).resolve().parent.parent
 
 # Order in which RULE-SET lines must appear — must match
 # Clash/flclash-override-mesl.js `prepend`.
-ORDER = ["direct", "adblock", "meta", "jp", "tw", "hk", "eu", "us", "sea", "sg", "oracle"]
+ORDER = ["direct", "adblock", "meta", "jp", "tw", "hk", "eu", "us", "sea", "sg", "oracle", "proxy"]
 
 RAW_BASE = "https://raw.githubusercontent.com/ephore/Broker-Rule/main/"
 TIMEOUT = 40
@@ -144,7 +144,7 @@ def check_set(name, remote):
         ldupes = sorted({e for e in lines if lines.count(e) > 1})
         if ldupes:
             problems.append(f"list 重复条目: {ldupes[:6]}")
-        if not pure_crlf(lraw):
+        if lraw and not pure_crlf(lraw):
             problems.append(f"{lpath.name} 不是纯 CRLF")
         if lines != entries:
             idx = next((i for i, (a, b) in enumerate(zip(lines, entries)) if a != b),
