@@ -21,7 +21,7 @@
 
 ## 使用方法
 
-把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停；此处顺序与 `Clash/flclash-override-mesl.js` 的 `prepend` 一致（Loon 无 bm7-ad）：direct → adblock → meta → jp → tw → hk → eu → us → sea → sg → oracle → proxy）：
+把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停；此处顺序与 `Clash/flclash-override-mesl.js` 的 `prepend` 一致（Loon 无 bm7-ad）：direct → adblock → proxy → meta → jp → tw → hk → eu → us → sea → sg → oracle）：
 
 ```
 [Rule]
@@ -32,7 +32,10 @@ RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/adblock.
 # ③ blackmatrix7 去广告（如需与 FlClash 完全对齐，再补这一行）
 # RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/bm7-ad.list,REJECT
 
-# ④ Meta 系（FB / IG / WhatsApp / Threads / Meta AI）
+# ④ 通用代理（走 MESL 组）—— 必须排在 jp 之前，Cloudflare IP-CIDR 在 jp.list 里
+RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/proxy.list,MESL
+
+# ⑤ Meta 系（FB / IG / WhatsApp / Threads / Meta AI）
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/meta.list,Meta
 
 # ⑤–⑫ 分区专线（策略名需与 Loon 配置一致）
@@ -44,8 +47,6 @@ RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/us.list,
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/sea.list,🌏 东南亚专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/sg.list,🇸🇬 新加坡专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/oracle.list,Oracle
-# ⑬ 通用代理（走 MESL 组）
-RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/proxy.list,MESL
 
 # 兜底（FINAL 只能写在配置里）
 FINAL,PROXY
