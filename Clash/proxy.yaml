@@ -1,0 +1,24 @@
+# ══════════════════════════════════════════════════════════════
+#  通用代理规则集 · MESL 默认出口（proxy）
+#
+#  用途：收录「不走地区专线、也不是直连白名单」的普通域名，
+#        命中后交给 MESL 订阅自带的 MESL 策略组（默认选节点由你在 FlClash 里选）。
+#
+#  格式：classical（每行带类型前缀）
+#    DOMAIN-SUFFIX,example.com
+#    DOMAIN,sub.example.com
+#
+#  ⚠️ 脚本里 my-proxy 的 behavior 必须写 "classical"
+#
+#  更新后清缓存：
+#    https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/proxy.yaml
+# ══════════════════════════════════════════════════════════════
+payload: []
+
+  # ── 待添加（目前为空）
+  #   用法：往下面按段落追加，一条一行、缩进 2 空格、用单引号包起来
+  #     # ── 站点名（n 条）
+  #     - 'DOMAIN-SUFFIX,example.com'
+  #   加完执行 python scripts/sync_loon.py 重新生成 Loon/proxy.list
+  #   （Loon 端对应的策略名是 MESL，见 Loon/README.md）
+
