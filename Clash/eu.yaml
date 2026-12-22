@@ -187,3 +187,34 @@ payload:
   - 'DOMAIN-SUFFIX,lebara.fr'
   - 'DOMAIN-SUFFIX,lebara.dk'
   - 'DOMAIN-SUFFIX,lebara.es'
+
+  # ── O₂ / Telefónica Deutschland（www.o2online.de）—— 7 条
+  #    来源：2026-12-21 抓 www.o2online.de 首页 + /mein-o2/ /e-shop/ /shops/ /hilfe/ 及 17 个静态脚本
+  #    域名归属（NS 自查）：
+  #      o2online.de     → ns1/ns2/ns3.o2online.de
+  #      o2.de           → 同 ns1/ns2/ns3.o2online.de（同域，301 到 o2online.de）
+  #      o2business.de   → 同 ns1/ns2/ns3.o2online.de（商业客户站，页脚互链）
+  #      o9.de           → 同 ns1/ns2/ns3.o2online.de（静态资源域 static.o9.de / static2.o9.de）
+  #      telefonica.de  → ns1/ns2/ns3.telefonica.de（集团站；library.telefonica.de 组件库、reporting / webstatistics）
+  #      o2online.de 的子域（均由后缀覆盖）：
+  #        www / login（登录）、hilfe（社区）、info、entertainment（→ mondia.com CDN）、tag（统计）、
+  #        cci / ort-cci / prev（e-shop 用）、api / auth（→ baikalplatform.com）、pay、dsl、glasfaser、m / mobile、
+  #        rechnung、mail / webmail、news / newsletter、partner、video、sip、mein、aufladen
+  #      o2business.de 子域：www / api / shop / static / specials / easyaccess（→ Salesforce siteforce）
+  #      o2.de → www.o2.de（与 www.o2online.de 同一主机 static.spectrum.telefonica.de，141.101.90.38/39）
+  #      www.o2online.de、login、tag、library.telefonica.de → static.spectrum.telefonica.de（141.101.90.38/39）
+  #      o2online.de 根 → 141.101.90.38/39；info.o2online.de → 194.245.170.25
+  #    ⚠️ 不收（第三方 / 非自有）：
+  #      · Usercentrics（app.eu.usercentrics.eu / config.eu.usercentrics.eu，同意管理 CMP）
+  #      · trbo（static-v2.trbo.com / api-v4.trbo.com，个性化推荐）
+  #      · schema.org / facebook.com / youtube.com / instagram.com / tiktok.com / threads.net（站外链接）
+  #      · telefonica.com → NXDOMAIN（无 A；www.telefonica.com 亦 NXDOMAIN）
+  #      · o2business.com / o2-priority.de / o2priority.de / o2email.de / o2mobile.de / o2internet.de / o2tv.de
+  #        → NS 分别是 cloudflare / domainoffensive / rzone / ui-dns / kramer-dns / cscdns，非 Telefónica 持有（或为停靠页），不收
+  #      · hilfe.o2online.de 是 Insided 社区（→ otwo-de-community.insided.com / CloudFront），域名属 o2online.de 仍收
+  #    （o2online.de 子域实测 62 个 NXDOMAIN：e-shop / eshop / kundencenter / kundenkonto / support / faq 等均无解析）
+  - 'DOMAIN-SUFFIX,o2online.de'
+  - 'DOMAIN-SUFFIX,o2.de'
+  - 'DOMAIN-SUFFIX,o2business.de'
+  - 'DOMAIN-SUFFIX,o9.de'
+  - 'DOMAIN-SUFFIX,telefonica.de'
