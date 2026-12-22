@@ -409,16 +409,18 @@ function main(config) {
     "RULE-SET,my-direct,DIRECT",   // ① 学术白名单
     "RULE-SET,my-adblock,REJECT",  // ② 自定义广告
     "RULE-SET,matrix-ad,REJECT",   // ③ Matrix-io Advertising（22.4 万条）
-    "RULE-SET,my-meta,Meta",       // ④ Meta：FB / IG / WhatsApp / Threads / Meta AI
-    "RULE-SET,my-jp,🇯🇵 日本专线",  // ⑤ 日本：券商 / 开发工具
-    "RULE-SET,my-tw,🇨🇳 台湾专线",  // ⑥ 台湾：交易所 / 钱包 / CDN
-    "RULE-SET,my-hk,🇭🇰 香港专线",  // ⑦ 香港：Stripe / iFAST / Wise
-    "RULE-SET,my-eu,🇪🇺 欧洲专线",  // ⑧ 欧洲：N26 / Kraken / Coinbase / Vodafone / Lebara
-    "RULE-SET,my-us,🇺🇸 美国专线",  // ⑨ 美国：AT&T / DIRECTV / Yahoo / Reddit
-    "RULE-SET,my-sea,🌏 东南亚专线", // ⑩ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
-    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑪ 新加坡：Qwen 国际站
-    "RULE-SET,my-oracle,Oracle",   // ⑫ Oracle 甲骨文
-    "RULE-SET,my-proxy,MESL"       // ⑬ 通用代理：默认走 MESL 组（订阅自带）
+    "RULE-SET,my-proxy,MESL",      // ④ 通用代理：默认走 MESL 组（订阅自带）
+                                   //   ⚠️ 必须排在 my-jp 之前 —— 否则 Cloudflare 的 IP-CIDR 会先吃掉
+                                   //   proxy.yaml 里的 Cloudflare 托管站（如 hdhaven.com → 104.21.16.1 ∈ 104.16.0.0/13）
+    "RULE-SET,my-meta,Meta",       // ⑤ Meta：FB / IG / WhatsApp / Threads / Meta AI
+    "RULE-SET,my-jp,🇯🇵 日本专线",  // ⑥ 日本：券商 / 开发工具
+    "RULE-SET,my-tw,🇨🇳 台湾专线",  // ⑦ 台湾：交易所 / 钱包 / CDN
+    "RULE-SET,my-hk,🇭🇰 香港专线",  // ⑧ 香港：Stripe / iFAST / Wise
+    "RULE-SET,my-eu,🇪🇺 欧洲专线",  // ⑨ 欧洲：N26 / Kraken / Coinbase / Vodafone / Lebara
+    "RULE-SET,my-us,🇺🇸 美国专线",  // ⑩ 美国：AT&T / DIRECTV / Yahoo / Reddit
+    "RULE-SET,my-sea,🌏 东南亚专线", // ⑪ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
+    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑫ 新加坡：Qwen 国际站
+    "RULE-SET,my-oracle,Oracle"    // ⑬ Oracle 甲骨文
   ];
 
   var existing = Array.isArray(config.rules) ? config.rules : [];
