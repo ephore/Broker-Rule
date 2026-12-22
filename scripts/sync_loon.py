@@ -30,9 +30,10 @@ POLICY = {
     "sg": "🇸🇬 新加坡专线",
     "oracle": "Oracle",
     "meta": "Meta",
+    "proxy": "MESL",
 }
 # Order in which the RULE-SET lines must appear in Loon's [Rule] section.
-ORDER = ["adblock", "direct", "meta", "jp", "tw", "hk", "eu", "us", "sea", "sg", "oracle"]
+ORDER = ["adblock", "direct", "meta", "jp", "tw", "hk", "eu", "us", "sea", "sg", "oracle", "proxy"]
 EXPLICIT = ("DOMAIN,", "DOMAIN-SUFFIX,", "DOMAIN-KEYWORD,", "DOMAIN-REGEX,",
             "IP-CIDR,", "IP-CIDR6,", "SRC-IP-CIDR,", "GEOIP,", "IP-ASN,", "USER-AGENT,")
 
