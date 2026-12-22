@@ -8,14 +8,14 @@
 | `direct.list` | 61 | `DIRECT` | Clash/direct.yaml |
 | `meta.list` | 142 | `Meta` | Clash/Meta.yaml（Meta 系：Facebook / Instagram / WhatsApp / Threads / Meta AI，已剔除 432 条仿冒与停放域名） |
 | `jp.list` | 126 | `🇯🇵 日本专线` | Clash/jp.yaml（含 Cloudflare 15 个 IPv4 + 7 个 IPv6 段） |
-| `hk.list` | 184 | `🇭🇰 香港专线` | Clash/hk.yaml |
+| `hk.list` | 183 | `🇭🇰 香港专线` | Clash/hk.yaml |
 | `tw.list` | 202 | `🇨🇳 台湾专线` | Clash/tw.yaml |
 | `us.list` | 334 | `🇺🇸 美国专线` | Clash/us.yaml |
 | `eu.list` | 93 | `🇪🇺 欧洲专线` | Clash/eu.yaml（原 de.yaml：N26 / Kraken / Coinbase / Vodafone / Lebara / LemFi / UR / 风控 等；现已扩为欧洲专区） |
 | `sea.list` | 80 | `🌏 东南亚专线` | Clash/sea.yaml（Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz / Maya） |
 | `sg.list` | 8 | `🇸🇬 新加坡专线` | Clash/sg.yaml（Qwen 国际站：qwen.ai / qwen.com / qwenchat.com / qwenlm.ai + RockFlow：rockflow.ai / rockflow.tech / rockflow.net / bobby.ai） |
 | `oracle.list` | 24 | `Oracle` | Clash/oracle.yaml（Oracle 甲骨文：主站 / 文档 / 云控制台 / 产品域 / 收购关联网站 / Eloqua·Oracle Infinity） |
-| `proxy.list` | 0 | `MESL` | Clash/proxy.yaml（通用代理：目前空，按需往里加；策略是订阅自带的 MESL 组） |
+| `proxy.list` | 1 | `MESL` | Clash/proxy.yaml（通用代理：目前空，按需往里加；策略是订阅自带的 MESL 组） |
 
 韩国专线没有独立规则集：原 `Clash/kr.yaml` 一直是空文件（0 条），已于 2026-12 删除；Polymarket 等 Korea 相关域名统一放在 `sea.yaml`。
 
