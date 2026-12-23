@@ -76,3 +76,30 @@ payload:
   - 'DOMAIN-SUFFIX,transfergo.co.uk'
   - 'DOMAIN-SUFFIX,trgo.co'
   - 'DOMAIN-SUFFIX,transfergo.zendesk.com'
+
+  # ── TransferGo 国别 ccTLD（9 条，TransferGo 4.217.1 IPA 2026-12 解包）
+  #    IPA 内 www.transfergo.{de,pl,fr,es,lt,lv,ro,ua,ru} 各 1 处（app 内多国域名切换表）
+  #    归属自查（NS 全 AWS Route53，A 全 192.0.66.25 = 与主站同一 Cloudflare 前端）：
+  #      transfergo.de   ns-701.awsdns-23.net / ns-1622.awsdns-10.co.uk / ns-1401.awsdns-47.org
+  #      transfergo.pl   ns-1365.awsdns-42.org / ns-977.awsdns-58.net / ns-390.awsdns-48.com
+  #      transfergo.fr   ns-736.awsdns-28.net / ns-323.awsdns-40.com / ns-1722.awsdns-23.co.uk
+  #      transfergo.es   ns-395.awsdns-49.com / ns-1759.awsdns-27.co.uk / ns-1257.awsdns-29.org
+  #      transfergo.lt   ns-571.awsdns-07.net / ns-27.awsdns-03.com / ns-1769.awsdns-29.co.uk
+  #      transfergo.lv   ns-802.awsdns-36.net / ns-221.awsdns-27.com / ns-2031.awsdns-61.co.uk
+  #      transfergo.ro   ns-1873.awsdns-42.co.uk / ns-1078.awsdns-06.org / ns-855.awsdns-42.net
+  #      transfergo.ua   ns-1225.awsdns-25.org / ns-954.awsdns-55.net / ns-507.awsdns-63.com
+  #      transfergo.ru   ns-373.awsdns-46.com / ns-1643.awsdns-13.co.uk / ns-1509.awsdns-60.org
+  #    ⚠️ 未收：transfergo.com.tr —— NS 为 Azure DNS（ns2-34/ns1-34.azure-dns.net/.com），
+  #      A 185.183.171.201（独立 IP，土耳其本地运营，与 AWS 机群不同）
+  #    未收（非 TG 自有）：web.globusbank.ua（合作银行 Globus Bank）、www.neopay.online（Neopay）、
+  #      app.tgalpha.com（WP VIP 后台）、transfergo-api.firebaseio.com / transfergo-staging.firebaseio.com、
+  #      transfergo.onelink.me（AppsFlyer）、z3n-malek.zendesk.com、veriff.*、api.smooch.io、Amplitude 等
+  - 'DOMAIN-SUFFIX,transfergo.de'
+  - 'DOMAIN-SUFFIX,transfergo.pl'
+  - 'DOMAIN-SUFFIX,transfergo.fr'
+  - 'DOMAIN-SUFFIX,transfergo.es'
+  - 'DOMAIN-SUFFIX,transfergo.lt'
+  - 'DOMAIN-SUFFIX,transfergo.lv'
+  - 'DOMAIN-SUFFIX,transfergo.ro'
+  - 'DOMAIN-SUFFIX,transfergo.ua'
+  - 'DOMAIN-SUFFIX,transfergo.ru'
