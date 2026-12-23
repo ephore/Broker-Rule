@@ -68,9 +68,6 @@ DOMAIN-SUFFIX,braze-images.com
 DOMAIN-SUFFIX,prodregistryv2.org
 DOMAIN-KEYWORD,s2xiwm
 DOMAIN-SUFFIX,ur.app
-DOMAIN-SUFFIX,lemfi.cloud
-DOMAIN-SUFFIX,lemfi.com
-DOMAIN-SUFFIX,lemonade.finance
 DOMAIN-SUFFIX,braze.eu
 DOMAIN-SUFFIX,epdg.epc.mnc002.mcc262.pub.3gppnetwork.org
 IP-CIDR,139.7.117.168/32,no-resolve
@@ -79,13 +76,6 @@ IP-CIDR,139.7.117.170/32,no-resolve
 DOMAIN-SUFFIX,vodafone.de
 DOMAIN-SUFFIX,vodafone.com
 DOMAIN-SUFFIX,net-perform.com
-DOMAIN-SUFFIX,lebara.com
-DOMAIN-SUFFIX,lebara.de
-DOMAIN-SUFFIX,lebara.co.uk
-DOMAIN-SUFFIX,lebara.nl
-DOMAIN-SUFFIX,lebara.fr
-DOMAIN-SUFFIX,lebara.dk
-DOMAIN-SUFFIX,lebara.es
 DOMAIN-SUFFIX,o2online.de
 DOMAIN-SUFFIX,o2.de
 DOMAIN-SUFFIX,o2business.de
