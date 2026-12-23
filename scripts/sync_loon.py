@@ -25,7 +25,7 @@ POLICY = {
     "hk": "🇭🇰 香港专线",
     "tw": "🇨🇳 台湾专线",
     "us": "🇺🇸 美国专线",
-    "eu": "🇪🇺 欧洲专线",
+    "de": "🇩🇪 德国专线",
     "sea": "🌏 东南亚专线",
     "sg": "🇸🇬 新加坡专线",
     "uk": "🇬🇧 英国专线",
@@ -34,7 +34,7 @@ POLICY = {
     "proxy": "MESL",
 }
 # Order in which the RULE-SET lines must appear in Loon's [Rule] section.
-ORDER = ["adblock", "direct", "proxy", "meta", "jp", "tw", "hk", "eu", "us", "sea", "sg", "uk", "oracle"]
+ORDER = ["adblock", "direct", "proxy", "meta", "jp", "tw", "hk", "de", "us", "sea", "sg", "uk", "oracle"]
 EXPLICIT = ("DOMAIN,", "DOMAIN-SUFFIX,", "DOMAIN-KEYWORD,", "DOMAIN-REGEX,",
             "IP-CIDR,", "IP-CIDR6,", "SRC-IP-CIDR,", "GEOIP,", "IP-ASN,", "USER-AGENT,")
 
