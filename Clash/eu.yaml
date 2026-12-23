@@ -106,19 +106,6 @@ payload:
   #    support.ur.app → mantle-81315.zendesk.com（Zendesk），partner → Vercel
   #    已剔除 Marqeta 卡组件 / Zendesk / ReadID / 极验 geetest 与 firebase 桶
   - 'DOMAIN-SUFFIX,ur.app'
-  # ── LemFi / RightCard Payment Services Ltd（英国伦敦，FCA EMI 牌照 900424）（3 条）
-  #    com.limefinance.Lemonade.ios 26.48.0 (602) 原生 Swift IPA（184 MB），36 个 Mach-O 全 FairPlay 加密
-  #    域名取自 Info.plist 配置项（非静态字符串）：APP/BFF/CARD/CREDIT/ESIM/OPEN_BANKING/CHATBOT/ASSISTANT
-  #      全部 https://api.lemfi.cloud/*；SOCKET_BASE_URL wss://api.lemfi.cloud/socket
-  #    lemfi.cloud SOA ns-1351.awsdns-40.org；asset.lemfi.com → d1c5a9xrl5sbk8.cloudfront.net
-  #    credit.lemfi.com → prod-dub-lb-….eu-west-1.elb.amazonaws.com（AWS 爱尔兰）
-  #    lemonade.finance 为旧品牌主域，Info.plist 仍有 11 处 LEGACY_* 端点 + AUTH_BASE_URL（auth. 仍是主认证）
-  #      该域 SOA 为 GoDaddy ns39.domaincontrol.com（与 lemfi 三域的 Route53 不同），但确属 LemFi 自有
-  #    已剔除 Onfido/Entrust/Idensic/Incognia/Prove/Kinegram/Braze/AppsFlyer/Branch/NewRelic/Sentry/Zendesk
-  #      / Firebase lemonade-finance 及 Onfido 模型 CDN d19xpeczeo7tzg.cloudfront.net；lemfi.me 无解析未收
-  - 'DOMAIN-SUFFIX,lemfi.cloud'
-  - 'DOMAIN-SUFFIX,lemfi.com'
-  - 'DOMAIN-SUFFIX,lemonade.finance'
   # ── Braze 欧洲集群（Cloudflare + eu-central-1 k8s）（1 条）
   #    LemFi 26.48.0 运行日志实测：sdk.fra-02.braze.eu（→ *.cdn.cloudflare.net）
   #      dust.fra-02.braze.eu（→ dust.k8s.cluster-002.p-euc-1.braze.eu，54.93.124.228 法兰克福）
@@ -167,27 +154,6 @@ payload:
   #      *.mock.pstmn.io、*.apple.com、*.mzstatic.com、*.google.com、bit.ly、cdn.pixabay.com、
   #      de.vodafone.callyaflex（无 A）、github.com / react*.dev / docs.* 等 JS 文档链接
   - 'DOMAIN-SUFFIX,net-perform.com'
-  # ── Lebara（MyLebara 26.12.0 IPA，iOS，2026-12 解包）（+1 条）──
-  #    App 内（main.jsbundle / storybookMobile.entitlements / GoogleService-Info.plist）出现的主机：
-  #      www.lebara.de（applinks）、www.lebara.nl / www.lebara.fr / www.lebara.dk（applinks 多国站）
-  #      www.lebara.co.uk、rewards.lebara.co.uk、phones.lebara.co.uk、sit-rewards.lebara.co.uk（测试站）
-  #      mobile.lebara.com（app 资源域）、de-videoident-customer-onboarding.lebara.com（实名视频认证）
-  #    以上全部由 DOMAIN-SUFFIX,lebara.com / lebara.co.uk / lebara.de 覆盖；另实测 lebara.nl / .fr / .dk
-  #      / .es 根域同为 52.19.143.208 / 52.30.87.90（Lebara 自有），故多收 nl/fr/dk/es 四条
-  #    （Lebara 是 Vodafone 集团旗下 MVNO，德国站 www.lebara.de → 104.18.124.25 Cloudflare）
-  #    ⚠️ 未收：lebara.at / lebara.se / lebara.pl / lebara.pt / lebara.no / lebara.com.au / lebara.sg
-  #      / lebara.co.nz 是独立的授权站（不同 IP/运营方），不属德站业务，不进 de.yaml
-  #    第三方（不收）：Adyen（adyen.com / 3DS2）、TrustedShops api.trustedshops.com、
-  #      Google Maps / Firebase（lebara-digital.appspot.com 是 Firebase 项目域）、
-  #      WhatsApp / Facebook 分享、Cloudflare Turnstile、cdnjs、apple/mzstatic、github/npm 等 JS 文档链接
-  - 'DOMAIN-SUFFIX,lebara.com'
-  - 'DOMAIN-SUFFIX,lebara.de'
-  - 'DOMAIN-SUFFIX,lebara.co.uk'
-  - 'DOMAIN-SUFFIX,lebara.nl'
-  - 'DOMAIN-SUFFIX,lebara.fr'
-  - 'DOMAIN-SUFFIX,lebara.dk'
-  - 'DOMAIN-SUFFIX,lebara.es'
-
   # ── O₂ / Telefónica Deutschland（www.o2online.de）—— 7 条
   #    来源：2026-12-21 抓 www.o2online.de 首页 + /mein-o2/ /e-shop/ /shops/ /hilfe/ 及 17 个静态脚本
   #    域名归属（NS 自查）：
