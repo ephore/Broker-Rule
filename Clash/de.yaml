@@ -1,0 +1,186 @@
+# ══════════════════════════════════════════════════════════════
+#  指定节点分流规则集 · 德国专线（DE，2026-12 由 eu.yaml 改回）
+#
+#  格式：classical（含 DOMAIN-KEYWORD，不能用 domain 格式）
+#    DOMAIN-KEYWORD,s2xiwm
+#    DOMAIN-SUFFIX,n26.com
+#    DOMAIN,riskified.com
+#
+#  ⚠️ 脚本里 behavior 必须写 "classical"
+#
+#  更新后清缓存：
+#    https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/de.yaml
+# ══════════════════════════════════════════════════════════════
+payload:
+
+  # ── N26 / Number26（21 条）
+  - 'DOMAIN-SUFFIX,n26.com'
+  - 'DOMAIN-SUFFIX,n26.it'
+  - 'DOMAIN-SUFFIX,n26.es'
+  - 'DOMAIN-SUFFIX,n26.fr'
+  - 'DOMAIN-SUFFIX,n26.at'
+  - 'DOMAIN-SUFFIX,n26.nl'
+  - 'DOMAIN-SUFFIX,n26.gr'
+  - 'DOMAIN-SUFFIX,n26.se'
+  - 'DOMAIN-SUFFIX,n26.ch'
+  - 'DOMAIN-SUFFIX,n26.eu'
+  - 'DOMAIN-SUFFIX,number26.de'
+  - 'DOMAIN-SUFFIX,number26.eu'
+  - 'DOMAIN-SUFFIX,tech26.de'
+  - 'DOMAIN-SUFFIX,dev-tech26.de'
+  - 'DOMAIN-SUFFIX,staging-tech26.de'
+  - 'DOMAIN-SUFFIX,dev-n26.com'
+  - 'DOMAIN-SUFFIX,staging-n26.com'
+  - 'DOMAIN-SUFFIX,kontenwechsel.de'
+  - 'DOMAIN-SUFFIX,kontenwechsel.at'
+  - 'DOMAIN-SUFFIX,cambiodecuenta.es'
+  - 'DOMAIN-SUFFIX,n26.go.link'
+
+  # ── Kraken（16 条）
+  - 'DOMAIN-SUFFIX,kraken.com'
+  - 'DOMAIN-SUFFIX,kraken.onl'
+  - 'DOMAIN-SUFFIX,krakenfx.com'
+  - 'DOMAIN-SUFFIX,krakenexchange.com'
+  - 'DOMAIN-SUFFIX,kraken-wallet.com'
+  - 'DOMAIN-SUFFIX,krakenbank.com'
+  - 'DOMAIN-SUFFIX,krakencustody.com'
+  - 'DOMAIN-SUFFIX,kraken.nl'
+  - 'DOMAIN-SUFFIX,krakenbit.com'
+  - 'DOMAIN-SUFFIX,cryptowatch.com'
+  - 'DOMAIN-SUFFIX,krak.app'
+  - 'DOMAIN-SUFFIX,getkrak.com'
+  - 'DOMAIN,kraken.zendesk.com'
+  - 'DOMAIN-SUFFIX,kraken.trade'
+  - 'DOMAIN-SUFFIX,kraken.zone'
+  - 'DOMAIN-SUFFIX,kraken.ai'
+
+  # ── Coinbase（12 条）
+  - 'DOMAIN-SUFFIX,coinbase.com'
+  - 'DOMAIN-SUFFIX,base.org'
+  - 'DOMAIN-SUFFIX,base.app'
+  - 'DOMAIN-SUFFIX,cbhq.net'
+  - 'DOMAIN-SUFFIX,cb-w.com'
+  - 'DOMAIN-SUFFIX,coinbase-corp.com'
+  - 'DOMAIN-SUFFIX,coinbase.global'
+  - 'DOMAIN-SUFFIX,coinbase-staging.com'
+  - 'DOMAIN-SUFFIX,elephant-blue.org'
+  - 'DOMAIN,pay.coinbase.com'
+  - 'DOMAIN,coinbase.onelink.me'
+  - 'DOMAIN,coinbase-dapps.onelink.me'
+
+  # ── Neverless（2 条）
+  - 'DOMAIN-SUFFIX,neverless.com'
+  - 'DOMAIN-SUFFIX,neverless.wtf'
+
+  # ── ether.fi（4 条）
+  - 'DOMAIN-SUFFIX,ether.fi'
+  - 'DOMAIN,email.mg.ether.fi'
+  - 'DOMAIN,sd.prod.eu.ether.fi'
+  - 'DOMAIN,p.production.sd.eu.ether.fi'
+
+  # ── 风控 / 反欺诈（8 条）
+  - 'DOMAIN-SUFFIX,riskified.com'
+  - 'DOMAIN,use1-turn.fpjs.io'
+  - 'DOMAIN,api.sprig.com'
+  - 'DOMAIN,content.ethoca.com'
+  - 'DOMAIN-SUFFIX,statsigapi.net'
+  - 'DOMAIN-SUFFIX,nsureapi.com'
+  - 'DOMAIN-SUFFIX,sardine.ai'
+  - 'DOMAIN-SUFFIX,bugsnag.com'
+
+  # ── 监控 / 推送 / 统计（5 条）
+  - 'DOMAIN-SUFFIX,usercentrics.eu'
+  - 'DOMAIN,sdk.iad-05.braze.com'
+  - 'DOMAIN,cdn-settings.segment.com'
+  - 'DOMAIN-SUFFIX,braze-images.com'
+  - 'DOMAIN-SUFFIX,prodregistryv2.org'
+
+  # ── 其他（1 条）
+  - 'DOMAIN-KEYWORD,s2xiwm'
+
+  # ── UR / SR Saphirstein AG（瑞士苏黎世，FINMA Fintech 牌照，CHE-256.014.995）（1 条）
+  #    xyz.mantle.ur 3.9.2 (99901) Flutter IPA（77 MB），68 个 Mach-O 全 FairPlay 加密
+  #    flutter_assets 未混淆，明文仅 ur.app 一族；bridge_test.html 含 get.ur.app/my/usde-earn
+  #    ur.app A 216.150.1.1（Vercel）SOA awsdns-hostmaster.amazon.com；
+  #    get / api / www / docs.ur.app 均 CNAME 至 *.ur.app.edgesuite.net（Akamai）
+  #    support.ur.app → mantle-81315.zendesk.com（Zendesk），partner → Vercel
+  #    已剔除 Marqeta 卡组件 / Zendesk / ReadID / 极验 geetest 与 firebase 桶
+  - 'DOMAIN-SUFFIX,ur.app'
+  # ── Braze 欧洲集群（Cloudflare + eu-central-1 k8s）（1 条）
+  #    LemFi 26.48.0 运行日志实测：sdk.fra-02.braze.eu（→ *.cdn.cloudflare.net）
+  #      dust.fra-02.braze.eu（→ dust.k8s.cluster-002.p-euc-1.braze.eu，54.93.124.228 法兰克福）
+  #      sdk.fra-01.braze.eu 亦解析（172.64.152.249）；braze.eu 为 Braze 欧洲总域
+  #    用 SUFFIX 覆盖全部欧洲集群（fra-01/fra-02/…），不逐条列子域
+  - 'DOMAIN-SUFFIX,braze.eu'
+  # ── Vodafone DE VoWiFi / ePDG（4 条）
+  #    epdg.epc.mnc002.mcc262.pub.3gppnetwork.org CNAME → epdg.epc.drz1.vodafone-ip.de
+  #      （mcc262 = 德国，mnc002 = Vodafone；3gppnetwork.org 是 3GPP 公共命名域）
+  #    139.7.117.168/169/170 —— 该 ePDG 的 IP（用户提供的三条 /32，无 PTR）
+  - 'DOMAIN-SUFFIX,epdg.epc.mnc002.mcc262.pub.3gppnetwork.org'
+  - 'IP-CIDR,139.7.117.168/32,no-resolve'
+  - 'IP-CIDR,139.7.117.169/32,no-resolve'
+  - 'IP-CIDR,139.7.117.170/32,no-resolve'
+  # ── Vodafone DE 官网 www.vodafone.de 及同域品牌站（1 条根 + 4 条 .com）
+  #    抓取 www.vodafone.de（Akamai/Imperva 45.60.74.114）首页 + s_code.js + core.js + brix 等 8 个脚本，
+  #    提取到的同域主机全部被 DOMAIN-SUFFIX,vodafone.de 覆盖：
+  #      www / unternehmen / forum / shop / shops / refurbished / speedtest / zuhauseplus /
+  #      api / fc / wa / was / service / dsl / dyn / vfd2dyn / checkout / tags / bestell-center /
+  #      beta / at / media / web.tobi / eshop / v / s / cdn / static / img / assets / mobil / kunde /
+  #      kundenservice / smb / business / gigabit / tv / wlan / vowifi / epdg / beratung / store / prepaid /
+  #      sim / partner / developer / tech / meinvodafone / kundencenter / hilfe / rechnung / kabel /
+  #      internet / mobilfunk / login / www2 / sso / auth / selfcare / app（均解析 139.7.147.49 / 45.60.74.50）
+  #    vodafone.com 侧（International）：www.vodafone.com 52.17.142.199、connect.vodafone.com 45.60.79.192、
+  #      careers.vodafone.com 45.60.199.192、developer.vodafone.com 45.223.148.228（均 Imperva）
+  #      wf-de.vodafone.com / eshop.v.vodafone.com 无 A（3GPP 无解析）不收
+  #    第三方（不收）：dpm.demdex.net、tt.omtrdc.net / atvodafone-fpssl.tt.omtrdc.net（Adobe Analytics）、
+  #      tags.vodafone.de → greylabeldelivery.com（Tealium）、forum.vodafone.de → lithium.com（Khoro）、
+  #      refurbished → akoova.cloud、speedtest → impervadns.net、wa/was → omtrdc.net、tv.vodafone.de → cloudfront
+  - 'DOMAIN-SUFFIX,vodafone.de'
+  - 'DOMAIN-SUFFIX,vodafone.com'
+
+  # ── MeinVodafone 15.9.0 IPA（iOS，2026-12 解包）（+2 条：net-perform.com）──
+  #    IPA 内自有主机（均已被上面的 vodafone.de / vodafone.com 后缀覆盖，仅登记不重复加）：
+  #      www.vodafone.de / media.vodafone.de / mail.vodafone.de / forum.vodafone.de /
+  #      speedtest.vodafone.de / webchat.tobi.vodafone.de / a42.vodafone.de
+  #      app.tobi.vodafone.de（→ vfde.tobi.aws.de.vodafone.com 63.187.196.164）
+  #      app.happy.vodafone.de（→ impervadns 45.60.74.63）
+  #      trade-in.vodafone.com（→ prod.prod.dlstradein.link 18.64.8.78）
+  #      in.vodafone.com（无 A，未收）
+  #    net-perform.com：Vodafone 自家 NS（ns1/ns3/ns5.vodafone.com），NetPerformSDK 性能监控 SDK 的
+  #      ATS 例外域 / App 内埋点上报；当前 NXDOMAIN 无 A，按「无解析不收录」本不该收，
+  #      但它是 Vodafone 自有且与 vodafone.de 同属德国业务，登记一条后缀以便以后解析即分流
+  #    均不收（第三方/非域名）：adjust（consent.adjust.*、AdjustSigSdk）、
+  #      vodafone.eu.go.link / vodafone-internal.eu.go.link（Branch/Adjust 跳转 185.151.204.60）、
+  #      *.mock.pstmn.io、*.apple.com、*.mzstatic.com、*.google.com、bit.ly、cdn.pixabay.com、
+  #      de.vodafone.callyaflex（无 A）、github.com / react*.dev / docs.* 等 JS 文档链接
+  - 'DOMAIN-SUFFIX,net-perform.com'
+  # ── O₂ / Telefónica Deutschland（www.o2online.de）—— 7 条
+  #    来源：2026-12-21 抓 www.o2online.de 首页 + /mein-o2/ /e-shop/ /shops/ /hilfe/ 及 17 个静态脚本
+  #    域名归属（NS 自查）：
+  #      o2online.de     → ns1/ns2/ns3.o2online.de
+  #      o2.de           → 同 ns1/ns2/ns3.o2online.de（同域，301 到 o2online.de）
+  #      o2business.de   → 同 ns1/ns2/ns3.o2online.de（商业客户站，页脚互链）
+  #      o9.de           → 同 ns1/ns2/ns3.o2online.de（静态资源域 static.o9.de / static2.o9.de）
+  #      telefonica.de  → ns1/ns2/ns3.telefonica.de（集团站；library.telefonica.de 组件库、reporting / webstatistics）
+  #      o2online.de 的子域（均由后缀覆盖）：
+  #        www / login（登录）、hilfe（社区）、info、entertainment（→ mondia.com CDN）、tag（统计）、
+  #        cci / ort-cci / prev（e-shop 用）、api / auth（→ baikalplatform.com）、pay、dsl、glasfaser、m / mobile、
+  #        rechnung、mail / webmail、news / newsletter、partner、video、sip、mein、aufladen
+  #      o2business.de 子域：www / api / shop / static / specials / easyaccess（→ Salesforce siteforce）
+  #      o2.de → www.o2.de（与 www.o2online.de 同一主机 static.spectrum.telefonica.de，141.101.90.38/39）
+  #      www.o2online.de、login、tag、library.telefonica.de → static.spectrum.telefonica.de（141.101.90.38/39）
+  #      o2online.de 根 → 141.101.90.38/39；info.o2online.de → 194.245.170.25
+  #    ⚠️ 不收（第三方 / 非自有）：
+  #      · Usercentrics（app.eu.usercentrics.eu / config.eu.usercentrics.eu，同意管理 CMP）
+  #      · trbo（static-v2.trbo.com / api-v4.trbo.com，个性化推荐）
+  #      · schema.org / facebook.com / youtube.com / instagram.com / tiktok.com / threads.net（站外链接）
+  #      · telefonica.com → NXDOMAIN（无 A；www.telefonica.com 亦 NXDOMAIN）
+  #      · o2business.com / o2-priority.de / o2priority.de / o2email.de / o2mobile.de / o2internet.de / o2tv.de
+  #        → NS 分别是 cloudflare / domainoffensive / rzone / ui-dns / kramer-dns / cscdns，非 Telefónica 持有（或为停靠页），不收
+  #      · hilfe.o2online.de 是 Insided 社区（→ otwo-de-community.insided.com / CloudFront），域名属 o2online.de 仍收
+  #    （o2online.de 子域实测 62 个 NXDOMAIN：e-shop / eshop / kundencenter / kundenkonto / support / faq 等均无解析）
+  - 'DOMAIN-SUFFIX,o2online.de'
+  - 'DOMAIN-SUFFIX,o2.de'
+  - 'DOMAIN-SUFFIX,o2business.de'
+  - 'DOMAIN-SUFFIX,o9.de'
+  - 'DOMAIN-SUFFIX,telefonica.de'
