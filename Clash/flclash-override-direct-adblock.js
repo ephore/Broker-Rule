@@ -5,6 +5,7 @@
 //    ├─ direct.yaml   → RULE-SET,my-direct,DIRECT    学术白名单（classical）
 //    ├─ adblock.yaml  → RULE-SET,my-adblock,REJECT   自定义广告（classical）
 //    ├─ Matrix-io Ad  → RULE-SET,matrix-ad,REJECT    去广告（domain，22.4 万条）
+//    ├─ proxy.yaml    → RULE-SET,my-proxy,proxy      通用代理（classical）
 //    └─ Matrix-io     → RULE-SET,matrix-direct,DIRECT 国内直连白名单（domain，10.8 万条）
 //
 //  与完整版 flclash-override-mesl.js 的区别：
@@ -37,6 +38,29 @@
 
 function main(config) {
   if (!config || typeof config !== "object") return config;
+
+  // ── 0.4 通用代理组（不写死订阅节点）──────────────────────
+  //    目的：proxy.yaml 里的域名走「代理」，但目标组不绑定任何机场的具体组名/节点名。
+  //    做法：运行时挑出订阅里的通用组（url-test / fallback 类型，即自动测速/故障转移类），
+  //          放进一个名为 proxy 的 select 组；规则 RULE-SET,my-proxy,proxy 指向它。
+  //    换任何机场订阅都能用：没有 url-test/fallback 时，退化为「所有非内置组里的第一个」。
+  //    ⚠️ 组名用小写 proxy（不要用大写 PROXY：那是 mihomo 内置名，语义不同）。
+  (function () {
+    var builtin = { DIRECT: 1, REJECT: 1, "REJECT-DROP": 1, PASS: 1, COMPATIBLE: 1, PROXY: 1, GLOBAL: 1 };
+    var groups = Array.isArray(config["proxy-groups"]) ? config["proxy-groups"] : [];
+    var auto = groups.filter(function (g) {
+      return g && !builtin[g.name] && (g.type === "url-test" || g.type === "fallback");
+    }).map(function (g) { return g.name; });
+    // 自动组优先；没有自动组就取订阅里第一个非内置组；再退一步 DIRECT
+    var members = auto.length ? auto : groups.filter(function (g) {
+      return g && !builtin[g.name];
+    }).slice(0, 1).map(function (g) { return g.name; });
+    members = members.concat(["DIRECT"]);
+    var g = { name: "proxy", type: "select", proxies: members };
+    var i = groups.findIndex(function (x) { return x && x.name === "proxy"; });
+    if (i >= 0) groups[i] = g; else groups.unshift(g);
+    config["proxy-groups"] = groups;
+  })();
 
   // ── 0.5 开启域名嗅探 ───────────────────────────────────────
   //    作用：让「直连 IP」和「QUIC/HTTP3」的连接也能识别出域名，
@@ -98,6 +122,13 @@ function main(config) {
       type: "http", behavior: "domain", format: "yaml",
       url: "https://raw.githubusercontent.com/Centralmatrix3/Matrix-io/master/Ruleset/Clash/DIRECT.yaml",
       path: "./ruleset/matrix-direct.yaml", interval: 86400
+    },
+
+    // 通用代理：classical 格式（由上面的 proxy 组出口，不绑定任何机场节点）
+    "my-proxy": {
+      type: "http", behavior: "classical", format: "yaml",
+      url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/proxy.yaml",
+      path: "./ruleset/my-proxy.yaml", interval: 86400
     }
   };
 
@@ -108,7 +139,8 @@ function main(config) {
     "RULE-SET,my-direct,DIRECT",      // ① 学术白名单
     "RULE-SET,my-adblock,REJECT",     // ② 自定义广告
     "RULE-SET,matrix-ad,REJECT",      // ③ Matrix-io Advertising 去广告（22.4 万条）
-    "RULE-SET,matrix-direct,DIRECT"   // ④ Matrix-io 国内直连白名单（10.8 万条）
+    "RULE-SET,matrix-direct,DIRECT",  // ④ Matrix-io 国内直连白名单（10.8 万条）
+    "RULE-SET,my-proxy,proxy"         // ⑤ 通用代理（走上面动态建的 proxy 组）
   ];
 
   var existing = Array.isArray(config.rules) ? config.rules : [];
