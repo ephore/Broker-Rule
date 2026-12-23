@@ -190,6 +190,19 @@ function main(config) {
       ]
     },
     {
+      // 英国专线：MESL 订阅的英国节点（UK），家宽优先
+      //   用途：LemFi（英国 FCA EMI）、Lebara 英国站；2026-12 从 eu.yaml 迁出的 uk.yaml
+      name: "🇬🇧 英国专线",
+      type: "select",
+      proxies: [
+      "🇬🇧 英国 03 家宽",
+      "🇬🇧 英国 04 家宽",
+      "🇬🇧 英国 01",
+      "🇬🇧 英国 02",
+      "DIRECT"
+      ]
+    },
+    {
       // Oracle 甲骨文：仅保留 DIRECT + 香港/日本/美国 家宽（13 项）
       //   原因：原 172 节点硬编码名单会与机场改版后的节点名对不上，
       //   触发 "proxy group[N]: Oracle: '🇰🇷 韩国 01' not found" 之类加载失败。
@@ -364,6 +377,13 @@ function main(config) {
       path: "./ruleset/my-eu.yaml", interval: 86400
     },
 
+    // 英国：classical 格式（LemFi / Lebara 英国站，2026-12 从 eu.yaml 迁出）
+    "my-uk": {
+      type: "http", behavior: "classical", format: "yaml",
+      url: "https://raw.githubusercontent.com/ephore/Broker-Rule/main/Clash/uk.yaml",
+      path: "./ruleset/my-uk.yaml", interval: 86400
+    },
+
     // Oracle 甲骨文：classical 格式（官方站点/文档/云控制台/产品域）
     "my-oracle": {
       type: "http", behavior: "classical", format: "yaml",
@@ -420,7 +440,8 @@ function main(config) {
     "RULE-SET,my-us,🇺🇸 美国专线",  // ⑩ 美国：AT&T / DIRECTV / Yahoo / Reddit
     "RULE-SET,my-sea,🌏 东南亚专线", // ⑪ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
     "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑫ 新加坡：Qwen 国际站
-    "RULE-SET,my-oracle,Oracle"    // ⑬ Oracle 甲骨文
+    "RULE-SET,my-uk,🇬🇧 英国专线",   // ⑬ 英国：LemFi / Lebara 英国站
+    "RULE-SET,my-oracle,Oracle"    // ⑭ Oracle 甲骨文
   ];
 
   var existing = Array.isArray(config.rules) ? config.rules : [];
