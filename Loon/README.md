@@ -11,10 +11,10 @@
 | `hk.list` | 183 | `🇭🇰 香港专线` | Clash/hk.yaml |
 | `tw.list` | 202 | `🇨🇳 台湾专线` | Clash/tw.yaml |
 | `us.list` | 334 | `🇺🇸 美国专线` | Clash/us.yaml |
-| `eu.list` | 83 | `🇪🇺 欧洲专线` | Clash/eu.yaml（原 de.yaml：N26 / Kraken / Coinbase / Vodafone / UR / 风控 等；现已扩为欧洲专区） |
+| `de.list` | 83 | `🇩🇪 德国专线` | Clash/de.yaml（N26 / Kraken / Coinbase / Vodafone / UR / 风控 等；2026-12 由 eu 改回 de） |
 | `sea.list` | 80 | `🌏 东南亚专线` | Clash/sea.yaml（Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz / Maya） |
 | `sg.list` | 8 | `🇸🇬 新加坡专线` | Clash/sg.yaml（Qwen 国际站：qwen.ai / qwen.com / qwenchat.com / qwenlm.ai + RockFlow：rockflow.ai / rockflow.tech / rockflow.net / bobby.ai） |
-| `uk.list` | 10 | `🇬🇧 英国专线` | Clash/uk.yaml（英国：LemFi / RightCard + Lebara 英国站；2026-12 从 eu.yaml 迁出） |
+| `uk.list` | 10 | `🇬🇧 英国专线` | Clash/uk.yaml（英国：LemFi / RightCard + Lebara 英国站；2026-12 从 de.yaml 迁出） |
 | `oracle.list` | 24 | `Oracle` | Clash/oracle.yaml（Oracle 甲骨文：主站 / 文档 / 云控制台 / 产品域 / 收购关联网站 / Eloqua·Oracle Infinity） |
 | `proxy.list` | 3 | `MESL` | Clash/proxy.yaml（通用代理：没专门地区需求、也不该直连的域名，策略是订阅自带的 MESL 组） |
 
@@ -22,7 +22,7 @@
 
 ## 使用方法
 
-把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停；此处顺序与 `Clash/flclash-override-mesl.js` 的 `prepend` 一致（Loon 无 bm7-ad）：direct → adblock → proxy → meta → jp → tw → hk → eu → us → sea → sg → uk → oracle）：
+把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停；此处顺序与 `Clash/flclash-override-mesl.js` 的 `prepend` 一致（Loon 无 bm7-ad）：direct → adblock → proxy → meta → jp → tw → hk → de → us → sea → sg → uk → oracle）：
 
 ```
 [Rule]
@@ -43,7 +43,7 @@ RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/meta.lis
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/jp.list,🇯🇵 日本专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/tw.list,🇨🇳 台湾专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/hk.list,🇭🇰 香港专线
-RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/eu.list,🇪🇺 欧洲专线
+RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/de.list,🇩🇪 德国专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/us.list,🇺🇸 美国专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/sea.list,🌏 东南亚专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/sg.list,🇸🇬 新加坡专线
