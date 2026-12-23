@@ -32,6 +32,9 @@ payload:
   #      证书 SAN：hdhaven.com, *.hdhaven.com（无其他域）
   - 'DOMAIN-SUFFIX,hdhaven.com'
 
+  # ── entryway.top（下载域名 download-sh.entryway.top，整个后缀走代理）—— 1 条
+  - 'DOMAIN-SUFFIX,entryway.top'
+
   # ── 待添加（目前为空）
   #   用法：往下面按段落追加，一条一行、缩进 2 空格、用单引号包起来
   #     # ── 站点名（n 条）
