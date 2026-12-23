@@ -55,3 +55,24 @@ payload:
   - 'DOMAIN-SUFFIX,lebara.fr'
   - 'DOMAIN-SUFFIX,lebara.dk'
   - 'DOMAIN-SUFFIX,lebara.es'
+
+  # ── TransferGo / TransferGo Ltd（英国伦敦，FCA EMI 牌照）（4 条）
+  #    来源：2026-12-22 Shadowrocket 日志 45 次连接 + 2026-12-23 抓 www.transfergo.com /
+  #      www.transfergo.com/gb / my.transfergo.com / app.transfergo.com/en/login
+  #    日志主机：api.transfergo.com(15) / auth.transfergo.com(12) / transfergo.zendesk.com(10)
+  #      / static.transfergo.com(4) / app.transfergo.com(4) —— 当时全走 GLOBAL 英国 03 家宽，无规则命中
+  #    自有域（NS 自查 + 证书 CN）：
+  #      transfergo.com        NS ns-*.awsdns（Route53），A 192.0.66.25（Cloudflare），证书 CN=transfergo.com
+  #        子域（均由后缀覆盖）：www（WordPress 营销站，WP VIP → wpvip.tgalpha.com → transfergo.go-vip.net）
+  #        my / app（my 301 → app.transfergo.com/en/login）、api、auth、static、support、status（Statuspage 104.192.140.x）
+  #      transfergo.co.uk      NS ns-*.awsdns-*，A 192.0.66.25（英国站）
+  #      trgo.co               NS Route53，A 52.19.251.158 / 54.171.2.222 / 54.74.61.108，证书 CN=trgo.co（短链）
+  #      transfergo.zendesk.com  Zendesk SaaS 子域（216.198.53.11），域名单属 TransferGo，日志 10 次命中
+  #    第三方（不收）：delivery.consentmanager.net、griffin.com、uk.trustpilot.com、www.neopay.online、
+  #      googletagmanager、transfergo.onelink.me（AppsFlyer 公有域）、cdn.jsdelivr.net、stats.wp.com、
+  #      社交与 apple/google 链接
+  #    （TransferGo 是英国公司，英国站与主站都归 uk.yaml；2026-12 新增）
+  - 'DOMAIN-SUFFIX,transfergo.com'
+  - 'DOMAIN-SUFFIX,transfergo.co.uk'
+  - 'DOMAIN-SUFFIX,trgo.co'
+  - 'DOMAIN-SUFFIX,transfergo.zendesk.com'
