@@ -22,7 +22,7 @@
 
 ## 使用方法
 
-把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停；此处顺序与 `Clash/flclash-override-mesl.js` 的 `prepend` 一致（Loon 无 bm7-ad）：direct → adblock → proxy → meta → jp → tw → hk → de → us → sea → sg → uk → oracle）：
+把下面这段加到 Loon 配置的 `[Rule]` 段（**顺序不能乱**，自上而下匹配、命中即停；此处顺序与 `Clash/flclash-override-mesl.js` 的 `prepend` 一致（Loon 无 bm7-ad）：direct → adblock → proxy → meta → hk → jp → tw → de → us → sea → sg → uk → oracle）：
 
 ```
 [Rule]
@@ -40,9 +40,9 @@ RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/proxy.li
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/meta.list,Meta
 
 # ⑤–⑫ 分区专线（策略名需与 Loon 配置一致）
+RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/hk.list,🇭🇰 香港专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/jp.list,🇯🇵 日本专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/tw.list,🇨🇳 台湾专线
-RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/hk.list,🇭🇰 香港专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/de.list,🇩🇪 德国专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/us.list,🇺🇸 美国专线
 RULE-SET,https://raw.githubusercontent.com/ephore/Broker-Rule/main/Loon/sea.list,🌏 东南亚专线
