@@ -305,3 +305,17 @@ payload:
   - 'DOMAIN-SUFFIX,bitfrog.io'
   - 'DOMAIN,api.bitfrog.io'
   - 'DOMAIN,s0.myaqi.cn'
+
+  # ── BitFrog iOS App 4.3.0（bundle com.crypto.bitfrog，Flutter）后端主机（5 条）
+  #     证据见上方 BitFrog 段：intl arb 的 host_name_1/2 → s2.myaqi.cn / bitfrog.oss-cn-hongkong.aliyuncs.com
+  #     两个 /domain/androidconfig 配置接口 → wss/market/api.myaqi.cn + liuning.cc 子域
+  #     解析：s2/api/wss/market.myaqi.cn 见保留的 DoH 记录；liuning.cc NS cloudflare，
+  #       bitfrog/api/market/wx.liuning.cc 四子域 A 104.21.1.74 / 172.67.128.197
+  #     不收：pre.myaqi.cn / pre-api.myaqi.cn / test-api.myaqi.cn（预发/测试）；
+  #       log_host 106.14.71.213 裸 IP；myaqi.cn 整域（可能他客站点）；
+  #       bitfrog.oss-cn-hongkong.aliyuncs.com（阿里云 OSS 通用域，不收）
+  - 'DOMAIN,s2.myaqi.cn'
+  - 'DOMAIN,api.myaqi.cn'
+  - 'DOMAIN-SUFFIX,liuning.cc'
+  - 'DOMAIN,wss.myaqi.cn'
+  - 'DOMAIN,market.myaqi.cn'
