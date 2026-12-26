@@ -285,3 +285,23 @@ payload:
   - 'DOMAIN-SUFFIX,bybit.kz'
   - 'DOMAIN-SUFFIX,bybit.nl'
   - 'DOMAIN-SUFFIX,bybitgeorgia.ge'
+
+  # ── BitFrog（bitfrog.io/zh-cn；Hyperliquid 交易终端/返佣，多语 zh-cn/ja-jp/ko-kr/tr-tr/zh-tw）（3 条）
+  #    2026-12-28 抓 /zh-cn + _nuxt chunk + 子域 DoH 自查：
+  #      bitfrog.io       A 43.159.106.245（腾讯云 CN 段）；页面 i18n baseUrl
+  #      api.bitfrog.io   A 43.159.106.245（与主站同 IP）；window.__NUXT__.config public.apiBase = https://api.bitfrog.io
+  #                       （/ 返回 404 not found，为真实 API 基址）；appHttp 同域
+  #      docs.bitfrog.io  CNAME docs.bitfrog.io.pages.dnsoe9.com（文档站，标题「欢迎使用BitFrog！| BitFrog 文档中心」）
+  #      www/app/cdn/support/help/status/partner.bitfrog.io → NXDOMAIN，不收
+  #      s0.myaqi.cn      页面 public.cdn = https://s0.myaqi.cn/bitfrog/（_nuxt chunk + svg 图标）
+  #                       解析 CNAME s0-myaqi-cn.qiniudns.com（七牛），NS myaqi.cn 为 dnspod
+  #      api.myaqi.cn     解析 CNAME api.myaqi.cn.eo.dnse3.com → 43.141.130.88（火山引擎 EO）；页面未见引用，不收
+  #      cdn.myaqi.cn     解析 CNAME cdn.myaqi.cn.eo.dnse3.com；页面未见引用（只用了 s0.），不收
+  #      myaqi.cn 名下可能有其它客户站点 → 整域不收，仅收页面实际引用的 s0.myaqi.cn
+  #    第三方（不收）：t.me(bitfrog_ai_bot)、www.googletagmanager.com、hm.baidu.com、x.com、
+  #      api.hyperliquid.xyz / api-ui.hyperliquid.xyz / fapi.binance.com / www.okx.com（行情源）、
+  #      www.w3.org、clipboardjs.com
+  #    排除：bitfrog.ai / bitfrog.xyz（同款域名停放页 lander，不收）
+  - 'DOMAIN-SUFFIX,bitfrog.io'
+  - 'DOMAIN,api.bitfrog.io'
+  - 'DOMAIN,s0.myaqi.cn'
