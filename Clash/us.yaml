@@ -397,3 +397,24 @@ payload:
   #   oath.com 下还有 dcs-core-dmp（广告 DMP），整收会把同意墙和广告一起放进来。
   #   解析 consent-cmp-prod.dcs-core-dmp-prd.aws.oath.cloud → AWS，归属明确。
   - 'DOMAIN,consent.cmp.oath.com'
+
+  # ── Northwest Registered Agent, LLC（美国 Spokane WA；www.northwestregisteredagent.com/domains）（1 条）
+  #    2026-12-28 抓 /domains 与首页 + 子域 DoH 自查：
+  #      northwestregisteredagent.com  NS alberto/margaret.ns.cloudflare.com，A 104.18.14.190/.15.190
+  #        www 同一组 CF IP；网站是 WordPress（wp-content / wp-includes），页内请求
+  #        全为同源 + 少数第三方（见下）。子域实测：app/my/portal/api/cdn/help/support/blog/
+  #        login/pay/order 全部 NXDOMAIN，故不加子域条目
+  #      corporatetools.com  NS 同为 alberto/margaret.ns.cloudflare.com（同一 CF 账户 → 同一公司），
+  #        A 104.18.12.91/.13.91；www.corporatetools.com「Page not found | Corporate Tools」
+  #        （同公司旗下产品站，页内 chat/matomo/workflows 子域均此域）
+  #    未收：
+  #      · corporatetools.com 下的 api / matomo / v2-chat / comms-livechat / chat-agent /
+  #        v2-workflows-public / workflows-frontend-livechat 子域 —— 客服/埋点/内部工具，不属主站
+  #        业务；若以后要放，单列 DOMAIN-SUFFIX 这条会更精准（现在整条 corporatetools.com 未收）
+  #      · nwra.com（NS ns-pub-bld01.cora.nwra.com 自定义 DNS，A 4.20.242.130，curl 无响应，
+  #        疑似内部/老域，无页面证据）—— 未收
+  #      · northwestagentservices.com / northwestregisteredagents.com（NXDOMAIN）
+  #      · 第三方（不收）：youtube、facebook、instagram、linkedin、reddit、tiktok、x、
+  #        googletagmanager、google fonts、fontawesome、kit.fontawesome.com、yoast.com、
+  #        developers.cloudflare.com、w3.org、schema.org
+  - 'DOMAIN-SUFFIX,northwestregisteredagent.com'
