@@ -431,13 +431,13 @@ function main(config) {
                                    //   proxy.yaml 里的 Cloudflare 托管站（如 hdhaven.com → 104.21.16.1 ∈ 104.16.0.0/13）
     "RULE-SET,my-hk,🇭🇰 香港专线",  // ⑤ 香港：Stripe / iFAST / Wise（排 jp 前：jp 含 Cloudflare IP-CIDR，
                                    //   否则会先吃掉 hk 域名如 cashi.com → 172.64.0.0/13）
-    "RULE-SET,my-jp,🇯🇵 日本专线",  // ⑥ 日本：券商 / 开发工具
-    "RULE-SET,my-tw,🇨🇳 台湾专线",  // ⑦ 台湾：交易所 / 钱包 / CDN
-    "RULE-SET,my-de,🇩🇪 德国专线",   // ⑧ 德国：N26 / Kraken / Coinbase / Vodafone / UR
-    "RULE-SET,my-us,🇺🇸 美国专线",  // ⑨ 美国：AT&T / DIRECTV / Yahoo / Reddit
-    "RULE-SET,my-sea,🌏 东南亚专线", // ⑩ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
-    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑪ 新加坡：Qwen 国际站
-    "RULE-SET,my-uk,🇬🇧 英国专线",   // ⑫ 英国：LemFi / Lebara 英国站
+    "RULE-SET,my-tw,🇨🇳 台湾专线",  // ⑥ 台湾：交易所 / 钱包 / CDN
+    "RULE-SET,my-de,🇩🇪 德国专线",   // ⑦ 德国：N26 / Kraken / Coinbase / Vodafone / UR
+    "RULE-SET,my-us,🇺🇸 美国专线",  // ⑧ 美国：AT&T / DIRECTV / Yahoo / Reddit
+    "RULE-SET,my-sea,🌏 东南亚专线", // ⑨ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
+    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑩ 新加坡：Qwen 国际站
+    "RULE-SET,my-uk,🇬🇧 英国专线",   // ⑪ 英国：LemFi / Lebara / TransferGo 英国站
+    "RULE-SET,my-jp,🇯🇵 日本专线",  // ⑫ 日本：券商 / 开发工具（含 Cloudflare IP-CIDR，放后面）
     "RULE-SET,my-oracle,Oracle",   // ⑬ Oracle 甲骨文
     "RULE-SET,my-meta,Meta"        // ⑭ Meta：FB / IG / WhatsApp / Threads / Meta AI
   ];
