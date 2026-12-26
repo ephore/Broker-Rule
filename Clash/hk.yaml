@@ -493,3 +493,22 @@ payload:
   - 'DOMAIN-SUFFIX,moomoobull.com'
   - 'DOMAIN-SUFFIX,moomoocn.com'
 
+  # ── Cashi（com.cashi.app 1.17.0 IPA + 2026-12-24 Shadowrocket 日志）（1 条）
+  #    IPA（React Native/Expo，main.jsbundle）内出现：cashi.com / www.cashi.com / cdn.cashi.com /
+  #      app.cashi.com（applinks）/ help.cashi.com / refer.cashi.com / strapi.cashi.com /
+  #      cashi-server.cashi.com / di-relay.cashi.com / amp-gw.cashi.com
+  #      另有 cdn.staging.cashi.com / cashi-server.staging.cashi.com / strapi.staging.cashi.com（测试站）
+  #    日志 16 次连接（2026/12/26 15:15–15:30）实测主机：amp-gw(5) / cashi-server(4) / cdn(2) /
+  #      refer(1) / app(1) / di-relay(1) / strapi(1) / cdn.staging(1)
+  #    归属：cashi.com NS = natasha/lennox.ns.cloudflare.com；A = 54.192.248.x（CloudFront）；
+  #      cdn.cashi.com → d2d3wveg77bp0o.cloudfront.net；www → d25hcljlnwc4z3.cloudfront.net；
+  #      app.cashi.com → cashi-staging.customlinks.appsflyer.com（AppsFlyer OneLink，自有子域）
+  #      其余子域（help/refer/strapi/cashi-server/di-relay/amp-gw）CF 104.20.42.19 / 172.66.161.88
+  #    ⚠️ 日志命中：14 次 GLOBAL 香港 13 家宽，2 次 IP-CIDR,172.64.0.0/13,🇯🇵日本（refer/app 被 jp 的
+  #      Cloudflare 段抢走）—— 加本规则后 my-hk（prepend 第 ⑦）早于 my-jp 吗？否：jp 第 ⑥ 在 hk 之前，
+  #      故 refer/app 仍会被 jp 的 IP-CIDR 先命中（除非调整顺序；当前按用户要求放 hk）
+  #    第三方（不收）：cashi-prod.onelink.me（AppsFlyer 公有域）、amplitude（api2/api.eu/sr-client-cfg）、
+  #      test-api.sumsub.com + IdensicMobileSDK（Sumsub KYC）、static.geetest.com、ap.api.fpjs.io、
+  #      o447951.ingest.sentry.io、*.firebaseapp.com、codepush.bitrise.io、exp.host、vitals.vercel-insights.com
+  #    （cashi.mx NS GoDaddy、cashi.gt/hn NS MarkMonitor 无 A、cashi.sv 无 NS —— 国别/品牌域未收）
+  - 'DOMAIN-SUFFIX,cashi.com'
