@@ -429,16 +429,17 @@ function main(config) {
     "RULE-SET,my-proxy,MESL",      // ④ 通用代理：默认走 MESL 组（订阅自带）
                                    //   ⚠️ 必须排在 my-jp 之前 —— 否则 Cloudflare 的 IP-CIDR 会先吃掉
                                    //   proxy.yaml 里的 Cloudflare 托管站（如 hdhaven.com → 104.21.16.1 ∈ 104.16.0.0/13）
-    "RULE-SET,my-meta,Meta",       // ⑤ Meta：FB / IG / WhatsApp / Threads / Meta AI
-    "RULE-SET,my-hk,🇭🇰 香港专线",  // ⑥ 香港：Stripe / iFAST / Wise（挪到 jp 前：jp 含 Cloudflare IP-CIDR，会先吃掉 hk 域名如 cashi.com → 172.64.0.0/13）
-    "RULE-SET,my-jp,🇯🇵 日本专线",  // ⑦ 日本：券商 / 开发工具
-    "RULE-SET,my-tw,🇨🇳 台湾专线",  // ⑧ 台湾：交易所 / 钱包 / CDN
-    "RULE-SET,my-de,🇩🇪 德国专线",   // ⑨ 德国：N26 / Kraken / Coinbase / Vodafone / UR
-    "RULE-SET,my-us,🇺🇸 美国专线",  // ⑩ 美国：AT&T / DIRECTV / Yahoo / Reddit
-    "RULE-SET,my-sea,🌏 东南亚专线", // ⑪ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
-    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑫ 新加坡：Qwen 国际站
-    "RULE-SET,my-uk,🇬🇧 英国专线",   // ⑬ 英国：LemFi / Lebara 英国站
-    "RULE-SET,my-oracle,Oracle"    // ⑭ Oracle 甲骨文
+    "RULE-SET,my-hk,🇭🇰 香港专线",  // ⑤ 香港：Stripe / iFAST / Wise（排 jp 前：jp 含 Cloudflare IP-CIDR，
+                                   //   否则会先吃掉 hk 域名如 cashi.com → 172.64.0.0/13）
+    "RULE-SET,my-jp,🇯🇵 日本专线",  // ⑥ 日本：券商 / 开发工具
+    "RULE-SET,my-tw,🇨🇳 台湾专线",  // ⑦ 台湾：交易所 / 钱包 / CDN
+    "RULE-SET,my-de,🇩🇪 德国专线",   // ⑧ 德国：N26 / Kraken / Coinbase / Vodafone / UR
+    "RULE-SET,my-us,🇺🇸 美国专线",  // ⑨ 美国：AT&T / DIRECTV / Yahoo / Reddit
+    "RULE-SET,my-sea,🌏 东南亚专线", // ⑩ 东南亚：Polymarket / Hyperliquid / PolyEase / predict.fun / trade.xyz
+    "RULE-SET,my-sg,🇸🇬 新加坡专线", // ⑪ 新加坡：Qwen 国际站
+    "RULE-SET,my-uk,🇬🇧 英国专线",   // ⑫ 英国：LemFi / Lebara 英国站
+    "RULE-SET,my-oracle,Oracle",   // ⑬ Oracle 甲骨文
+    "RULE-SET,my-meta,Meta"        // ⑭ Meta：FB / IG / WhatsApp / Threads / Meta AI
   ];
 
   var existing = Array.isArray(config.rules) ? config.rules : [];
