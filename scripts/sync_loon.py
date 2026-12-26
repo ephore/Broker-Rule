@@ -34,7 +34,7 @@ POLICY = {
     "proxy": "MESL",
 }
 # Order in which the RULE-SET lines must appear in Loon's [Rule] section.
-ORDER = ["adblock", "direct", "proxy", "hk", "jp", "tw", "de", "us", "sea", "sg", "uk", "oracle", "meta"]
+ORDER = ["adblock", "direct", "proxy", "hk", "tw", "de", "us", "sea", "sg", "uk", "jp", "oracle", "meta"]
 EXPLICIT = ("DOMAIN,", "DOMAIN-SUFFIX,", "DOMAIN-KEYWORD,", "DOMAIN-REGEX,",
             "IP-CIDR,", "IP-CIDR6,", "SRC-IP-CIDR,", "GEOIP,", "IP-ASN,", "USER-AGENT,")
 
