@@ -537,3 +537,13 @@ payload:
   #          usmarthk.onelink.me、yxzq.udesk.cn、cos.accelerate.myqcloud.com、GTM
   - 'DOMAIN-SUFFIX,usmarttrade.com'
   - 'DOMAIN-SUFFIX,usmartfinance.com'
+
+  # ── 复星财富 补漏 fosunhani.hk（www.fosunhani.hk）
+  #    2026-12-28 抓 www.fosunwealth.hk/zhCn/us + _nuxt/7e1fbac.js（2.27MB）：
+  #      prod 配置 STATIC_HOST: "https://www.fosunhani.hk"；A 8.210.177.154（阿里云 HK）
+  #      sit/uat 段用的 xingyunplan.com（h5-sit/-uat.xingyunplan.com，NXDOMAIN）、
+  #        cdn-sit/-uat.mfosunhani.com、cmsapi-/uc-/uapi-/oss-/web- 的 sit/uat、
+  #        brand-sit.fosunxcz.com 均为测试环境，不收
+  #      第三方不收：hm.baidu.com、googletagmanager.com、hkex.com.hk、github.com、
+  #        beian.miit.gov.cn、beian.mps.gov.cn、fosun.com（集团总公司）
+  - 'DOMAIN-SUFFIX,fosunhani.hk'
