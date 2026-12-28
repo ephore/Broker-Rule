@@ -512,3 +512,13 @@ payload:
   #      o447951.ingest.sentry.io、*.firebaseapp.com、codepush.bitrise.io、exp.host、vitals.vercel-insights.com
   #    （cashi.mx NS GoDaddy、cashi.gt/hn NS MarkMonitor 无 A、cashi.sv 无 NS —— 国别/品牌域未收）
   - 'DOMAIN-SUFFIX,cashi.com'
+
+  # ── iFAST Global View（www.ifastglobalview.com；奕丰集团跨地区账户统一入口）
+  #    2026-12-28 抓 fsmglobal.hk 首页 + about-us + main-es2015.js（8.1MB）：
+  #      JS 中引用 www.ifastglobalview.com 2 次（igvPlatformLoginReturnUrl 相关）
+  #      DoH：www.ifastglobalview.com CNAME www.ifastglobalview.com.edgekey.net → e17410.dscb.akamaiedge.net
+  #           ifastglobalview.com A 23.13.163.177（Akamai）
+  #      同域名组另收：fsmglobal.hk 等已在 hk.yaml
+  #    未收：shrewdchat-backend-dev.ap-southeast-1.elasticbeanstalk.com（客服 dev 后端，共享域）
+  #          hktest/hktrial.fsmglobal.hk（测试，NXDOMAIN）
+  - 'DOMAIN-SUFFIX,ifastglobalview.com'
