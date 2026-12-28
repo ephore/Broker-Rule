@@ -547,3 +547,14 @@ payload:
   #      第三方不收：hm.baidu.com、googletagmanager.com、hkex.com.hk、github.com、
   #        beian.miit.gov.cn、beian.mps.gov.cn、fosun.com（集团总公司）
   - 'DOMAIN-SUFFIX,fosunhani.hk'
+
+  # ── KitEsim（kitesim.co，eSIM 销售 H5）
+  #    2026-12-28 抓 h5.kitesim.co 首页 + 全部 82 个 JS chunk（uni-app/Vue）：
+  #      h5.kitesim.co / api.kitesim.co / www / admin 均 A 16.163.5.191（腾讯云 HK）；
+  #      NS javon/rachel.ns.cloudflare.com；assets/global.C6PwaQb_.js 里
+  #        baseUrl: "https://api.kitesim.co"，业务接口全走 api 子域
+  #    未收：kitesim.com（A 160.153.62.206 GoDaddy 美东，https 不通，api.kitesim.com NXDOMAIN，停放/无业务）
+  #       www.simbizworld.com（隐私政策模板里的「网站」，实为 AWS ELB albshield-1656943320
+  #         ap-east-1、NS domaincontrol、页内仅跳 public.51hengsheng.com —— 第三方 eSIM SaaS，非本站）
+  #       第三方：ai-service.shopeeorder.com、dcloud.net.cn、iconify.design、intercom(.io)、t.me
+  - 'DOMAIN-SUFFIX,kitesim.co'
