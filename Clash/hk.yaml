@@ -522,3 +522,18 @@ payload:
   #    未收：shrewdchat-backend-dev.ap-southeast-1.elasticbeanstalk.com（客服 dev 后端，共享域）
   #          hktest/hktrial.fsmglobal.hk（测试，NXDOMAIN）
   - 'DOMAIN-SUFFIX,ifastglobalview.com'
+
+  # ── uSMART 补漏（hk.usmarttrade.com / news-hk.usmartfinance.com）
+  #    2026-12-28 抓 hongkong.usmartglobal.com/zh-hk/about-us/company-profile + app.2b3d33.js：
+  #      hk.usmarttrade.com  A 124.156.123.52（与已收 usmartbroker.com 同 IP，NS dnspod）；
+  #        页面加载 /common/lib/umd/aliyun-captcha.js（阿里云验证码），/ 跳 https://usmart8.com/zh-hk/
+  #      usmartfinance.com   NS ns-1078.awsdns-06.org / ns-997.awsdns-60.net（AWS Route53）
+  #        news-hk.usmartfinance.com      A 119.28.205.187（= usmart.hk 同 IP）
+  #        news-hk-uat.usmartfinance.com  A 43.155.70.42
+  #        news-hk-sit.usmartfinance.com  NXDOMAIN
+  #      由后缀覆盖：hk/sg.usmartglobal.com、www.usmartsecurities.com、www.usmartcapital.com、
+  #        www.usmartgroup.com、m.usmart66.com、www.usmart8.com
+  #    未收：usmart-uat/-sit.usmartsecurities.com（测试环境；后缀已含其父域），
+  #          usmarthk.onelink.me、yxzq.udesk.cn、cos.accelerate.myqcloud.com、GTM
+  - 'DOMAIN-SUFFIX,usmarttrade.com'
+  - 'DOMAIN-SUFFIX,usmartfinance.com'
