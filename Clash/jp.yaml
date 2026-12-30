@@ -176,3 +176,17 @@ payload:
   - 'IP-CIDR6,2803:f800::/32'
   - 'IP-CIDR6,2a06:98c0::/29'
   - 'IP-CIDR6,2c0f:f248::/32'
+
+  # ── Mistral AI 之后的 Pickle（AI agent，pickle.com，2026-12-30）
+  #    官网 pickle.com / www.pickle.com（CNAME → b93d42e2922ba3ce.vercel-dns-016.com，Server: Vercel，
+  #      X-Vercel-Cache HIT hkg1，A 216.150.1.1）；页面是 React SPA，引用 7 个 /assets/*.js
+  #    /api/backend-endpoints 返回：prod api_base_url = https://character-api-prod.picklemem.com
+  #    picklemem.com NS = ns-1959.awsdns-52.co.uk / ns-1317.awsdns-36.org（Route53）；顶点无 A
+  #      character-api-prod.picklemem.com       A 52.85.128.81 / .104（CloudFront，美国）
+  #      character-observability-prod.picklemem.com  A 3.168.167.4 / .38（main-nCVAkm17.js 引用 2 次）
+  #    公司：Pickle, Inc.（2024-09 特拉华注册，旧金山；韩国团队；2026-12-22 宣布累计融资 $73M，Altos 领投）
+  #    不归入 jp 的：pickle.ai（302 → pickle.com）、pickleapp.com（strongdomains.com 停放待售）、
+  #      pickle.co（HTTPS 不通）、d3h202kifjtcwm.cloudfront.net（第三方 CDN）、
+  #      play.google.com / apps.apple.com / x.com / instagram.com / react.dev / reactrouter.com / w3.org（第三方）
+  - 'DOMAIN-SUFFIX,pickle.com'
+  - 'DOMAIN-SUFFIX,picklemem.com'
