@@ -558,3 +558,43 @@ payload:
   #         ap-east-1、NS domaincontrol、页内仅跳 public.51hengsheng.com —— 第三方 eSIM SaaS，非本站）
   #       第三方：ai-service.shopeeorder.com、dcloud.net.cn、iconify.design、intercom(.io)、t.me
   - 'DOMAIN-SUFFIX,kitesim.co'
+
+  # ── 富途信托 / 富途国际（futu 家族漏网 2 条，2026-12-30）
+  #    来源：www.futuhk.com / www.futunn.com 首页 HTML 直接引用（www.fututrustee.com、www.futuie.com 各 2+ 次）
+  #    · fututrustee.com   A 129.226.110.20；www → www.fututrustee.com.eo.dnse2.com / 43.174.76.22（腾讯 EdgeOne，
+  #                        与 futufin.com 同一接入层，同属富途信托/托管业务）
+  #    · futuie.com        A 101.32.199.94；www → www.futuie.com.eo.dnse2.com / 43.174.76.22
+  - 'DOMAIN-SUFFIX,fututrustee.com'
+  - 'DOMAIN-SUFFIX,futuie.com'
+
+  # ── 老虎证券（UP Fintech / TIGR，2026-12-30 补全 12 条）
+  #    2026-12-30 抓 www.itiger.com/hk 首页 + 5 个主 JS（common/hkg/runtime/vendor/i18n，约 450 万字符），
+  #    扫出 155 个主机名；其中老虎自有业务域全库一条未收（全 11 个规则集无 tiger/itiger/tigr 命中）
+  #    · itiger.com            www → aliyunwaf4 / 47.52.122.178；首页主域（16 次引用）
+  #    · itigergrowtha.com     c1.itigergrowtha.com → kunlunsl / 218.92.233.15；静态资源 CDN（38 次）
+  #    · tigerfintech.com      A 47.52.53.113（akadns）；da./download./option./cms./customer./deposit. 多子域
+  #    · tigersecurities.com   edgesuite/akamai 23.46.63.90；www → aliyunwaf4 47.52.122.178
+  #    · tigerbrokers.com.hk   A 13.225.134.10（CloudFront）；www → akamai 23.46.63.107（香港实体官网）
+  #    · itigerup.com          edgesuite/akamai 23.46.63.114；www → aliyunwaf4（集团 IR）
+  #    · tigeresop.com         A 39.96.129.161（yundunwaf，员工期权平台）
+  #    · tigerbbs.com          A 47.95.162.193；static → cdngslb / 218.92.233.19（社区论坛）
+  #    · tigertrade.app        A 3.170.221.114（CloudFront）；www → akamai 23.46.63.98
+  #    · tigershowtime.com     hk. 子域 A 8.217.98.168（香港 NLB，akadns99）
+  #    · tigerbrokers.com      主域（JS 多处引用）
+  #    · laohu8.com            老虎中文社区（community-service./cms./college./live. 子域）
+  #    未收：*.qa.tigerbrokers.net、*.itigerinner.com、*dev*/*test*（测试环境）；
+  #          skytigris.cn/.com、itiger-nz.com、tradeup.com、ihuhoo.com、ttm.financial、tigerbrokers.net、
+  #          tigr.link、laohunote.com（大陆/海外子系统或短链，非香港分流范围，后续再议）；
+  #          第三方：github.com、sec.gov、facebook/weibo/feishu、bugsnaag、onelink.me、play-analytics.com
+  - 'DOMAIN-SUFFIX,itiger.com'
+  - 'DOMAIN-SUFFIX,itigergrowtha.com'
+  - 'DOMAIN-SUFFIX,tigerfintech.com'
+  - 'DOMAIN-SUFFIX,tigersecurities.com'
+  - 'DOMAIN-SUFFIX,tigerbrokers.com.hk'
+  - 'DOMAIN-SUFFIX,itigerup.com'
+  - 'DOMAIN-SUFFIX,tigeresop.com'
+  - 'DOMAIN-SUFFIX,tigerbbs.com'
+  - 'DOMAIN-SUFFIX,tigertrade.app'
+  - 'DOMAIN-SUFFIX,tigershowtime.com'
+  - 'DOMAIN-SUFFIX,tigerbrokers.com'
+  - 'DOMAIN-SUFFIX,laohu8.com'
