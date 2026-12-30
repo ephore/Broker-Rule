@@ -208,3 +208,23 @@ payload:
   #      vercel-scripts / api.open-meteo / github / react.dev / w3.org
   - 'DOMAIN-SUFFIX,hark.com'
   - 'DOMAIN-SUFFIX,harkcard.com'
+
+  # ── Manus / Cue（Cue 26.19.18 IPA，com.ai.manus.agents，2026-12-30）
+  #    包内 Bundle ID ai.manus.agents、主程序 ManusAgent（114 MB，Swift）＋ LiveKitWebRTC；
+  #    二进制里 ATS 例外：.manus.im 4 处、.cue.im 4 处；manuscdn.com 1 处（assets/files 前缀）
+  #    · manus.im      NS ns-1248/762/458/1915.awsdns（AWS Route53）；A 3.170.221.105/.120/.38；
+  #                    www → 3.171.185.22（CloudFront）；首页 200「Manus: Hands On AI」
+  #                    子域 api.manus.im（54.243.154.11 / 98.89.180.217）、metrics.manus.im、
+  #                    download.manus.im、help.manus.im（→ cname.manus.space，CF 104.19.169.112）、
+  #                    open.manus.im、manus-addon-cue-share/-agents-payment/-trip/-shopping.manus.im 全在
+  #    · cue.im        NS ns-418/1681/1417/909.awsdns；A 13.225.134.14/.58/.94（CloudFront）；
+  #                    cue.im 首页 200「Cue AI – Personal AI Agents With Their Own Identity」；
+  #                    help.cue.im → dbla0c61jni1t.cloudfront.net；cue-addon-visualize.cue.im
+  #    · manuscdn.com  NS ns-711/425/2012/1429.awsdns；顶点无 A；manus.im 首页引用 assets.manuscdn.com 235 次、
+  #                    files.manuscdn.com 6 次（A 52.85.128.35 / 3.168.167.88，CloudFront）
+  #    不收：manus.ai / manus.space / open.manus.ai（302 → manus.im）、cue-app.go.link（AppLovin OneLink，404）、
+  #      manus.addon.com（HTTPS 000 不通）、vida-prod-448710.firebasestorage.app（Firebase）；
+  #      第三方：FBSDK / Adjust / Fingerprint / MSAL / LiveKit / plausible / googletagmanager
+  - 'DOMAIN-SUFFIX,manus.im'
+  - 'DOMAIN-SUFFIX,cue.im'
+  - 'DOMAIN-SUFFIX,manuscdn.com'
