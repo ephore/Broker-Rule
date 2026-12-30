@@ -126,3 +126,5 @@ IP-CIDR6,2a06:98c0::/29
 IP-CIDR6,2c0f:f248::/32
 DOMAIN-SUFFIX,pickle.com
 DOMAIN-SUFFIX,picklemem.com
+DOMAIN-SUFFIX,hark.com
+DOMAIN-SUFFIX,harkcard.com
