@@ -190,3 +190,21 @@ payload:
   #      play.google.com / apps.apple.com / x.com / instagram.com / react.dev / reactrouter.com / w3.org（第三方）
   - 'DOMAIN-SUFFIX,pickle.com'
   - 'DOMAIN-SUFFIX,picklemem.com'
+
+  # ── Hark（Hark 3.6.0 IPA，com.harklabs.hark，2026-12-30）
+  #    来源：iTunes Media 的 Hark 3.6.0.ipa（114 MB，1629 文件）全包扫描 + 主二进制字符串：
+  #      hark.com 5 处、app.hark.com 8 处；Info/entitlements 里 Associated Domains 写着
+  #      applinks:hark.com、applinks:app.hark.com、webcredentials:hark.com、webcredentials:app.hark.com
+  #    · hark.com        A 104.18.20.37 / 104.18.21.37（Cloudflare，NS ken/kristina.ns.cloudflare.com）；
+  #                      www.hark.com → CNAME 9aca4b26073052be.vercel-dns-016.com（Vercel，216.150.16.193）
+  #                      hark.com 首页 200（Next.js，157 KB）；app.hark.com 返 401 + 响应头 X-Hark-Region: us
+  #                      api/auth/assets/admin 子域同 A 段（CF）
+  #    · harkcard.com    A 104.18.16.206 / 104.18.17.206（同 NS）；hark.com 首页 HTML 直接引用 2 次；
+  #                      harkcard.com 200「Hark Card: 5% cash back on almost everything」，引用 assets.hark.com
+  #    不收：hark.ai（302 → hark.com）、hark.co（afternic 停放）、hark.app / hark.io / harklabs.ai（NXDOMAIN）、
+  #      harklabs.com（A 66.226.70.9 carrierzone 代管，非 App 业务）、figure.ai（Figure AI 同名巧合，不是 Hark）、
+  #      support.hark.com（CNAME zendesk）、status.hark.com（第三方 status）、dev/test/staging.hark.com（测试）、
+  #      hark-prod-486422.firebasestorage.app（Firebase）；第三方：cdn.sanity.io / posthog / googletagmanager /
+  #      vercel-scripts / api.open-meteo / github / react.dev / w3.org
+  - 'DOMAIN-SUFFIX,hark.com'
+  - 'DOMAIN-SUFFIX,harkcard.com'
