@@ -1,6 +1,6 @@
 # Loon 分流规则
 
-与 `Clash/` 目录一一对应，共 **1441 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
+与 `Clash/` 目录一一对应，共 **1442 条**规则（逐文件条数与 `Clash/*.yaml` 完全一致，由 `scripts/sync_loon.py --check` 校验）。
 
 | 文件 | 条数 | [Rule] 里指定的策略 | 对应 Clash 文件 |
 |---|---|---|---|
@@ -16,7 +16,7 @@
 | `sg.list` | 8 | `🇸🇬 新加坡专线` | Clash/sg.yaml（Qwen 国际站：qwen.ai / qwen.com / qwenchat.com / qwenlm.ai + RockFlow：rockflow.ai / rockflow.tech / rockflow.net / bobby.ai） |
 | `uk.list` | 23 | `🇬🇧 英国专线` | Clash/uk.yaml（英国：LemFi / RightCard + Lebara 英国站 + TransferGo；2026-12 从 de.yaml 迁出） |
 | `oracle.list` | 24 | `Oracle` | Clash/oracle.yaml（Oracle 甲骨文：主站 / 文档 / 云控制台 / 产品域 / 收购关联网站 / Eloqua·Oracle Infinity） |
-| `proxy.list` | 3 | `MESL` | Clash/proxy.yaml（通用代理：没专门地区需求、也不该直连的域名，策略是订阅自带的 MESL 组） |
+| `proxy.list` | 4 | `MESL` | Clash/proxy.yaml（通用代理：没专门地区需求、也不该直连的域名，策略是订阅自带的 MESL 组） |
 
 韩国专线没有独立规则集：原 `Clash/kr.yaml` 一直是空文件（0 条），已于 2026-12 删除；Polymarket 等 Korea 相关域名统一放在 `sea.yaml`。
 
