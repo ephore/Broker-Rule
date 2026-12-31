@@ -35,6 +35,22 @@ payload:
   # ── entryway.top（下载域名 download-sh.entryway.top，整个后缀走代理）—— 1 条
   - 'DOMAIN-SUFFIX,entryway.top'
 
+
+  # ── 陪读蛙 Read Frog（AI 阅读/翻译浏览器扩展 + 网页端，Cloudflare 托管）—— 1 条
+  #    站点：https://www.readfrog.app/zh（next.js/React SPA，/zh/home 307 → /zh/log-in）
+  #    readfrog.app      NS athena/elliot.ns.cloudflare.com；A 104.21.50.210 / 172.67.167.113（Cloudflare）；
+  #      证书 SAN readfrog.app, *.readfrog.app（Google Trust Services WE1）
+  #      子域：www / api（api 即前端 JS 的 VITE_API_PUBLIC_URL=https://api.readfrog.app）、
+  #            hp（PostHog 代理 → CNAME *.cf-prod-us-proxy.proxyhog.com）、
+  #            feedback / help（CNAME customdomains.featurebase.app，第三方反馈板）、staging（测试期）
+  #    不收：readfrog.com（A 13.85.27.14，Azure 上另一家同名公司的 ASP.NET 模板站，标题 Welcome - Read Frog，
+  #      单域 DigiCert 证书，非本产品）、readfrog.cn（overdue.aliyun.com 过期停放）、
+  #      readfrog.ai / .dev / .io / readfrog.local / getreadfrog.com（NXDOMAIN）；
+  #      第三方：analytics.ahrefs.com、cdn.jsdelivr.net、challenges.cloudflare.com（Turnstile）、
+  #      do.featurebase.app / sdk.fbasedev.com、us.i.posthog.com、bzrcdn.openai.com、
+  #      chromewebstore.google.com / addons.mozilla.org / microsoftedge.microsoft.com（扩展商店）
+  - 'DOMAIN-SUFFIX,readfrog.app'
+
   # ── 待添加（目前为空）
   #   用法：往下面按段落追加，一条一行、缩进 2 空格、用单引号包起来
   #     # ── 站点名（n 条）
