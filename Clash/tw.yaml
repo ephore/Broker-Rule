@@ -306,7 +306,7 @@ payload:
   - 'DOMAIN,api.bitfrog.io'
   - 'DOMAIN,s0.myaqi.cn'
 
-  # ── BitFrog iOS App 4.3.0（bundle com.crypto.bitfrog，Flutter）后端主机（5 条）
+  # ── BitFrog iOS App 4.3.0（bundle com.crypto.bitfrog，Flutter）后端主机（10 条）
   #     证据见上方 BitFrog 段：intl arb 的 host_name_1/2 → s2.myaqi.cn / bitfrog.oss-cn-hongkong.aliyuncs.com
   #     两个 /domain/androidconfig 配置接口 → wss/market/api.myaqi.cn + liuning.cc 子域
   #     解析：s2/api/wss/market.myaqi.cn 见保留的 DoH 记录；liuning.cc NS cloudflare，
@@ -319,3 +319,10 @@ payload:
   - 'DOMAIN-SUFFIX,liuning.cc'
   - 'DOMAIN,wss.myaqi.cn'
   - 'DOMAIN,market.myaqi.cn'
+  #     2027-01-02 Loon 访问日志实测补收（此前未覆盖、被 GEOIP,CN 兜底直连）：
+  #       tc-api / tc-market / cdn / logcollection / heyuedi-head-img-ali .myaqi.cn
+  - 'DOMAIN,tc-api.myaqi.cn'
+  - 'DOMAIN,tc-market.myaqi.cn'
+  - 'DOMAIN,cdn.myaqi.cn'
+  - 'DOMAIN,logcollection.myaqi.cn'
+  - 'DOMAIN,heyuedi-head-img-ali.myaqi.cn'
