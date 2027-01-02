@@ -418,3 +418,8 @@ payload:
   #        googletagmanager、google fonts、fontawesome、kit.fontawesome.com、yoast.com、
   #        developers.cloudflare.com、w3.org、schema.org
   - 'DOMAIN-SUFFIX,northwestregisteredagent.com'
+
+  # ── Adaption Labs（adaptionlabs.ai；AI 平台，OpenAI/Anthropic 兼容 API）（1 条）
+  #    2027-01-02 核实：官网 adaptionlabs.ai（/app 为控制台）、文档 docs.adaptionlabs.ai、
+  #      API api.prod.adaptionlabs.ai（base URL /api/v1），均为该域子域名，整域后缀一条覆盖。
+  - 'DOMAIN-SUFFIX,adaptionlabs.ai'
